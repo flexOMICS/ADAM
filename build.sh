@@ -48,7 +48,7 @@ for f in pages/*.md; do [ "$(basename "$f")" = index-top.md ] || cp "$f" docs/; 
 python site-extra/embed_cases.py docs/how-a-record-is-built.md examples     # the example records of the cases, from examples/
 mkdir -p docs/img && cp pages/img/* docs/img/                  # the figures of the pages
 VERSION=$(python -c 'import yaml; print(yaml.safe_load(open("linkml/schemasheets/adam_header.yaml"))["version"])')
-sed -i.bak "s/@VERSION@/$VERSION/g" docs/files.md && rm docs/files.md.bak       # the schema version on the Downloads page
+for f in docs/files.md docs/index.md; do sed -i.bak "s/@VERSION@/$VERSION/g" "$f" && rm "$f.bak"; done       # the schema version on the Downloads page and the landing page
 cp CHANGELOG.md docs/changelog.md                        # what changed between versions
 HIDE=$'---\nhide: [navigation, toc]\n---\n'      # the diagrams get the full page width
 mkdir -p docs/diagrams

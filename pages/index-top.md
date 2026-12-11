@@ -1,5 +1,7 @@
 # ADAM
 
+**Version @VERSION@** · [what changed](changelog.md)
+
 ADAM (Automated Data And Metadata) is a way to describe imaging data completely and in the same way every time, so that it can be checked, found and reused. It is a metadata schema with a record for every study, built on community standards: REMBI for the record, OME and QUAREP-LiMi for the microscope, FBbi for the imaging methods. A record covers the whole life of a dataset: study, sample, acquisition, image data, analysis and packaging for deposit.
 
 ADAM is made for imaging core facilities. The schema and everything generated from it is the same for every facility. What belongs to a facility is its own description: its microscopes, and where each value comes from in its own systems.
