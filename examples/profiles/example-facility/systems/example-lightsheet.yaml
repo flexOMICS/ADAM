@@ -8,13 +8,13 @@ instrument:
   manufacturer: Example Optics
   model: LS-1
   name: Example Optics LS-1
-  technique: 'light-sheet for cleared samples: 6 light sheets, zoom 1.26x-12.6x, aqueous and organic solvents'
+  technique: 'light-sheet for cleared samples: several light sheets, optical zoom, aqueous and organic solvents'
 imaging_methods:
 - fluorescence_microscopy
 - spim
 detectors:
-- manufacturer: Andor
-  model: Neo sCMOS
+- manufacturer: Example Detectors
+  model: LS-CAM sCMOS
   type: CMOS
 light_sources:
 - name: White laser

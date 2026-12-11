@@ -7,6 +7,14 @@ change that can break them is marked **breaking**.
 change raises the major number, a new optional field raises the minor number, and a fix raises the last number. The
 version is in `linkml/schemasheets/adam_header.yaml`; a release is a git tag `vX.Y.Z`.
 
+## 0.9.1 (2026-12-11)
+
+**Changed**
+
+- The example facility is made up throughout: its four system profiles (and the copies in the example records and in
+  `archive/`) no longer carry real manufacturers, product names, catalogue numbers or links. No field of the schema
+  changed; only example texts in the field descriptions did.
+
 ## 0.9.0 (2026-12-11)
 
 **Breaking.**

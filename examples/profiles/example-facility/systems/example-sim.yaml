@@ -8,49 +8,49 @@ instrument:
   manufacturer: Example Optics
   model: S-1
   name: Example Optics S-1
-  technique: 'super-resolution: Lattice SIM and 3D SMLM; TIRF, widefield'
+  technique: 'super-resolution: structured illumination (SIM); TIRF, widefield'
 imaging_methods:
 - fluorescence_microscopy
 - evanescent_wave_microscopy
 objectives:
-- name: EC Plan-Neofluar 10x/0.3
-  manufacturer: Zeiss
-  model: EC Plan-Neofluar 10x/0.3
+- name: Example 10x/0.3 Air
+  manufacturer: Example Optics
+  model: EO-10x-03
   magnification: 10x
   numerical_aperture: '0.3'
   immersion: Air
-  correction: PlanNeofluar
-- name: Plan-Apochromat 20x/0.8
-  manufacturer: Zeiss
-  model: Plan-Apochromat 20x/0.8
+  correction: Neofluar
+- name: Example 20x/0.8 Air
+  manufacturer: Example Optics
+  model: EO-20x-08
   magnification: 20x
   numerical_aperture: '0.8'
   immersion: Air
   correction: PlanApo
-- name: Plan-Apochromat 40x/1.4
-  manufacturer: Zeiss
-  model: Plan-Apochromat 40x/1.4
+- name: Example 40x/1.4 Oil
+  manufacturer: Example Optics
+  model: EO-40x-14
   magnification: 40x
   numerical_aperture: '1.4'
   immersion: Oil
   correction: PlanApo
-- name: Plan-Apochromat 63x/1.4
-  manufacturer: Zeiss
-  model: Plan-Apochromat 63x/1.4
+- name: Example 63x/1.4 Oil
+  manufacturer: Example Optics
+  model: EO-63x-14
   magnification: 63x
   numerical_aperture: '1.4'
   immersion: Oil
   correction: PlanApo
-- name: Plan-Apochromat 63x/1.46
-  manufacturer: Zeiss
-  model: Plan-Apochromat 63x/1.46
+- name: Example 63x/1.46 Oil
+  manufacturer: Example Optics
+  model: EO-63x-146
   magnification: 63x
   numerical_aperture: '1.46'
   immersion: Oil
   correction: PlanApo
 detectors:
-- manufacturer: PCO
-  model: edge 4.2 sCMOS
+- manufacturer: Example Detectors
+  model: SC-1 sCMOS
   type: CMOS
 light_sources:
 - name: Laser 405 nm, 50 mW
@@ -69,10 +69,10 @@ light_sources:
   type: Laser
   wavelength_nm: 642
   power_mw: 500
-- name: HXP 120 lamp
+- name: Example arc lamp
   type: Arc
 filter_sets:
-- name: Multiband filter 25 HE (observation)
+- name: Multiband filter (observation)
 - name: Quad band filter (acquisition)
 - name: BP 420-480 (acquisition)
   emission:
@@ -93,15 +93,15 @@ filter_sets:
     raw: LP 570
 other_equipment:
 - type: autofocus
-  name: Definite Focus 2
+  name: Hardware autofocus
 - type: stage_insert
   name: XY piezo scanning stage
 - type: stage_insert
   name: Z piezo stage
 - type: stand_system
-  name: Zeiss Axio Observer 7
+  name: Example inverted stand
 software:
-  name: ZEN blue
+  name: Example SIM Software
 environmental_control_devices:
 - name: Incubation
   details: temperature and CO2

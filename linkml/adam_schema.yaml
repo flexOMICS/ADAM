@@ -1,7 +1,7 @@
 id: https://flexomics.github.io/ADAM/
 name: adam
 title: ADAM metadata schema
-version: 0.9.0
+version: 0.9.1
 default_prefix: adam
 default_range: string
 imports:
@@ -1828,7 +1828,7 @@ classes:
             value: 'yes'
           example:
             tag: example
-            value: Leica Thunder
+            value: Example Optics W-1
         description: Never typed by the user.
         title: Instrument
         range: Instrument
@@ -1881,7 +1881,7 @@ classes:
             value: —
           example:
             tag: example
-            value: Leica K8 sCMOS
+            value: Example Detectors WF-CAM sCMOS
         title: Detector / camera
         range: Detector
         recommended: true
@@ -1988,7 +1988,7 @@ classes:
             value: —
           example:
             tag: example
-            value: LAS X 5.1
+            value: Example Acquisition Software 5.1
         title: Acquisition software and version
         range: Software
         recommended: true
@@ -2127,7 +2127,7 @@ classes:
         title: Working distance (mm)
         range: float
       name:
-        description: As written on the lens, e.g. HC PL APO 63x/1.40 OIL CS2.
+        description: As written on the lens, e.g. Example 63x/1.40 Oil.
         title: Name
         range: string
       manufacturer:
@@ -3209,7 +3209,7 @@ classes:
       of the version valid on the acquisition date.'
     attributes:
       id:
-        description: Short id, lower case with hyphens, e.g. leica-thunder.
+        description: Short id, lower case with hyphens, e.g. example-widefield.
         title: System identifier
         range: string
         required: true

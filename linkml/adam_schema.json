@@ -2065,7 +2065,7 @@
                     ]
                 },
                 "name": {
-                    "description": "As written on the lens, e.g. HC PL APO 63x/1.40 OIL CS2.",
+                    "description": "As written on the lens, e.g. Example 63x/1.40 Oil.",
                     "type": [
                         "string",
                         "null"
@@ -2639,7 +2639,7 @@
                     ]
                 },
                 "id": {
-                    "description": "Short id, lower case with hyphens, e.g. leica-thunder.",
+                    "description": "Short id, lower case with hyphens, e.g. example-widefield.",
                     "type": "string"
                 },
                 "imaging_methods": {
@@ -2921,6 +2921,6 @@
     ],
     "title": "adam",
     "type": "object",
-    "version": "0.9.0"
+    "version": "0.9.1"
 }
 

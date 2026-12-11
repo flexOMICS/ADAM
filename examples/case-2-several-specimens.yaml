@@ -80,6 +80,7 @@ study_components:
         description: "Mitochondria segmented; number and length per cell, control compared with stressed."
         analysis_overview: "Mitochondria segmented in both sets of images with Cellpose; number and mean length per cell, control compared with stressed."
         method: {software: Cellpose, version: "3.0"}
+
 # A copy of the facility profile, as it was at the acquisition.
 facility:
   id: example-facility
@@ -90,176 +91,143 @@ facility:
     url: https://example.org
   website: https://example.org/imaging
   contact_email: imaging@example.org
-# A copy of the profile of each microscope used: the version valid on the acquisition date (valid_from, example value).
-# Each acquisition names its entry with system_profile.
+# A copy of the profile of each microscope used: the version valid on the acquisition date.
 systems:
-  - id: example-confocal
-    name: Example confocal
-    description: Inverted confocal laser scanning microscope with a white light laser and spectral detectors, for
-      fixed and live samples.
-    facility: example-facility
-    valid_from: '2026-01-01'
-    instrument:
-      manufacturer: Example Optics
-      model: C-1
-      name: Example Optics C-1
-      technique: confocal laser scanning with white light laser, TauSense and LIGHTNING
-    imaging_methods:
-    - confocal_microscopy
-    - fluorescence_microscopy
-    - time_lapse_microscopy
-    - differential_interference_contrast_microscopy
-    - bright_field_microscopy
-    objectives:
-    - name: HC PL APO 10x/0.40 CS2
-      manufacturer: Leica
-      model: HC PL APO 10x/0.40 CS2
-      catalog_number: '15506424'
-      url: https://www.leica-microsystems.com/objectivefinder/objective/506424/
-      magnification: 10x
-      numerical_aperture: '0.4'
-      immersion: Air
-      working_distance_mm: 2.56
-      correction: PlanApo
-    - name: HC PL APO 20x/0.75 CS2
-      manufacturer: Leica
-      model: HC PL APO 20x/0.75 CS2
-      catalog_number: '15506517'
-      url: https://www.leica-microsystems.com/objectivefinder/objective/506517/
-      magnification: 20x
-      numerical_aperture: '0.75'
-      immersion: Air
-      working_distance_mm: 0.62
-      correction: PlanApo
-    - name: HC PL APO 20x/0.75 IMM CORR CS2
-      manufacturer: Leica
-      model: HC PL APO 20x/0.75 IMM CORR CS2
-      catalog_number: '15506343'
-      url: https://www.leica-microsystems.com/objectivefinder/objective/506343/
-      magnification: 20x
-      numerical_aperture: '0.75'
-      immersion: Multi
-      working_distance_mm: 0.66
-      correction: PlanApo
-    - name: HC PL APO 40x/1.30 Oil CS2
-      manufacturer: Leica
-      model: HC PL APO 40x/1.30 Oil CS2
-      catalog_number: '15506428'
-      url: https://www.leica-microsystems.com/objectivefinder/objective/506428/
-      magnification: 40x
-      numerical_aperture: '1.3'
-      immersion: Oil
-      correction: PlanApo
-    - name: HC PL APO 63x/1.40 Oil CS2
-      manufacturer: Leica
-      model: HC PL APO 63x/1.40 Oil CS2
-      catalog_number: '15506350'
-      url: https://www.leica-microsystems.com/objectivefinder/objective/506350/
-      magnification: 63x
-      numerical_aperture: '1.4'
-      immersion: Oil
-      working_distance_mm: 0.14
-      correction: PlanApo
-    detectors:
-    - manufacturer: Leica
-      model: Power HyD S
-      catalog_number: '158301353'
-      type: Other
-      details: Si-based detector (Power HyD family); detects 410-850 nm, most sensitive below 550 nm; photon counting,
-        TauSense
-    - manufacturer: Leica
-      model: Power HyD X
-      catalog_number: '158301324'
-      type: Other
-      details: GaAsP-based hybrid detector; most sensitive 550-750 nm; FALCON FLIM, FCS, TauSTED
-    - manufacturer: Leica
-      model: Power HyD N
-      catalog_number: '158301345'
-      type: Other
-      details: Power HyD family detector for far red and NIR, low dark noise
-    - model: BF detector for DMi8
-      catalog_number: '158004201'
-      details: Transmitted light detector
-    light_sources:
-    - name: White light laser 485-685 nm (STELLARIS WLL scan head)
-      type: Laser
-      wavelength_nm: 485
-      wavelength_max_nm: 685
-    - name: Light source EL6000
-      catalog_number: '158000672'
-      type: Arc
-    filter_sets:
-    - name: Filter cube DAPI
-      filter_cube: '15525304'
-      light_source: EL6000
-      excitation:
-        kind: BandPass
-        from_nm: 325
-        to_nm: 375
-        raw: BP 350/50
-      dichroic:
-        kind: Dichroic
-        from_nm: 400
-        raw: LP 400
-      emission:
-        kind: BandPass
-        from_nm: 435
-        to_nm: 485
-        raw: BP 460/50
-    - name: Filter cube GFP
-      filter_cube: '15525314'
-      light_source: EL6000
-      excitation:
-        kind: BandPass
-        from_nm: 450
-        to_nm: 490
-        raw: BP 470/40
-      dichroic:
-        kind: Dichroic
-        from_nm: 495
-        raw: LP 495
-      emission:
-        kind: BandPass
-        from_nm: 500
-        to_nm: 550
-        raw: BP 525/50
-    - name: Filter cube RHOD
-      filter_cube: '15525308'
-      light_source: EL6000
-      excitation:
-        kind: BandPass
-        from_nm: 541
-        to_nm: 551
-        raw: BP 546/10
-      dichroic:
-        kind: Dichroic
-        from_nm: 560
-        raw: LP 560
-      emission:
-        kind: BandPass
-        from_nm: 565
-        to_nm: 605
-        raw: BP 585/40
-    other_equipment:
-    - type: autofocus
-      name: Closed loop focus with AFC
-      catalog_number: '158204202'
-    - type: software
-      name: LAS X 3D Visualisation
-      catalog_number: '158203202'
-    - type: software
-      name: LAS X Assay Editor
-      catalog_number: '158203211'
-    - type: software
-      name: LAS X Dye Finder
-      catalog_number: '158203206'
-    - type: software
-      name: LAS X STELLARIS control software
-      catalog_number: '158203200'
-    software:
-      name: LAS X
-    environmental_control_devices:
-    - name: Incubation
-      temperature_control: Cage-incubator enclosure
-      details: temperature and CO2 (cage incubator)
-    acknowledgement: Imaging was performed on the example confocal microscope of the Example Imaging Facility.
+- id: example-confocal
+  name: Example confocal
+  description: Inverted confocal laser scanning microscope with a white light laser and spectral detectors,
+    for fixed and live samples.
+  facility: example-facility
+  valid_from: '2026-01-01'
+  instrument:
+    manufacturer: Example Optics
+    model: C-1
+    name: Example Optics C-1
+    technique: confocal laser scanning with a white light laser and spectral detection
+  imaging_methods:
+  - confocal_microscopy
+  - fluorescence_microscopy
+  - time_lapse_microscopy
+  - differential_interference_contrast_microscopy
+  - bright_field_microscopy
+  objectives:
+  - name: Example 10x/0.40 Air
+    manufacturer: Example Optics
+    model: EO-10x-040
+    magnification: 10x
+    numerical_aperture: '0.40'
+    immersion: Air
+    working_distance_mm: 2.5
+    correction: PlanApo
+  - name: Example 20x/0.75 Air
+    manufacturer: Example Optics
+    model: EO-20x-075
+    magnification: 20x
+    numerical_aperture: '0.75'
+    immersion: Air
+    working_distance_mm: 0.6
+    correction: PlanApo
+  - name: Example 40x/1.30 Oil
+    manufacturer: Example Optics
+    model: EO-40x-130
+    magnification: 40x
+    numerical_aperture: '1.30'
+    immersion: Oil
+    working_distance_mm: 0.24
+    correction: PlanApo
+  - name: Example 63x/1.40 Oil
+    manufacturer: Example Optics
+    model: EO-63x-140
+    magnification: 63x
+    numerical_aperture: '1.40'
+    immersion: Oil
+    working_distance_mm: 0.14
+    correction: PlanApo
+  detectors:
+  - manufacturer: Example Detectors
+    model: SD-1
+    type: PMT
+    details: Spectral detector for 410-850 nm, most sensitive below 550 nm; photon counting
+  - manufacturer: Example Detectors
+    model: SD-2
+    type: PMT
+    details: Spectral detector, most sensitive 550-750 nm
+  - manufacturer: Example Detectors
+    model: SD-3
+    type: PMT
+    details: Spectral detector for far red and near infrared, low dark noise
+  - model: Transmitted light detector
+    details: Bright field and contrast imaging
+  light_sources:
+  - name: White light laser 485-685 nm
+    type: Laser
+    wavelength_nm: 485
+    wavelength_max_nm: 685
+  - name: Example arc lamp
+    type: Arc
+  filter_sets:
+  - name: Filter cube DAPI
+    filter_cube: FC-01
+    light_source: Example arc lamp
+    excitation:
+      kind: BandPass
+      from_nm: 325
+      to_nm: 375
+      raw: BP 350/50
+    dichroic:
+      kind: Dichroic
+      from_nm: 400
+      raw: LP 400
+    emission:
+      kind: BandPass
+      from_nm: 435
+      to_nm: 485
+      raw: BP 460/50
+  - name: Filter cube GFP
+    filter_cube: FC-02
+    light_source: Example arc lamp
+    excitation:
+      kind: BandPass
+      from_nm: 450
+      to_nm: 490
+      raw: BP 470/40
+    dichroic:
+      kind: Dichroic
+      from_nm: 495
+      raw: LP 495
+    emission:
+      kind: BandPass
+      from_nm: 500
+      to_nm: 550
+      raw: BP 525/50
+  - name: Filter cube RHOD
+    filter_cube: FC-03
+    light_source: Example arc lamp
+    excitation:
+      kind: BandPass
+      from_nm: 541
+      to_nm: 551
+      raw: BP 546/10
+    dichroic:
+      kind: Dichroic
+      from_nm: 560
+      raw: LP 560
+    emission:
+      kind: BandPass
+      from_nm: 565
+      to_nm: 605
+      raw: BP 585/40
+  other_equipment:
+  - type: autofocus
+    name: Closed loop autofocus
+  - type: software
+    name: Example 3D visualisation module
+  - type: software
+    name: Example dye finder module
+  software:
+    name: Example Control Software
+  environmental_control_devices:
+  - name: Incubation
+    temperature_control: Cage-incubator enclosure
+    details: temperature and CO2 (cage incubator)
+  acknowledgement: Imaging was performed on the example confocal microscope of the Example Imaging Facility.
