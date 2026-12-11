@@ -1,0 +1,108 @@
+# Made-up profile for the example records: not a real facility or microscope. The configuration is only an illustration.
+id: example-sim
+name: Example SIM
+description: Structured illumination microscope for super-resolution imaging of fixed and live samples.
+facility: example-facility
+valid_from: '2026-01-01'
+instrument:
+  manufacturer: Example Optics
+  model: S-1
+  name: Example Optics S-1
+  technique: 'super-resolution: Lattice SIM and 3D SMLM; TIRF, widefield'
+imaging_methods:
+- fluorescence_microscopy
+- evanescent_wave_microscopy
+objectives:
+- name: EC Plan-Neofluar 10x/0.3
+  manufacturer: Zeiss
+  model: EC Plan-Neofluar 10x/0.3
+  magnification: 10x
+  numerical_aperture: '0.3'
+  immersion: Air
+  correction: PlanNeofluar
+- name: Plan-Apochromat 20x/0.8
+  manufacturer: Zeiss
+  model: Plan-Apochromat 20x/0.8
+  magnification: 20x
+  numerical_aperture: '0.8'
+  immersion: Air
+  correction: PlanApo
+- name: Plan-Apochromat 40x/1.4
+  manufacturer: Zeiss
+  model: Plan-Apochromat 40x/1.4
+  magnification: 40x
+  numerical_aperture: '1.4'
+  immersion: Oil
+  correction: PlanApo
+- name: Plan-Apochromat 63x/1.4
+  manufacturer: Zeiss
+  model: Plan-Apochromat 63x/1.4
+  magnification: 63x
+  numerical_aperture: '1.4'
+  immersion: Oil
+  correction: PlanApo
+- name: Plan-Apochromat 63x/1.46
+  manufacturer: Zeiss
+  model: Plan-Apochromat 63x/1.46
+  magnification: 63x
+  numerical_aperture: '1.46'
+  immersion: Oil
+  correction: PlanApo
+detectors:
+- manufacturer: PCO
+  model: edge 4.2 sCMOS
+  type: CMOS
+light_sources:
+- name: Laser 405 nm, 50 mW
+  type: Laser
+  wavelength_nm: 405
+  power_mw: 50
+- name: Laser 488 nm, 500 mW
+  type: Laser
+  wavelength_nm: 488
+  power_mw: 500
+- name: Laser 561 nm, 500 mW
+  type: Laser
+  wavelength_nm: 561
+  power_mw: 500
+- name: Laser 642 nm, 500 mW
+  type: Laser
+  wavelength_nm: 642
+  power_mw: 500
+- name: HXP 120 lamp
+  type: Arc
+filter_sets:
+- name: Multiband filter 25 HE (observation)
+- name: Quad band filter (acquisition)
+- name: BP 420-480 (acquisition)
+  emission:
+    kind: BandPass
+    from_nm: 420
+    to_nm: 480
+    raw: 420-480
+- name: BP 495-590 (acquisition)
+  emission:
+    kind: BandPass
+    from_nm: 495
+    to_nm: 590
+    raw: 495-590
+- name: LP 570 (acquisition)
+  emission:
+    kind: LongPass
+    from_nm: 570
+    raw: LP 570
+other_equipment:
+- type: autofocus
+  name: Definite Focus 2
+- type: stage_insert
+  name: XY piezo scanning stage
+- type: stage_insert
+  name: Z piezo stage
+- type: stand_system
+  name: Zeiss Axio Observer 7
+software:
+  name: ZEN blue
+environmental_control_devices:
+- name: Incubation
+  details: temperature and CO2
+acknowledgement: Imaging was performed on the example sim microscope of the Example Imaging Facility.

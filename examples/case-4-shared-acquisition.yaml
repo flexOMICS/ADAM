@@ -1,0 +1,260 @@
+# Example values, not a real dataset. Check it with:
+#   linkml-validate -s linkml/adam_schema.yaml -C AdamRecord examples/case-4-shared-acquisition.yaml
+#   python site-extra/check_refs.py examples/case-4-shared-acquisition.yaml
+study:
+  title: "Example: two tissues on one slide"
+  description: "Sections of mouse liver and kidney on one slide, imaged in one run with the same settings."
+  keywords: ["liver", "kidney", "mouse"]
+  private_until_date: "2027-06-30"
+  project_id: PROJ-0000
+  principal_investigator:
+    first_name: Ada
+    last_name: Example
+    affiliation:
+      name: Example University
+  authors:
+    - first_name: Ada
+      last_name: Example
+      affiliation:
+        name: Example University
+      role: principal investigator
+  rembi_version: "1.5"
+study_components:
+  - id: c1
+    name: Liver and kidney on one slide
+    experiment_id: 2026-11-04_e4-liver-kidney-slide
+    description: "Two tissues, one slide, one set of imaging settings."
+    biosamples:
+      - id: b1
+        description: "Liver of one adult mouse."
+        biological_entity: mouse liver
+        organism:
+          scientific_name: Mus musculus
+          ncbi_taxon: "NCBITaxon:10090"
+      - id: b2
+        description: "Kidney of the same mouse."
+        biological_entity: mouse kidney
+        organism:
+          scientific_name: Mus musculus
+          ncbi_taxon: "NCBITaxon:10090"
+    specimens:
+      - id: s1
+        derived_from: [b1]
+        description: "Liver section, left on the slide."
+        sample_preparation: "Fixed, sectioned, stained with DAPI."
+      - id: s2
+        derived_from: [b2]
+        description: "Kidney section, right on the slide."
+        sample_preparation: "Fixed, sectioned, stained with DAPI."
+    image_acquisitions:
+      - id: a1
+        derived_from: [s1, s2]
+        description: "Widefield fluorescence, 20x, both sections in one run."
+        imaging_method: fluorescence_microscopy
+        imaging_method_term_accession: "FBbi:00000246"
+        system_profile: example-widefield            # the id of its entry in systems, below
+        instrument: {manufacturer: Example Optics, model: W-1, name: Example Optics W-1}
+        objective: {magnification: 20x, numerical_aperture: "0.8", immersion: Air}
+        physical_size: {x_um: "0.3", y_um: "0.3"}
+        acquisition_datetime: "2026-11-04T10:00:00+02:00"
+    image_data:
+      - id: d1
+        derived_from: [a1]
+        description: "Images of both sections."
+        files:
+          - {format: OME-TIFF, dimensions: {size_x: "1024", size_y: "1024"}, sha256: "0000000000000000000000000000000000000000000000000000000000000000"}     # example value
+        summary: {file_count: "1", total_size_bytes: "1048576"}
+# A copy of the facility profile, as it was at the acquisition.
+facility:
+  id: example-facility
+  name: Example Imaging Facility
+  affiliation:
+    name: Example University
+    address: 1 Example Street, 00000 Example City, Country
+    url: https://example.org
+  website: https://example.org/imaging
+  contact_email: imaging@example.org
+# A copy of the profile of each microscope used: the version valid on the acquisition date (valid_from, example value).
+# Each acquisition names its entry with system_profile.
+systems:
+  - id: example-widefield
+    name: Example widefield
+    description: Widefield fluorescence microscope with computational clearing and an incubation chamber for live
+      imaging.
+    facility: example-facility
+    valid_from: '2026-01-01'
+    instrument:
+      manufacturer: Example Optics
+      model: W-1
+      name: Example Optics W-1
+      technique: widefield with THUNDER computational clearing
+    imaging_methods:
+    - phase_contrast_microscopy
+    - fluorescence_microscopy
+    - time_lapse_microscopy
+    - polarization_microscopy
+    - differential_interference_contrast_microscopy
+    - bright_field_microscopy
+    detectors:
+    - model: sCMOS camera
+      type: CMOS
+    filter_sets:
+    - name: CFP/Alexa 430
+      filter_cube: CYR71010
+      light_source: LED blue
+      excitation:
+        kind: BandPass
+        from_nm: 422
+        to_nm: 450
+        raw: 436/28
+      dichroic:
+        kind: Dichroic
+        from_nm: 459
+        raw: '459'
+      emission:
+        kind: BandPass
+        from_nm: 462
+        to_nm: 484
+        raw: 473/22
+    - name: YFP/Alexa 514
+      filter_cube: CYR71010
+      light_source: LED teal
+      excitation:
+        kind: BandPass
+        from_nm: 495.5
+        to_nm: 516.5
+        raw: 506/21
+      dichroic:
+        kind: Dichroic
+        from_nm: 523
+        raw: '523'
+      emission:
+        kind: BandPass
+        from_nm: 527
+        to_nm: 551
+        raw: 539/24
+    - name: mCherry/Alexa 568
+      filter_cube: CYR71010
+      light_source: LED yellow
+      excitation:
+        kind: BandPass
+        from_nm: 566
+        to_nm: 590
+        raw: 578/24
+      dichroic:
+        kind: Dichroic
+        from_nm: 598
+        raw: '598'
+      emission:
+        kind: BandPass
+        from_nm: 602
+        to_nm: 680
+        raw: 641/78
+    - name: Alexa 710
+      filter_cube: CYR71010
+      light_source: LED near-red
+      excitation:
+        kind: BandPass
+        from_nm: 710
+        to_nm: 750
+        raw: 730/40
+      dichroic:
+        kind: Dichroic
+        from_nm: 763
+        raw: '763'
+      emission:
+        kind: BandPass
+        from_nm: 770
+        to_nm: 850
+        raw: 810/80
+    - name: DAPI/Alexa 405
+      filter_cube: DFT51010
+      light_source: LED violet
+      excitation:
+        kind: BandPass
+        from_nm: 375
+        to_nm: 407
+        raw: 391/32
+      dichroic:
+        kind: Dichroic
+        from_nm: 415
+        raw: '415'
+      emission:
+        kind: BandPass
+        from_nm: 420
+        to_nm: 450
+        raw: 435/30
+    - name: GFP/Alexa 488
+      filter_cube: DFT51010
+      light_source: LED cyan
+      excitation:
+        kind: BandPass
+        from_nm: 462.5
+        to_nm: 495.5
+        raw: 479/33
+      dichroic:
+        kind: Dichroic
+        from_nm: 500
+        raw: '500'
+      emission:
+        kind: BandPass
+        from_nm: 506.5
+        to_nm: 531.5
+        raw: 519/25
+    - name: dTomato/Alexa 555
+      filter_cube: DFT51010
+      light_source: LED green
+      excitation:
+        kind: BandPass
+        from_nm: 542
+        to_nm: 566
+        raw: 554/24
+      dichroic:
+        kind: Dichroic
+        from_nm: 572
+        raw: '572'
+      emission:
+        kind: BandPass
+        from_nm: 578
+        to_nm: 610
+        raw: 594/32
+    - name: mCherry/Alexa 568 (DFT51010)
+      filter_cube: DFT51010
+      light_source: LED yellow
+      excitation:
+        kind: BandPass
+        from_nm: 566
+        to_nm: 590
+        raw: 578/24
+      dichroic:
+        kind: Dichroic
+        from_nm: 598
+        raw: '598'
+      emission:
+        kind: BandPass
+        from_nm: 602
+        to_nm: 680
+        raw: 641/78
+    - name: iRFP/SiR/Alexa 647
+      filter_cube: DFT51010
+      light_source: LED red
+      excitation:
+        kind: BandPass
+        from_nm: 622.5
+        to_nm: 653.5
+        raw: 638/31
+      dichroic:
+        kind: Dichroic
+        from_nm: 660
+        raw: '660'
+      emission:
+        kind: BandPass
+        from_nm: 666
+        to_nm: 724
+        raw: 695/58
+    software:
+      name: LAS X
+    environmental_control_devices:
+    - name: Incubation
+      details: temperature and CO2 (incubation chamber)
+    acknowledgement: Imaging was performed on the example widefield microscope of the Example Imaging Facility.

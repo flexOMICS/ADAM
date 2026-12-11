@@ -1,0 +1,47 @@
+adam_class,adam_field,limi_class,limi_attribute,relation,note
+Objective,name,Objective,Name,same,
+Objective,manufacturer,Objective,Manufacturer,same,
+Objective,model,Objective,Model,same,
+Objective,catalog_number,Objective,CatalogNumber,same,
+Objective,magnification,Objective,Magnification,type differs,ADAM keeps the text written on the lens (63x); LiMi a number with a unit
+Objective,numerical_aperture,Objective,LensNA,type differs,"ADAM text, LiMi number with a unit"
+Objective,immersion,Objective,ImmersionType,list differs,"ADAM uses the OME values (Oil, Water, WaterDipping, Air, Multi, Glycerol, Other); LiMi: Air, Dipping, Glycerol, Multi, Mineral Oil, Silicone Oil, Water, Other"
+Objective,working_distance_mm,Objective,WorkingDistance,same,LiMi: float with a unit (default mm); ADAM fixes the unit to mm
+Objective,correction,Objective,Correction,same,LiMi list
+Objective,contrast_modulation,Objective,ContrastModulation,same,LiMi list
+Objective,dic,Objective,DIC,same,
+Detector,manufacturer,Detector-APE,Manufacturer,same,
+Detector,model,Detector-APE,Model,same,
+Detector,catalog_number,Detector-APE,CatalogNumber,same,
+Detector,type,Detector-APE,substitution group (choose one or more),list differs,"ADAM uses the OME detector types; LiMi chooses a detector element (CCD, EMCCD, AnalogVideo, CMOS, ...)"
+LightSource,name,LightSource-APE,Name,same,
+LightSource,manufacturer,LightSource-APE,Manufacturer,same,
+LightSource,model,LightSource-APE,Model,same,
+LightSource,catalog_number,LightSource-APE,CatalogNumber,same,
+LightSource,type,LightSource-APE,substitution group (choose one or more),list differs,"LiMi chooses Arc, Filament, Laser, LED, ... and gives their own attributes"
+FilterSet,manufacturer,Filter-APE,Manufacturer,same,of the filter cube
+FilterSet,model,Filter-APE,Model,same,of the filter cube
+FilterSet,filter_cube,Filter-APE,CatalogNumber,same,the cube's part number
+Filter,kind,Filter-APE,Type,list differs,"ADAM: OME values plus Dichroic. LiMi: Bandpass, BandStop, Multipass, Notch, Longpass, ShortPass, Other; a dichroic is a MirroringDevice there"
+Filter,from_nm,Filter-APE,TransmittanceRange,type differs,ADAM gives the two edges; LiMi a transmittance range with wavelength and FWHM bandwidth
+Filter,to_nm,Filter-APE,TransmittanceRange,type differs,
+Instrument,manufacturer,MicroscopeStand-Abstract Parent Element (APE),Manufacturer,same,
+Instrument,model,MicroscopeStand-Abstract Parent Element (APE),Model,same,
+Software,name,Software-APE,Name,same,
+Software,version,Software-APE,Version,same,
+Component,manufacturer,StageInsert,Manufacturer,same,other equipment of type Stage / insert; the same three fields apply to every component
+Component,model,StageInsert,Model,same,
+Component,catalog_number,StageInsert,CatalogNumber,same,
+Component,name,StageInsert,Name,same,
+Component,name,FocusStabilizationDevice,Name,same,"autofocus: only the name; Mechanism, Algorithm and Wavelength are not carried"
+EnvironmentalControlDevice,name,EnvironmentalControlDevice,Name,same,
+EnvironmentalControlDevice,manufacturer,EnvironmentalControlDevice,Manufacturer,same,
+EnvironmentalControlDevice,model,EnvironmentalControlDevice,Model,same,
+EnvironmentalControlDevice,catalog_number,EnvironmentalControlDevice,CatalogNumber,same,
+EnvironmentalControlDevice,temperature_control,EnvironmentalControlDevice,TemperatureControl,same,LiMi list
+EnvironmentalControlDevice,humidity_control,EnvironmentalControlDevice,HumidityControl,same,LiMi list
+EnvironmentalControlDevice,co2_control,EnvironmentalControlDevice,CO2Control,same,LiMi list
+EnvironmentalControlDevice,o2_control,EnvironmentalControlDevice,O2Control,same,
+EnvironmentalControlDevice,perfusion,EnvironmentalControlDevice,Perfusion,same,
+EnvironmentalControlDevice,min_temperature_c,EnvironmentalControlDevice,MinTemperature,same,LiMi unit: any; ADAM: °C
+EnvironmentalControlDevice,max_temperature_c,EnvironmentalControlDevice,MaxTemberature,same,LiMi spells it MaxTemberature; unit °C

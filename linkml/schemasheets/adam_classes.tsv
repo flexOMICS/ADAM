@@ -1,0 +1,370 @@
+class	slot	title	description	tree_root	required	recommended	multivalued	range	inlined	upload_level	remembered	rembi_target	rembi_required	example	pattern
+> class	slot	title	description	tree_root	required	recommended	multivalued	range	inlined	annotations	annotations	annotations	annotations	annotations	pattern
+>										inner_key: upload_level	inner_key: remembered	inner_key: rembi_target	inner_key: rembi_required	inner_key: example	
+AdamRecord			One ADAM metadata record: a study with its parts, and a copy of the facility and system profiles used.	true											
+AdamRecord	study	Study			true			Study	true			study	yes		
+AdamRecord	study_components				true		true	StudyComponent	true	warn		study_components[]	yes		
+AdamRecord	annotations							Annotations	true						
+AdamRecord	crate							Crate	true						
+AdamRecord	facility	Facility	A copy of the profile of the facility that made the record, as it was at the acquisition.		true			FacilityProfile	true						
+AdamRecord	systems	Systems	A copy of the profile of each microscope used, as it was at the acquisition (the version valid on the acquisition date). An image acquisition names its entry with system_profile.		true		true	SystemProfile	true						
+AdamRecord	status	Record status	draft: the record is still being written (the required fields are not enforced); complete: the schema is enforced. A record without a status counts as complete.					RecordStatusEnum						draft	
+Study			Context of the imaging experiment(s) (REMBI Study).												
+Study	title	Study title	One study = one research question; reused for every upload of the study.		true			string		block	true	study.title	yes	Mitochondrial dynamics in HeLa under stress	
+Study	description	Study description	Required by REMBI: becomes mandatory at deposit.		true	true		string		warn	true	study.description	yes	Live imaging of mitochondrial fission after …	
+Study	keywords	Keywords	Free terms; ontology terms optional (see ongoing discussion).		true		true	string		at deposit	true	study.keywords	yes	mitochondria; live imaging; HeLa	
+Study	keyword_term_accession		Ontology term for the value: keyword_term_accession (EFO, optional)					uriorcurie							
+Study	project_id	Project	The project the data belong to: the project number in your booking system (user work), or the facility's register ID (facility projects). Leave empty if there is none.					string		block	true	study.links[] (link_type = project)	no	Project 7203 / facility register project	
+Study	principal_investigator	Principal investigator	ORCID: ask once, remember.		true			Author	true	block	true	study.authors[] (role = principal investigator)	yes	Jane Doe, jane.doe@example.org, 0000-…	
+Study	authors	Contributors / authors	REMBI requires first_name, last_name, affiliation. Roles: e.g. CRediT terms.		true	true	true	Author	true	warn	true	study.authors[]	yes	J. Doe (PI), A. Smith (data acquisition)	
+Study	funding	Funding	Often already in the DMP.					Funding	true	at deposit	true	study.funding	no	ANR-24-…	
+Study	publications	Publications	Usually known only later.				true	Publication	true	at deposit	false	study.publications[]	no	10.1038/…	
+Study	license	Access conditions / terms of reuse	Same field as the study licence.					string		at deposit	true	study.license	no	CC BY 4.0; no restrictions	
+Study	private_until_date	Release date / embargo			true			date		at deposit	true	study.private_until_date	yes	2027-06-30	
+Study	acknowledgements	Acknowledgements	Prefill the facility's acknowledgement automatically.			true		string		warn	true	study.acknowledgements	no	Example Imaging Facility, Example University	
+Study	links	Related datasets / links					true	Link	true	at deposit	false	study.links[]	no	BioImage Archive S-BIAD…, GitHub repo	
+Study	rembi_version	REMBI version	Set automatically.		true			string		block	false	rembi_version (every object)	yes	1.5	
+Author															
+Author	first_name	First name			true			string		warn		study.authors[].first_name	yes		
+Author	last_name	Last name			true			string		warn		study.authors[].last_name	yes		
+Author	email							string				study.authors[].email	no		
+Author	orcid							string				study.authors[].orcid	no		
+Author	affiliation	Affiliation / organisation			true	true		Affiliation	true	warn	true	study.authors[].affiliation	yes	Example University, Unit X	
+Author	role							string				study.authors[].role	no		
+Affiliation															
+Affiliation	name	Organisation name			true			string		warn		study.authors[].affiliation.name	yes		
+Affiliation	address							string				study.authors[].affiliation.address (OrganisationInfo form)	no		
+Affiliation	url							string				study.authors[].affiliation.url (OrganisationURL form)	no		
+Affiliation	ror_id							string				— (REMBI has it for annotation authors only)	—		
+Funding															
+Funding	funding_statement	Funding statement			true			string		at deposit		study.funding.funding_statement	yes*		
+Funding	grant_references		Grants that paid for the study: an identifier and its funder each.				true	GrantReference	true			study.funding.grant_references[]	no		
+GrantReference			One grant: its identifier and the funder (REMBI: GrantReference).												
+GrantReference	identifier	Grant identifier	The number or code the funder gave the grant.		true			string		at deposit		study.funding.grant_references[].identifier	yes*		
+GrantReference	funder	Funder	Name of the organisation that gave the grant.		true			string		at deposit		study.funding.grant_references[].funder	yes*		
+Publication															
+Publication	title	Publication title			true			string		at deposit		study.publications[].title	yes*		
+Publication	authors							string				study.publications[].authors	no		
+Publication	doi							string				study.publications[].doi	no		
+Publication	year							string				study.publications[].year	no		
+Publication	pubmed_id							string				study.publications[].pubmed_id	no		
+Link															
+Link	link_url	Link address			true			string		at deposit		study.links[].link_url	yes*		
+Link	link_type							string				study.links[].link_type	no		
+Link	link_description							string				study.links[].link_description	no		
+StudyComponent			A coherent piece of work in a study: its biosamples, specimens, image acquisitions, image data and analysis, with the chain between them written down (derived_from).												
+StudyComponent	id	Id	A short name for this study component, for example c1. Unique in the record, like the id of every other part.		true			string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+StudyComponent	name	Component name	One component per experiment or condition series.		true	true		string		warn	true	study_components[].name	yes	Time-lapse, condition A	
+StudyComponent	experiment_id	Experiment ID	The experiment's name as the project plan defines it, the same for its lab notebook entry and its data folder: the ISO date (YYYY-MM-DD), an underscore, and a short description with words joined by hyphens. Letters, digits and hyphens only: no spaces, accents or special characters.					string		block	false	— (ADAM extension)	—	2026-01-01_epoxyd-embedding	^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])_[A-Za-z0-9]+(-[A-Za-z0-9]+)*$
+StudyComponent	description	Component description			true	true		string		warn	true	study_components[].description	yes	Cells imaged every 30 s for 1 h	
+StudyComponent	experimental_design	Experimental design / variables	No own REMBI field. ADAM extension.					string		at deposit	true	appended to study_components[].description	—	drug vs DMSO, 3 time points	
+StudyComponent	biosamples		The biosamples this component makes. A component can instead refer to a biosample of another component (derived_from). REMBI requires a biosample: the record needs at least one, checked by site-extra/check_refs.py.				true	Biosample	true	block		sample[]	no		
+StudyComponent	specimens				true		true	Specimen	true	warn		specimen[]	yes		
+StudyComponent	image_acquisitions				true		true	ImageAcquisition	true	block		image_acquisition[]	yes		
+StudyComponent	image_data				true		true	ImageData	true						
+StudyComponent	image_correlation						true	ImageCorrelation	true						
+StudyComponent	image_analysis						true	ImageAnalysis	true						
+Biosample			The biological material itself, before any preparation for imaging: for example HeLa cells in a flask, or a piece of mouse liver. One biosample can give several specimens.												
+Biosample	id	Id	A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.		true			string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+Biosample	biological_entity	Biological entity	Core of any reuse.		true			string		block	true	sample[].biological_entity	yes	HeLa cells	
+Biosample	biological_entity_term_accession		Ontology term for the value: biological_entity_term_accession (CL / UBERON)					uriorcurie							
+Biosample	organism	Organism	Dropdown of common organisms; taxon ID added by the tool.		true			Organism	true	block	true	sample[].organism	yes	Homo sapiens (NCBITaxon:9606)	
+Biosample	description	Biosample description				true		string		warn	true	sample[].description	no	Cervical cancer cell line, passage 12	
+Biosample	intrinsic_variables	Intrinsic variables	Genotype, cell line, strain, sex, age, developmental stage. Cellosaurus ID for cell lines if known.			true		string		warn	true	sample[].intrinsic_variables	no	HeLa Kyoto, mito-GFP stable line	
+Biosample	cell_line_term_accession		Ontology term for the value: cell_line_term_accession (Cellosaurus)					uriorcurie							
+Biosample	extrinsic_variables	Extrinsic variables	Treatment, drug, dose, duration. Changes between uploads: ask to confirm, don't reuse blindly.			true		string		warn	false	sample[].extrinsic_variables	no	CCCP 10 µM, 30 min	
+Biosample	treatment_term_accession		Ontology term for the value: treatment_term_accession (ChEBI)					uriorcurie							
+Biosample	experimental_variables	Experimental variables	What was varied.			true		string		warn	false	sample[].experimental_variables	no	drug concentration	
+Biosample	biosafety	Biosafety level / ethics or permit	Not REMBI, but often required by the institute.			true		Biosafety	true	warn	true	— (ADAM extension)	—	BSL2; APAFIS #…	
+Organism															
+Organism	scientific_name	Scientific name			true			string		block		sample[].organism.scientific_name	yes		
+Organism	common_name							string				sample[].organism.common_name	no		
+Organism	ncbi_taxon	NCBI taxon			true			string		block		sample[].organism.ncbi_taxon	yes		
+Biosafety															
+Biosafety	biosafety_level							string							
+Biosafety	permit_reference							string							
+Specimen			What is put under the microscope after preparation: for example fixed, stained cells on a coverslip, or tissue sections on a slide. A specimen comes from a biosample.												
+Specimen	id	Id	A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.		true			string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+Specimen	derived_from	Derived from	The ids of the parts this one comes from: biosample. A part can come from a part in another study component.		true		true	string							
+Specimen	description	Description	A short text for the reader: what this part is. Free text.			true		string			false	—	—	Fixed HeLa cells, stained for TOM20 and DAPI	
+Specimen	sample_preparation	Sample preparation protocol	Required by REMBI. Link to a protocol in your lab notebook instead of copying text. The specimen fields below are appended to it on export.		true	true		string		warn	true	specimen[].sample_preparation	yes	Fixed 4 % PFA 10 min, permeabilised …	
+Specimen	growth_protocol	Growth protocol / culture conditions				true		string		warn	true	specimen[].growth_protocol	no	DMEM 10 % FBS, 37 °C, 5 % CO2	
+Specimen	live_or_fixed	Live or fixed				true		LiveOrFixedEnum		warn	true	appended to specimen[].sample_preparation	—	live	
+Specimen	mounting	Mounting / embedding / clearing				true		string		warn	true	appended to specimen[].sample_preparation	—	glass-bottom dish; CUBIC clearing	
+Specimen	channels	Labels per channel	Match channels by name/wavelength from the image. REMBI 1.5 has no channel object.			true	true	SpecimenChannel	true	warn	true	appended to specimen[].sample_preparation	—	Ch1 mito-GFP → mitochondria (genetic); Ch2 SiR-DNA → DNA (dye)	
+Specimen	antibodies	Antibodies	RRID makes it reusable.			true	true	Antibody	true	warn	true	appended to specimen[].sample_preparation	—	anti-TOM20, rabbit, RRID:AB_…, 1:500	
+Specimen	contrast_mechanism	Signal / contrast mechanism				true		string		warn	true	appended to specimen[].sample_preparation	—	fluorescence	
+SpecimenChannel															
+SpecimenChannel	channel_id							string							
+SpecimenChannel	visualisation_method							string							
+SpecimenChannel	entity							string							
+SpecimenChannel	label							string							
+SpecimenChannel	visualisation_method_term_accession		Ontology term for the value: visualisation_method_term_accession (FBbi); entity_term_accession (UniProt)					uriorcurie							
+Antibody															
+Antibody	target							string							
+Antibody	host							string							
+Antibody	clone							string							
+Antibody	rrid							string							
+Antibody	dilution							string							
+ImageAcquisition			How the images were acquired.												
+ImageAcquisition	id	Id	A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.		true			string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+ImageAcquisition	derived_from	Derived from	The ids of the parts this one comes from: specimen. A part can come from a part in another study component.		true		true	string							
+ImageAcquisition	description	Description	A short text for the reader: what this part is. Free text.			true		string			false	—	—	Confocal, 63x oil, three channels, z-stack	
+ImageAcquisition	imaging_method	Imaging method	Was listed under Study component; REMBI puts it in Image acquisition. Vocabulary: see ongoing discussion.		true			ImagingMethodEnum		block	true	image_acquisition[].imaging_method	yes	fluorescence microscopy (FBbi:00000246)	
+ImageAcquisition	imaging_method_term_accession	Imaging method term	Ontology term (FBbi) of imaging_method. Filled from the method chosen; REMBI requires it. The ontology name (FBbi) is written on export.		true			uriorcurie		block		image_acquisition[].imaging_method.ontology_id	yes		
+ImageAcquisition	instrument	Instrument	Never typed by the user.		true			Instrument	true	block	true	image_acquisition[].imaging_instrument (text)	yes	Leica Thunder	
+ImageAcquisition	system_profile	System profile	Id of the entry in the record's systems list that describes the microscope. The instrument, objective and detector fields were filled from it. ADAM extension.			true		string							
+ImageAcquisition	objective	Objective	Required by ADAM, not by REMBI: REMBI has no objective field, the objective goes into the free text image_acquisition_parameters. Bio-Formats usually reads it from the image file.		true			Objective	true	block	false	image_acquisition[].image_acquisition_parameters (text)	—	63×/1.40 oil	
+ImageAcquisition	detector	Detector / camera				true		Detector	true	warn	true	image_acquisition[].imaging_instrument (text)	—	Leica K8 sCMOS	
+ImageAcquisition	channels	Light source, excitation / emission per channel				true	true	AcquisitionChannel	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	488 nm / 525/50	
+ImageAcquisition	physical_size	Pixel / voxel size	Without it images can't be measured; block if missing.		true			PhysicalSize	true	block	false	image_acquisition[].image_acquisition_parameters (text)	—	0.103 × 0.103 × 0.3 µm	
+ImageAcquisition	time_lapse	Time-lapse interval / duration				true		TimeLapse	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	30 s, 1 h	
+ImageAcquisition	environment	Environmental conditions				true		Environment	true	warn	true	image_acquisition[].image_acquisition_parameters (text)	—	37 °C, 5 % CO2	
+ImageAcquisition	software	Acquisition software and version				true		Software	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	LAS X 5.1	
+ImageAcquisition	acquisition_datetime	Acquisition date and time						datetime		block	false	— (file level)	—	2026-11-03T14:05	
+ImageAcquisition	operator	Operator	The booking system matches instrument + time.			true		Operator	true	warn	false	study.authors[] (role = data acquisition)	—	A. Smith	
+ImageAcquisition	instrument_qc	Instrument service / QC status	Last valid measurement before acquisition; adds trust.			true		InstrumentQc	true	warn	false	— (ADAM extension)	—	Serviced 2026-09; PSF measured 2026-10-15, within tolerance	
+Instrument															
+Instrument	manufacturer							string							
+Instrument	model							string							
+Instrument	name							string							
+Instrument	identifiers	Instrument identifier						InstrumentIdentifiers	true	block	true	image_acquisition[].imaging_instrument (text)	—	Booking system ID 1234; serial ABC123	
+Instrument	technique	Microscope type / technique				true		string		warn	true	image_acquisition[].imaging_instrument (text)	—	widefield; confocal; light-sheet	
+InstrumentIdentifiers															
+InstrumentIdentifiers	booking_system_id							string							
+InstrumentIdentifiers	serial_number							string							
+InstrumentIdentifiers	internal_id							string							
+Objective															
+Objective	magnification							string							
+Objective	numerical_aperture							string							
+Objective	immersion	Immersion	Immersion medium the lens is designed for (OME values).					ImmersionEnum							
+Objective	working_distance_mm	Working distance (mm)	Free working distance in mm, e.g. 0.14. The unit is in the key.					float							
+Objective	name	Name	As written on the lens, e.g. HC PL APO 63x/1.40 OIL CS2.					string							
+Objective	manufacturer	Manufacturer						string							
+Objective	model	Model						string							
+Objective	catalog_number	Catalog number	The vendor's part number.					string							
+Objective	url	Link	Vendor page, datasheet or manual of this part.					uri						
+Objective	correction	Correction	Optical correction class (LiMi list).					CorrectionEnum							
+Objective	contrast_modulation	Contrast modulation	Phase ring or other contrast element built in (LiMi list).					ContrastModulationEnum							
+Objective	dic	DIC	Suitable for DIC.					boolean							
+Detector															
+Detector	manufacturer							string							
+Detector	model							string							
+Detector	catalog_number	Catalog number	The vendor's part number.					string							
+Detector	url	Link	Vendor page, datasheet or manual of this part.					uri						
+Detector	type	Type	Kind of detector (OME values); a hybrid detector is Other, see details.					DetectorTypeEnum							
+Detector	details	Details	What kind, spectral range and use, e.g. GaAsP hybrid detector, most sensitive 550-750 nm.					string							
+AcquisitionChannel															
+AcquisitionChannel	channel_index							string							
+AcquisitionChannel	light_source							string							
+AcquisitionChannel	excitation_wavelength_nm							string							
+AcquisitionChannel	emission_filter							string							
+AcquisitionChannel	exposure	Exposure time / laser power / gain				true		Exposure	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	100 ms; 2 %	
+Exposure															
+Exposure	exposure_time_ms							string							
+Exposure	laser_power_percent							string							
+Exposure	gain							string							
+PhysicalSize															
+PhysicalSize	x_um							string							
+PhysicalSize	y_um							string							
+PhysicalSize	z_um							string							
+TimeLapse															
+TimeLapse	interval_s							string							
+TimeLapse	duration_s							string							
+Environment															
+Environment	temperature_c							string							
+Environment	co2_percent							string							
+Software															
+Software	name							string							
+Software	version							string							
+Operator															
+Operator	name							string							
+Operator	booking_user_id							string							
+Operator	orcid							string							
+Operator	training	Operator training status	Facility quality record: was the user trained on this system?			true		Training	true	warn	false	— (ADAM extension)	—	Trained on this system since 2026-03	
+Training															
+Training	trained_on_system							string							
+Training	trained_since							string							
+InstrumentQc															
+InstrumentQc	last_service_date							string							
+InstrumentQc	last_qc_date							string							
+InstrumentQc	qc_result							string							
+ImageData			The image files.												
+ImageData	id	Id	A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.		true			string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+ImageData	derived_from	Derived from	The ids of the parts this one comes from: image acquisition. A part can come from a part in another study component.		true		true	string							
+ImageData	description	Description	A short text for the reader: what this part is. Free text.			true		string			false	—	—	Raw images of the control condition	
+ImageData	files	File list	Into the crate.		true		true	ImageFile	true	block	false	BioImage Archive file list	—	raw/cell01.czi …	
+ImageData	summary	Number of images / data volume			true			DataSummary	true	block	false	—	—	24 files, 152 GB	
+ImageData	conversions	Conversions applied	Provenance.			true	true	Conversion	true	warn	false	—	—	CZI → OME-Zarr 0.5, sharded	
+ImageFile															
+ImageFile	path							string							
+ImageFile	name							string							
+ImageFile	format	File format			true			string		block	false	BioImage Archive file list	—	CZI; OME-Zarr 0.5	
+ImageFile	dimensions	Dimensions and size			true			Dimensions	true	block	false	— (read from files)	—	2048×2048×40×2×120, 16 bit	
+ImageFile	sha256	Checksums	Verified again on the server.		true			string		block	false	— (BagIt manifest)	—	sha256 per file	
+Dimensions															
+Dimensions	size_x							string							
+Dimensions	size_y							string							
+Dimensions	size_z							string							
+Dimensions	size_c							string							
+Dimensions	size_t							string							
+Dimensions	bit_depth							string							
+DataSummary															
+DataSummary	file_count							string							
+DataSummary	total_size_bytes							string							
+Conversion															
+Conversion	source_format							string							
+Conversion	target_format							string							
+Conversion	tool							string							
+Conversion	tool_version							string							
+ImageCorrelation			Alignment of correlative acquisitions.												
+ImageCorrelation	id	Id	A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.		true			string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+ImageCorrelation	derived_from	Derived from	The ids of the parts this one comes from: image data. A part can come from a part in another study component.		true		true	string							
+ImageCorrelation	description	Description	A short text for the reader: what this part is. Free text.			true		string			false	—	—	Light microscopy aligned to the electron tomogram	
+ImageCorrelation	spatial_and_temporal_alignment	Spatial and temporal alignment	* Required only for correlative studies.		true			string		at deposit	false	image_correlation.spatial_and_temporal_alignment	yes*	CLEM: aligned on fiducial beads	
+ImageCorrelation	fiducials_used	Fiducials used	* Correlative studies only.		true			string		at deposit	false	image_correlation.fiducials_used	yes*	200 nm TetraSpeck beads	
+ImageCorrelation	transformation_matrix	Transformation matrix	* Correlative studies only.		true			string		at deposit	false	image_correlation.transformation_matrix	yes*	affine 3×3	
+ImageAnalysis			How images were analysed.												
+ImageAnalysis	id	Id	A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.		true			string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+ImageAnalysis	derived_from	Derived from	The ids of the parts this one comes from: image data or an earlier analysis step. A part can come from a part in another study component.		true		true	string							
+ImageAnalysis	description	Description	A short text for the reader: what this part is. Free text.			true		string			false	—	—	Segmentation of mitochondria, count per cell	
+ImageAnalysis	analysis_overview	Analysis overview	* Required if analysis is deposited. Built from the fields below. Own crate, pointing to the raw data.		true			string		at deposit	false	image_analysis.analysis_overview	yes*	Nuclei segmented with Cellpose, tracked with TrackMate	
+ImageAnalysis	results	Analysis type / results					true	AnalysisResult	true	at deposit	false	appended to analysis_overview	—	segmentation masks; tracks; measurements	
+ImageAnalysis	method	Analysis method						AnalysisMethod	true	at deposit	false	appended to analysis_overview	—	Cellpose 3.0, cyto3, diameter 30	
+ImageAnalysis	input_data	Input data used					true	InputData	true	at deposit	false	—	—	this dataset's raw/ files	
+AnalysisResult															
+AnalysisResult	type							string							
+AnalysisResult	path							string							
+AnalysisMethod															
+AnalysisMethod	software							string							
+AnalysisMethod	version							string							
+AnalysisMethod	parameters							string							
+AnalysisMethod	operation_term_accession		Ontology term for the value: operation_term_accession (EDAM-Bioimaging, optional)					uriorcurie							
+InputData															
+InputData	crate_id							string							
+InputData	path							string							
+Annotations			Annotations for AI use (REMBI Annotations + MIFA).												
+Annotations	annotation_overview	Annotation overview	* Required if annotations are deposited.		true			string		at deposit	false	annotations.annotation_overview	yes*	Manual instance masks of nuclei in 40 images	
+Annotations	annotation_type	Annotation type						string		at deposit	false	annotations.annotation_type	no	instance segmentation; class labels	
+Annotations	annotation_method	Annotation method			true			string		at deposit	false	annotations.annotation_method	yes*	manual by 2 experts; model-assisted	
+Annotations	authors	Annotators	Expert, crowd or model.				true	Annotator	true	at deposit	false	annotations.authors[]	no	A. Smith (expert annotator)	
+Annotations	annotation_criteria	Annotation criteria						string		at deposit	false	annotations.annotation_criteria	no	Only in-focus nuclei; touching nuclei split	
+Annotations	annotation_coverage	Annotation coverage						string		at deposit	false	annotations.annotation_coverage	no	40 of 240 images, all nuclei per image	
+Annotations	annotation_confidence_level	Annotation confidence						string		at deposit	false	annotations.annotation_confidence_level	no	Inter-annotator IoU 0.91	
+Annotations	format	Annotation format						string		at deposit	false	— (file-level metadata)	—	OME-Zarr labels; COCO JSON	
+Annotations	model	Model and training data	Only if a model produced or assisted the annotations.					AnnotationModel	true	at deposit	false	— (MIFA, ADAM extension)	—	Cellpose cyto3 fine-tuned on 40 images	
+Annotations	data_split	Train / validation / test split						DataSplit	true	at deposit	false	— (MIFA, ADAM extension)	—	70/15/15 by cell line	
+Annotations	validation_metrics	Validation metrics						ValidationMetric	true	at deposit	false	— (MIFA, ADAM extension)	—	mean IoU 0.87 on test set	
+Annotations	limitations	Known biases / limitations						string		at deposit	false	— (MIFA, ADAM extension)	—	single cell line, one microscope	
+Annotator															
+Annotator	author_first_name	First name			true			string		at deposit		annotations.authors[].author_first_name	yes*		
+Annotator	author_last_name	Last name			true			string		at deposit		annotations.authors[].author_last_name	yes*		
+Annotator	email	Email						string				annotations.authors[].email	no		
+Annotator	orcid_id							string				annotations.authors[].orcid_id	no		
+Annotator	role							string				annotations.authors[].role	no		
+Annotator	organisation							string				annotations.authors[].organisation (organisation_name)	no		
+AnnotationModel															
+AnnotationModel	name							string							
+AnnotationModel	version							string							
+AnnotationModel	training_data							string							
+DataSplit															
+DataSplit	train							string							
+DataSplit	validation							string							
+DataSplit	test							string							
+DataSplit	split_rule							string							
+ValidationMetric															
+ValidationMetric	metric							string							
+ValidationMetric	value							string							
+ValidationMetric	dataset							string							
+Crate			Package information (RO-Crate).												
+Crate	id	Crate identifier and date	ro-crate-metadata.json references rembi.json.		true			CrateId	true	block	false	— (ro-crate-metadata.json)	—	uuid; 2026-11-03	
+Crate	uploader	Uploader			true			Uploader	true	block	false	— (ro-crate-metadata.json)	—	A. Smith (booking system user)	
+Crate	storage_path	Storage location			true			string		block	false	— (ro-crate-metadata.json)	—	/data/7203/126187/…	
+Crate	dmp_reference	Data management plan reference				true		DmpReference	true	warn	true	— (ro-crate-metadata.json)	—	DMP OPIDoR #…	
+CrateId															
+CrateId	uuid							string							
+CrateId	date							string							
+Uploader															
+Uploader	name							string							
+Uploader	booking_user_id							string							
+DmpReference															
+DmpReference	identifier							string							
+DmpReference	url							string							
+FacilityProfile			What a facility fills in once for every record made on its systems: name, institution, contact, acknowledgement. A record carries a copy.												
+FacilityProfile	id	Facility identifier	Short id, lower case with hyphens.		true			string							
+FacilityProfile	name	Facility name			true			string							
+FacilityProfile	affiliation	Institution			true			Affiliation	true						
+FacilityProfile	website	Facility website						uri							
+FacilityProfile	contact_email	Contact email						string							
+FacilityProfile	acknowledgement	Facility acknowledgement	Text to thank the facility in publications. Copied into Study.acknowledgements.			true		string							
+SystemProfile			What is known about one imaging system before any dataset is made on it: the instrument, its optics and detectors, software, environment control, and how to acknowledge it. Generated by the facility. A record carries a copy of the version valid on the acquisition date.												
+SystemProfile	id	System identifier	Short id, lower case with hyphens, e.g. leica-thunder.		true			string							
+SystemProfile	name	System name	Name as users know it.		true			string							
+SystemProfile	description	Description	What the system is and what it is for, in two or three sentences					string							
+SystemProfile	facility	Facility	Id of the FacilityProfile.		true			string							
+SystemProfile	valid_from	Valid from	The day this version of the profile came into effect. Set by the facility when something in the profile changes. A record copies the version valid on the acquisition date.					date							
+SystemProfile	instrument	Instrument			true			Instrument	true						
+SystemProfile	imaging_methods	Imaging methods	Methods available on this system.			true	true	ImagingMethodEnum							
+SystemProfile	objectives	Available objectives				true	true	Objective	true						
+SystemProfile	detectors	Detectors / cameras				true	true	Detector	true						
+SystemProfile	light_sources	Light sources	Lasers, LEDs and lamps of the system.				true	LightSource	true						
+SystemProfile	filter_sets	Filter sets	One entry per filter cube.				true	FilterSet	true						
+SystemProfile	other_equipment	Other equipment	Everything else of the system: stand, scanner, stage, incubation, autofocus, optics, accessories, software modules.				true	Component	true						
+SystemProfile	environmental_control_devices	Environmental control devices	Incubators and chambers that keep temperature, humidity, CO2 or O2 controlled during imaging (LiMi: EnvironmentalControlDevice).				true	EnvironmentalControlDevice	true						
+SystemProfile	software	Acquisition software						Software	true						
+SystemProfile	acknowledgement	System acknowledgement	Text to cite when this system was used, including funders that require it. Copied into Study.acknowledgements.			true		string							
+SystemProfile	funding	Funding of the instrument	Grants that paid for the instrument.				true	Funding	true						
+SystemProfile	installation_year	Installation year						integer							
+SystemProfile	out_of_service	Out of service	True while the system is out of service (broken, will not be repaired). Its page and spec sheet say so.					boolean							
+SystemProfile	web_page	Web page						uri							
+SystemProfile	user_guide	User guide						uri							
+SystemProfile	instrument_qc	Last service and QC	Updated by the facility after each service or metrology run.					InstrumentQc	true						
+FilterSet															
+FilterSet	name	Name	Typical fluorophores, e.g. GFP/Alexa 488.					string							
+FilterSet	manufacturer	Manufacturer						string							
+FilterSet	model	Model						string							
+FilterSet	filter_cube	Filter cube						string							
+FilterSet	url	Link	Vendor page, datasheet or manual of this part.					uri						
+FilterSet	light_source	Light source	LED or laser line.					string							
+FilterSet	excitation	Excitation filter						Filter	true						
+FilterSet	dichroic	Dichroic						Filter	true						
+FilterSet	emission	Emission filter						Filter	true						
+Filter															
+Filter	kind	Kind	Filter kind (OME values).					FilterKindEnum							
+Filter	from_nm	From (nm)	Lower edge; for a long-pass the cut-on, for a dichroic its edge.					float							
+Filter	to_nm	To (nm)	Upper edge; for a short-pass the cut-off.					float							
+Filter	raw	As written	As the vendor writes it, e.g. 525/50 or BP 460/50.					string							
+LightSource															
+LightSource	name	Name	e.g. Laser 488 nm, LED cyan, HXP 120.					string							
+LightSource	manufacturer	Manufacturer						string							
+LightSource	model	Model						string							
+LightSource	catalog_number	Catalog number	The vendor's part number.					string							
+LightSource	url	Link	Vendor page, datasheet or manual of this part.					uri						
+LightSource	type	Type	Kind of light source (OME elements).					LightSourceTypeEnum							
+LightSource	wavelength_nm	Wavelength (nm)	For a tunable source the shortest wavelength.					float							
+LightSource	wavelength_max_nm	Wavelength max (nm)	Tunable sources only: the longest wavelength.					float							
+LightSource	power_mw	Power (mW)						float							
+Component															
+Component	type	Type	Kind of equipment.					ComponentTypeEnum							
+Component	name	Name	As the facility names it, e.g. Perfect Focus System, Scanning stage inv. universal.					string							
+Component	manufacturer	Manufacturer						string							
+Component	model	Model						string							
+Component	catalog_number	Catalog number	The vendor's part number.					string							
+Component	url	Link	Vendor page, datasheet or manual of this part.					uri						
+Component	serial_number	Serial number						string							
+Component	details	Details						string							
+Component	quantity	Quantity	Only when more than one.					integer							
+EnvironmentalControlDevice			A device that controls the imaging environment of a system: temperature, humidity, CO2, O2. One per incubator or chamber (LiMi: EnvironmentalControlDevice).												
+EnvironmentalControlDevice	name	Name	As the facility names it, e.g. Tokai Hit STX top stage incubator.					string							
+EnvironmentalControlDevice	manufacturer	Manufacturer						string							
+EnvironmentalControlDevice	model	Model						string							
+EnvironmentalControlDevice	catalog_number	Catalog number	The vendor's part number.					string							
+EnvironmentalControlDevice	url	Link	Vendor page, datasheet or manual of this part.					uri							
+EnvironmentalControlDevice	temperature_control	Temperature control	How the temperature is controlled (LiMi list).					TemperatureControlEnum							
+EnvironmentalControlDevice	humidity_control	Humidity control	How the humidity is controlled (LiMi list).					HumidityControlEnum							
+EnvironmentalControlDevice	co2_control	CO2 control	How the CO2 is controlled (LiMi list).					Co2ControlEnum							
+EnvironmentalControlDevice	o2_control	O2 control	Whether the device controls the O2 level.					boolean							
+EnvironmentalControlDevice	perfusion	Perfusion	Whether the device supports perfusion of the sample.					boolean							
+EnvironmentalControlDevice	min_temperature_c	Lowest temperature (°C)	The lowest temperature the device can hold stably.					float							
+EnvironmentalControlDevice	max_temperature_c	Highest temperature (°C)	The highest temperature the device can hold stably.					float							
+EnvironmentalControlDevice	details	Details	Anything else worth knowing, e.g. the stand it fits or what the control covers.					string							

@@ -1,0 +1,3497 @@
+id: https://flexomics.github.io/ADAM/
+name: adam
+title: ADAM metadata schema
+version: 0.9.0
+default_prefix: adam
+default_range: string
+imports:
+- linkml:types
+prefixes:
+  linkml: https://w3id.org/linkml/
+  adam: https://flexomics.github.io/ADAM/
+  FBbi: http://purl.obolibrary.org/obo/FBbi_
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+enums:
+  LiveOrFixedEnum:
+    description: Whether the sample was imaged alive or after fixation.
+    permissible_values:
+      live: {}
+      fixed: {}
+  RecordStatusEnum:
+    description: Whether a record is still being written or finished.
+    permissible_values:
+      draft: {}
+      complete: {}
+  ImagingMethodEnum:
+    description: FBbi imaging methods (list from MIHCSME).
+    permissible_values:
+      microscopy:
+        meaning: FBbi:00000241
+        annotations:
+          category:
+            tag: category
+            value: General (parent term)
+        title: microscopy
+      microscopy_with_lenses:
+        meaning: FBbi:00000343
+        annotations:
+          category:
+            tag: category
+            value: General (parent term)
+        title: microscopy with lenses
+      light_microscopy:
+        meaning: FBbi:00000345
+        annotations:
+          category:
+            tag: category
+            value: General (parent term)
+        title: light microscopy
+      bright_field_microscopy:
+        meaning: FBbi:00000243
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: bright-field microscopy
+      dark_field_microscopy:
+        meaning: FBbi:00000244
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: dark-field microscopy
+      evanescent_wave_scattering:
+        meaning: FBbi:00000616
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: evanescent wave scattering
+      differential_interference_contrast_microscopy:
+        meaning: FBbi:00000245
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: differential interference contrast microscopy
+      fluorescence_microscopy:
+        meaning: FBbi:00000246
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: fluorescence microscopy
+      fluorescence_polarization_microscopy:
+        meaning: FBbi:00000603
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: fluorescence polarization microscopy
+      evanescent_wave_microscopy:
+        meaning: FBbi:00000617
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: evanescent wave microscopy
+      structured_illumination_microscopy:
+        meaning: FBbi:00000332
+        annotations:
+          category:
+            tag: category
+            value: Light – super-resolution
+        title: structured illumination microscopy (SIM)
+      sted_microscopy:
+        meaning: FBbi:00000334
+        annotations:
+          category:
+            tag: category
+            value: Light – super-resolution
+        title: stimulated emission depletion (STED)
+      storm:
+        meaning: FBbi:00000336
+        annotations:
+          category:
+            tag: category
+            value: Light – super-resolution
+        title: STORM (stochastic optical reconstruction microscopy)
+      palm:
+        meaning: FBbi:00000335
+        annotations:
+          category:
+            tag: category
+            value: Light – super-resolution
+        title: PALM (photoactivation localization microscopy)
+      phase_contrast_microscopy:
+        meaning: FBbi:00000247
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: phase contrast microscopy
+      polarization_microscopy:
+        meaning: FBbi:00000248
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: polarization microscopy
+      orientation_independent_polarization_microscopy:
+        meaning: FBbi:00000351
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: orientation-independent polarization microscopy
+      time_lapse_microscopy:
+        meaning: FBbi:00000249
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: time lapse microscopy
+      cars:
+        meaning: FBbi:00000370
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: CARS
+      oct:
+        meaning: FBbi:00000371
+        annotations:
+          category:
+            tag: category
+            value: Light – other
+        title: OCT
+      confocal_microscopy:
+        meaning: FBbi:00000251
+        annotations:
+          category:
+            tag: category
+            value: Light – confocal
+        title: confocal microscopy
+      single_spot_confocal_microscopy:
+        meaning: FBbi:00000252
+        annotations:
+          category:
+            tag: category
+            value: Light – confocal
+        title: single-spot confocal microscopy
+      spinning_disk_confocal_microscopy:
+        meaning: FBbi:00000253
+        annotations:
+          category:
+            tag: category
+            value: Light – confocal
+        title: spinning disk confocal microscopy
+      slit_scan_confocal_microscopy:
+        meaning: FBbi:00000392
+        annotations:
+          category:
+            tag: category
+            value: Light – confocal
+        title: slit-scan confocal microscopy
+      array_scan_confocal_microscopy:
+        meaning: FBbi:00000393
+        annotations:
+          category:
+            tag: category
+            value: Light – confocal
+        title: array-scan confocal microscopy
+      multi_photon_microscopy:
+        meaning: FBbi:00000255
+        annotations:
+          category:
+            tag: category
+            value: Light – multiphoton
+        title: multi-photon microscopy
+      two_photon_laser_scanning_microscopy:
+        meaning: FBbi:00000254
+        annotations:
+          category:
+            tag: category
+            value: Light – multiphoton
+        title: two-photon laser scanning microscopy
+      spim:
+        meaning: FBbi:00000369
+        annotations:
+          category:
+            tag: category
+            value: Light – light sheet
+        title: SPIM
+      flip:
+        meaning: FBbi:00000365
+        annotations:
+          category:
+            tag: category
+            value: Light – fluorescence technique
+        title: FLIP
+      frap:
+        meaning: FBbi:00000366
+        annotations:
+          category:
+            tag: category
+            value: Light – fluorescence technique
+        title: FRAP
+      fret:
+        meaning: FBbi:00000367
+        annotations:
+          category:
+            tag: category
+            value: Light – fluorescence technique
+        title: FRET
+      flim:
+        meaning: FBbi:00000368
+        annotations:
+          category:
+            tag: category
+            value: Light – fluorescence technique
+        title: FLIM
+      scanning_probe_microscopy:
+        meaning: FBbi:00000344
+        annotations:
+          category:
+            tag: category
+            value: Scanning probe
+        title: scanning probe microscopy
+      atomic_force_microscopy:
+        meaning: FBbi:00000259
+        annotations:
+          category:
+            tag: category
+            value: Scanning probe
+        title: atomic force microscopy
+      scanning_tunneling_microscopy:
+        meaning: FBbi:00000347
+        annotations:
+          category:
+            tag: category
+            value: Scanning probe
+        title: scanning tunneling microscopy
+      nearfield_scanning_optical_microscopy_ansom:
+        meaning: FBbi:00000348
+        annotations:
+          category:
+            tag: category
+            value: Scanning probe
+        title: nearfield scanning optical microscopy (ANSOM)
+      ansom:
+        meaning: FBbi:00000349
+        annotations:
+          category:
+            tag: category
+            value: Scanning probe
+        title: ANSOM
+      x_ray_microscopy:
+        meaning: FBbi:00000260
+        annotations:
+          category:
+            tag: category
+            value: X-ray
+        title: X-ray microscopy
+  ImmersionEnum:
+    description: Objective immersion media, as in OME 2016-06 (Objective, Immersion).
+    permissible_values:
+      Oil:
+        title: Oil
+      Water:
+        title: Water
+      WaterDipping:
+        title: Water dipping
+      Air:
+        title: Air
+      Multi:
+        title: Multi-immersion
+      Glycerol:
+        title: Glycerol
+      Other:
+        title: Other
+  DetectorTypeEnum:
+    description: Detector types, as in OME 2016-06 (Detector, Type).
+    permissible_values:
+      CCD:
+        title: CCD
+      IntensifiedCCD:
+        title: Intensified CCD
+      AnalogVideo:
+        title: Analog video
+      PMT:
+        title: PMT
+      Photodiode:
+        title: Photodiode
+      Spectroscopy:
+        title: Spectroscopy
+      LifetimeImaging:
+        title: Lifetime imaging
+      CorrelationSpectroscopy:
+        title: Correlation spectroscopy
+      FTIR:
+        title: FTIR
+      EMCCD:
+        title: EMCCD
+      APD:
+        title: APD
+      CMOS:
+        title: CMOS
+      EBCCD:
+        title: EBCCD
+      Other:
+        title: Other
+  LightSourceTypeEnum:
+    description: Light source kinds, as the OME light source elements.
+    permissible_values:
+      Laser:
+        title: Laser
+      LED:
+        title: LED
+      Arc:
+        title: Arc lamp
+      Filament:
+        title: Filament lamp
+      Other:
+        title: Other
+  FilterKindEnum:
+    description: Filter kinds, as in OME 2016-06 (Filter, Type).
+    permissible_values:
+      BandPass:
+        title: Band-pass
+      LongPass:
+        title: Long-pass
+      ShortPass:
+        title: Short-pass
+      MultiPass:
+        title: Multi-pass
+      Dichroic:
+        title: Dichroic
+      Tuneable:
+        title: Tuneable
+      NeutralDensity:
+        title: Neutral density
+      Other:
+        title: Other
+  ComponentTypeEnum:
+    description: Kinds of equipment beyond objectives, detectors, light sources and
+      filters (the Type of EQ-Inventory).
+    permissible_values:
+      stand_system:
+        title: Stand / system
+      scanner:
+        title: Scanner
+      stage_insert:
+        title: Stage / insert
+      incubation:
+        title: Incubation
+      autofocus:
+        title: Autofocus
+      optics:
+        title: Optics
+      accessory:
+        title: Accessory
+      software:
+        title: Software
+      filter_wheel:
+        title: Image splitter / filter wheel
+      camera_adapter:
+        title: Camera adapter
+      computer_storage:
+        title: Computer / storage
+      other:
+        title: Other
+  CorrectionEnum:
+    description: Objective correction classes, as in the LiMi model (Objective, Correction).
+    permissible_values:
+      Achro:
+        title: Achro
+      Achromat:
+        title: Achromat
+      Achroplan:
+        title: Achroplan
+      Acroplan:
+        title: Acroplan
+      Apo:
+        title: Apo
+      Apochromat:
+        title: Apochromat
+      C-Achroplan:
+        title: C-Achroplan
+      EF:
+        title: EF
+      Fl:
+        title: Fl
+      Fluar:
+        title: Fluar
+      Fluor:
+        title: Fluor
+      Fluotar:
+        title: Fluotar
+      Lambda:
+        title: Lambda
+      N:
+        title: N
+      Neofluar:
+        title: Neofluar
+      NPL:
+        title: NPL
+      Pl:
+        title: Pl
+      Plan:
+        title: Plan
+      Plano:
+        title: Plano
+      PlanApo:
+        title: PlanApo
+      PlanApochromat:
+        title: PlanApochromat
+      PlanFluor:
+        title: PlanFluor
+      PlanNeofluar:
+        title: PlanNeofluar
+      SuperFluor:
+        title: SuperFluor
+      UPLAN:
+        title: UPLAN
+      UPlanApo:
+        title: UPlanApo
+      UPlanFl:
+        title: UPlanFl
+      UV:
+        title: UV
+      VioletCorrected:
+        title: VioletCorrected
+      Other:
+        title: Other
+  ContrastModulationEnum:
+    description: Contrast modulation of an objective, as in the LiMi model.
+    permissible_values:
+      None:
+        title: None
+      Ph1:
+        title: Ph1
+      Ph2:
+        title: Ph2
+      Ph3:
+        title: Ph3
+      Hoffman:
+        title: Hoffman
+      VAREL:
+        title: VAREL
+      Other:
+        title: Other
+  TemperatureControlEnum:
+    description: How the temperature is controlled, as in the LiMi model (EnvironmentalControlDevice).
+    permissible_values:
+      None:
+        title: None
+      Cage-incubator enclosure:
+        title: Cage-incubator enclosure
+      Objective heater:
+        description: LiMi spells it 'Objective heather'.
+        title: Objective heater
+      Stage-top chamber:
+        title: Stage-top chamber
+      Other:
+        title: Other
+  HumidityControlEnum:
+    description: How the humidity is controlled, as in the LiMi model.
+    permissible_values:
+      None:
+        title: None
+      Active:
+        title: Active
+      Passive:
+        title: Passive
+      Mineral oil:
+        title: Mineral oil
+      Water-bath:
+        title: Water-bath
+      Other:
+        title: Other
+  Co2ControlEnum:
+    description: How the CO2 is controlled, as in the LiMi model.
+    permissible_values:
+      None:
+        title: None
+      Gas mixer:
+        title: Gas mixer
+      Pre-mixed:
+        title: Pre-mixed
+      Other:
+        title: Other
+classes:
+  AdamRecord:
+    description: 'One ADAM metadata record: a study with its parts, and a copy of
+      the facility and system profiles used.'
+    attributes:
+      study:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        title: Study
+        range: Study
+        required: true
+        inlined: true
+      study_components:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          rembi_target:
+            tag: rembi_target
+            value: study_components[]
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        range: StudyComponent
+        required: true
+        multivalued: true
+        inlined: true
+        minimum_cardinality: 1
+      annotations:
+        range: Annotations
+        inlined: true
+      crate:
+        range: Crate
+        inlined: true
+      facility:
+        description: A copy of the profile of the facility that made the record, as
+          it was at the acquisition.
+        title: Facility
+        range: FacilityProfile
+        required: true
+        inlined: true
+      systems:
+        description: A copy of the profile of each microscope used, as it was at the
+          acquisition (the version valid on the acquisition date). An image acquisition
+          names its entry with system_profile.
+        title: Systems
+        range: SystemProfile
+        required: true
+        multivalued: true
+        inlined: true
+        minimum_cardinality: 1
+      status:
+        annotations:
+          example:
+            tag: example
+            value: draft
+        description: 'draft: the record is still being written (the required fields
+          are not enforced); complete: the schema is enforced. A record without a
+          status counts as complete.'
+        title: Record status
+        range: RecordStatusEnum
+    tree_root: true
+  Study:
+    description: Context of the imaging experiment(s) (REMBI Study).
+    attributes:
+      title:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.title
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Mitochondrial dynamics in HeLa under stress
+        description: One study = one research question; reused for every upload of
+          the study.
+        title: Study title
+        range: string
+        required: true
+      description:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.description
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Live imaging of mitochondrial fission after …
+        description: 'Required by REMBI: becomes mandatory at deposit.'
+        title: Study description
+        range: string
+        required: true
+        recommended: true
+      keywords:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.keywords
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: mitochondria; live imaging; HeLa
+        description: Free terms; ontology terms optional (see ongoing discussion).
+        title: Keywords
+        range: string
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      keyword_term_accession:
+        description: 'Ontology term for the value: keyword_term_accession (EFO, optional)'
+        range: uriorcurie
+      project_id:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.links[] (link_type = project)
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: Project 7203 / facility register project
+        description: 'The project the data belong to: the project number in your booking
+          system (user work), or the facility''s register ID (facility projects).
+          Leave empty if there is none.'
+        title: Project
+        range: string
+      principal_investigator:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[] (role = principal investigator)
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Jane Doe, jane.doe@example.org, 0000-…
+        description: 'ORCID: ask once, remember.'
+        title: Principal investigator
+        range: Author
+        required: true
+        inlined: true
+      authors:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[]
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: J. Doe (PI), A. Smith (data acquisition)
+        description: 'REMBI requires first_name, last_name, affiliation. Roles: e.g.
+          CRediT terms.'
+        title: Contributors / authors
+        range: Author
+        required: true
+        recommended: true
+        multivalued: true
+        inlined: true
+        minimum_cardinality: 1
+      funding:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.funding
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: ANR-24-…
+        description: Often already in the DMP.
+        title: Funding
+        range: Funding
+        inlined: true
+      publications:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: study.publications[]
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: 10.1038/…
+        description: Usually known only later.
+        title: Publications
+        range: Publication
+        multivalued: true
+        inlined: true
+      license:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.license
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: CC BY 4.0; no restrictions
+        description: Same field as the study licence.
+        title: Access conditions / terms of reuse
+        range: string
+      private_until_date:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.private_until_date
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: '2027-06-30'
+        title: Release date / embargo
+        range: date
+        required: true
+      acknowledgements:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.acknowledgements
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: Example Imaging Facility, Example University
+        description: Prefill the facility's acknowledgement automatically.
+        title: Acknowledgements
+        range: string
+        recommended: true
+      links:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: study.links[]
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: BioImage Archive S-BIAD…, GitHub repo
+        title: Related datasets / links
+        range: Link
+        multivalued: true
+        inlined: true
+      rembi_version:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: rembi_version (every object)
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: '1.5'
+        description: Set automatically.
+        title: REMBI version
+        range: string
+        required: true
+  Author:
+    attributes:
+      first_name:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].first_name
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        title: First name
+        range: string
+        required: true
+      last_name:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].last_name
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        title: Last name
+        range: string
+        required: true
+      email:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].email
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      orcid:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].orcid
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      affiliation:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].affiliation
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Example University, Unit X
+        title: Affiliation / organisation
+        range: Affiliation
+        required: true
+        recommended: true
+        inlined: true
+      role:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].role
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+  Affiliation:
+    attributes:
+      name:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].affiliation.name
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        title: Organisation name
+        range: string
+        required: true
+      address:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].affiliation.address (OrganisationInfo form)
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      url:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[].affiliation.url (OrganisationURL form)
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      ror_id:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: — (REMBI has it for annotation authors only)
+          rembi_required:
+            tag: rembi_required
+            value: —
+        range: string
+  Funding:
+    attributes:
+      funding_statement:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          rembi_target:
+            tag: rembi_target
+            value: study.funding.funding_statement
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+        title: Funding statement
+        range: string
+        required: true
+      grant_references:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.funding.grant_references[]
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        description: 'Grants that paid for the study: an identifier and its funder
+          each.'
+        range: GrantReference
+        multivalued: true
+        inlined: true
+  GrantReference:
+    description: 'One grant: its identifier and the funder (REMBI: GrantReference).'
+    attributes:
+      identifier:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          rembi_target:
+            tag: rembi_target
+            value: study.funding.grant_references[].identifier
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+        description: The number or code the funder gave the grant.
+        title: Grant identifier
+        range: string
+        required: true
+      funder:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          rembi_target:
+            tag: rembi_target
+            value: study.funding.grant_references[].funder
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+        description: Name of the organisation that gave the grant.
+        title: Funder
+        range: string
+        required: true
+  Publication:
+    attributes:
+      title:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          rembi_target:
+            tag: rembi_target
+            value: study.publications[].title
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+        title: Publication title
+        range: string
+        required: true
+      authors:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.publications[].authors
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      doi:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.publications[].doi
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      year:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.publications[].year
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      pubmed_id:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.publications[].pubmed_id
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+  Link:
+    attributes:
+      link_url:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          rembi_target:
+            tag: rembi_target
+            value: study.links[].link_url
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+        title: Link address
+        range: string
+        required: true
+      link_type:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.links[].link_type
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      link_description:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: study.links[].link_description
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+  StudyComponent:
+    description: 'A coherent piece of work in a study: its biosamples, specimens,
+      image acquisitions, image data and analysis, with the chain between them written
+      down (derived_from).'
+    attributes:
+      id:
+        description: A short name for this study component, for example c1. Unique
+          in the record, like the id of every other part.
+        title: Id
+        range: string
+        required: true
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      name:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study_components[].name
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Time-lapse, condition A
+        description: One component per experiment or condition series.
+        title: Component name
+        range: string
+        required: true
+        recommended: true
+      experiment_id:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 2026-01-01_epoxyd-embedding
+        description: 'The experiment''s name as the project plan defines it, the same
+          for its lab notebook entry and its data folder: the ISO date (YYYY-MM-DD),
+          an underscore, and a short description with words joined by hyphens. Letters,
+          digits and hyphens only: no spaces, accents or special characters.'
+        title: Experiment ID
+        range: string
+        pattern: ^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])_[A-Za-z0-9]+(-[A-Za-z0-9]+)*$
+      description:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: study_components[].description
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Cells imaged every 30 s for 1 h
+        title: Component description
+        range: string
+        required: true
+        recommended: true
+      experimental_design:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: appended to study_components[].description
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: drug vs DMSO, 3 time points
+        description: No own REMBI field. ADAM extension.
+        title: Experimental design / variables
+        range: string
+      biosamples:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          rembi_target:
+            tag: rembi_target
+            value: sample[]
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        description: 'The biosamples this component makes. A component can instead
+          refer to a biosample of another component (derived_from). REMBI requires
+          a biosample: the record needs at least one, checked by site-extra/check_refs.py.'
+        range: Biosample
+        multivalued: true
+        inlined: true
+      specimens:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          rembi_target:
+            tag: rembi_target
+            value: specimen[]
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        range: Specimen
+        required: true
+        multivalued: true
+        inlined: true
+        minimum_cardinality: 1
+      image_acquisitions:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[]
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        range: ImageAcquisition
+        required: true
+        multivalued: true
+        inlined: true
+        minimum_cardinality: 1
+      image_data:
+        range: ImageData
+        required: true
+        multivalued: true
+        inlined: true
+        minimum_cardinality: 1
+      image_correlation:
+        range: ImageCorrelation
+        multivalued: true
+        inlined: true
+      image_analysis:
+        range: ImageAnalysis
+        multivalued: true
+        inlined: true
+  Biosample:
+    description: 'The biological material itself, before any preparation for imaging:
+      for example HeLa cells in a flask, or a piece of mouse liver. One biosample
+      can give several specimens.'
+    attributes:
+      id:
+        description: A short name that other parts use to refer to this one, for example
+          b1 or a2. Unique in the record.
+        title: Id
+        range: string
+        required: true
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      biological_entity:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: sample[].biological_entity
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: HeLa cells
+        description: Core of any reuse.
+        title: Biological entity
+        range: string
+        required: true
+      biological_entity_term_accession:
+        description: 'Ontology term for the value: biological_entity_term_accession
+          (CL / UBERON)'
+        range: uriorcurie
+      organism:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: sample[].organism
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Homo sapiens (NCBITaxon:9606)
+        description: Dropdown of common organisms; taxon ID added by the tool.
+        title: Organism
+        range: Organism
+        required: true
+        inlined: true
+      description:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: sample[].description
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: Cervical cancer cell line, passage 12
+        title: Biosample description
+        range: string
+        recommended: true
+      intrinsic_variables:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: sample[].intrinsic_variables
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: HeLa Kyoto, mito-GFP stable line
+        description: Genotype, cell line, strain, sex, age, developmental stage. Cellosaurus
+          ID for cell lines if known.
+        title: Intrinsic variables
+        range: string
+        recommended: true
+      cell_line_term_accession:
+        description: 'Ontology term for the value: cell_line_term_accession (Cellosaurus)'
+        range: uriorcurie
+      extrinsic_variables:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: sample[].extrinsic_variables
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: CCCP 10 µM, 30 min
+        description: 'Treatment, drug, dose, duration. Changes between uploads: ask
+          to confirm, don''t reuse blindly.'
+        title: Extrinsic variables
+        range: string
+        recommended: true
+      treatment_term_accession:
+        description: 'Ontology term for the value: treatment_term_accession (ChEBI)'
+        range: uriorcurie
+      experimental_variables:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: sample[].experimental_variables
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: drug concentration
+        description: What was varied.
+        title: Experimental variables
+        range: string
+        recommended: true
+      biosafety:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: — (ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 'BSL2; APAFIS #…'
+        description: Not REMBI, but often required by the institute.
+        title: Biosafety level / ethics or permit
+        range: Biosafety
+        recommended: true
+        inlined: true
+  Organism:
+    attributes:
+      scientific_name:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          rembi_target:
+            tag: rembi_target
+            value: sample[].organism.scientific_name
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        title: Scientific name
+        range: string
+        required: true
+      common_name:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: sample[].organism.common_name
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      ncbi_taxon:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          rembi_target:
+            tag: rembi_target
+            value: sample[].organism.ncbi_taxon
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        title: NCBI taxon
+        range: string
+        required: true
+  Biosafety:
+    attributes:
+      biosafety_level:
+        range: string
+      permit_reference:
+        range: string
+  Specimen:
+    description: 'What is put under the microscope after preparation: for example
+      fixed, stained cells on a coverslip, or tissue sections on a slide. A specimen
+      comes from a biosample.'
+    attributes:
+      id:
+        description: A short name that other parts use to refer to this one, for example
+          b1 or a2. Unique in the record.
+        title: Id
+        range: string
+        required: true
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      derived_from:
+        description: 'The ids of the parts this one comes from: biosample. A part
+          can come from a part in another study component.'
+        title: Derived from
+        range: string
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      description:
+        annotations:
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Fixed HeLa cells, stained for TOM20 and DAPI
+        description: 'A short text for the reader: what this part is. Free text.'
+        title: Description
+        range: string
+        recommended: true
+      sample_preparation:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: specimen[].sample_preparation
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Fixed 4 % PFA 10 min, permeabilised …
+        description: Required by REMBI. Link to a protocol in your lab notebook instead
+          of copying text. The specimen fields below are appended to it on export.
+        title: Sample preparation protocol
+        range: string
+        required: true
+        recommended: true
+      growth_protocol:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: specimen[].growth_protocol
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: DMEM 10 % FBS, 37 °C, 5 % CO2
+        title: Growth protocol / culture conditions
+        range: string
+        recommended: true
+      live_or_fixed:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: appended to specimen[].sample_preparation
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: live
+        title: Live or fixed
+        range: LiveOrFixedEnum
+        recommended: true
+      mounting:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: appended to specimen[].sample_preparation
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: glass-bottom dish; CUBIC clearing
+        title: Mounting / embedding / clearing
+        range: string
+        recommended: true
+      channels:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: appended to specimen[].sample_preparation
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Ch1 mito-GFP → mitochondria (genetic); Ch2 SiR-DNA → DNA (dye)
+        description: Match channels by name/wavelength from the image. REMBI 1.5 has
+          no channel object.
+        title: Labels per channel
+        range: SpecimenChannel
+        recommended: true
+        multivalued: true
+        inlined: true
+      antibodies:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: appended to specimen[].sample_preparation
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: anti-TOM20, rabbit, RRID:AB_…, 1:500
+        description: RRID makes it reusable.
+        title: Antibodies
+        range: Antibody
+        recommended: true
+        multivalued: true
+        inlined: true
+      contrast_mechanism:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: appended to specimen[].sample_preparation
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: fluorescence
+        title: Signal / contrast mechanism
+        range: string
+        recommended: true
+  SpecimenChannel:
+    attributes:
+      channel_id:
+        range: string
+      visualisation_method:
+        range: string
+      entity:
+        range: string
+      label:
+        range: string
+      visualisation_method_term_accession:
+        description: 'Ontology term for the value: visualisation_method_term_accession
+          (FBbi); entity_term_accession (UniProt)'
+        range: uriorcurie
+  Antibody:
+    attributes:
+      target:
+        range: string
+      host:
+        range: string
+      clone:
+        range: string
+      rrid:
+        range: string
+      dilution:
+        range: string
+  ImageAcquisition:
+    description: How the images were acquired.
+    attributes:
+      id:
+        description: A short name that other parts use to refer to this one, for example
+          b1 or a2. Unique in the record.
+        title: Id
+        range: string
+        required: true
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      derived_from:
+        description: 'The ids of the parts this one comes from: specimen. A part can
+          come from a part in another study component.'
+        title: Derived from
+        range: string
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      description:
+        annotations:
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Confocal, 63x oil, three channels, z-stack
+        description: 'A short text for the reader: what this part is. Free text.'
+        title: Description
+        range: string
+        recommended: true
+      imaging_method:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].imaging_method
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: fluorescence microscopy (FBbi:00000246)
+        description: 'Was listed under Study component; REMBI puts it in Image acquisition.
+          Vocabulary: see ongoing discussion.'
+        title: Imaging method
+        range: ImagingMethodEnum
+        required: true
+      imaging_method_term_accession:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].imaging_method.ontology_id
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+        description: Ontology term (FBbi) of imaging_method. Filled from the method
+          chosen; REMBI requires it. The ontology name (FBbi) is written on export.
+        title: Imaging method term
+        range: uriorcurie
+        required: true
+      instrument:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].imaging_instrument (text)
+          rembi_required:
+            tag: rembi_required
+            value: 'yes'
+          example:
+            tag: example
+            value: Leica Thunder
+        description: Never typed by the user.
+        title: Instrument
+        range: Instrument
+        required: true
+        inlined: true
+      system_profile:
+        description: Id of the entry in the record's systems list that describes the
+          microscope. The instrument, objective and detector fields were filled from
+          it. ADAM extension.
+        title: System profile
+        range: string
+        recommended: true
+      objective:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].image_acquisition_parameters (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 63×/1.40 oil
+        description: 'Required by ADAM, not by REMBI: REMBI has no objective field,
+          the objective goes into the free text image_acquisition_parameters. Bio-Formats
+          usually reads it from the image file.'
+        title: Objective
+        range: Objective
+        required: true
+        inlined: true
+      detector:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].imaging_instrument (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Leica K8 sCMOS
+        title: Detector / camera
+        range: Detector
+        recommended: true
+        inlined: true
+      channels:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].image_acquisition_parameters (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 488 nm / 525/50
+        title: Light source, excitation / emission per channel
+        range: AcquisitionChannel
+        recommended: true
+        multivalued: true
+        inlined: true
+      physical_size:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].image_acquisition_parameters (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 0.103 × 0.103 × 0.3 µm
+        description: Without it images can't be measured; block if missing.
+        title: Pixel / voxel size
+        range: PhysicalSize
+        required: true
+        inlined: true
+      time_lapse:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].image_acquisition_parameters (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 30 s, 1 h
+        title: Time-lapse interval / duration
+        range: TimeLapse
+        recommended: true
+        inlined: true
+      environment:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].image_acquisition_parameters (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 37 °C, 5 % CO2
+        title: Environmental conditions
+        range: Environment
+        recommended: true
+        inlined: true
+      software:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].image_acquisition_parameters (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: LAS X 5.1
+        title: Acquisition software and version
+        range: Software
+        recommended: true
+        inlined: true
+      acquisition_datetime:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (file level)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 2026-11-03T14:05
+        title: Acquisition date and time
+        range: datetime
+      operator:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: study.authors[] (role = data acquisition)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: A. Smith
+        description: The booking system matches instrument + time.
+        title: Operator
+        range: Operator
+        recommended: true
+        inlined: true
+      instrument_qc:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Serviced 2026-09; PSF measured 2026-10-15, within tolerance
+        description: Last valid measurement before acquisition; adds trust.
+        title: Instrument service / QC status
+        range: InstrumentQc
+        recommended: true
+        inlined: true
+  Instrument:
+    attributes:
+      manufacturer:
+        range: string
+      model:
+        range: string
+      name:
+        range: string
+      identifiers:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].imaging_instrument (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Booking system ID 1234; serial ABC123
+        title: Instrument identifier
+        range: InstrumentIdentifiers
+        inlined: true
+      technique:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].imaging_instrument (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: widefield; confocal; light-sheet
+        title: Microscope type / technique
+        range: string
+        recommended: true
+  InstrumentIdentifiers:
+    attributes:
+      booking_system_id:
+        range: string
+      serial_number:
+        range: string
+      internal_id:
+        range: string
+  Objective:
+    attributes:
+      magnification:
+        range: string
+      numerical_aperture:
+        range: string
+      immersion:
+        description: Immersion medium the lens is designed for (OME values).
+        title: Immersion
+        range: ImmersionEnum
+      working_distance_mm:
+        description: Free working distance in mm, e.g. 0.14. The unit is in the key.
+        title: Working distance (mm)
+        range: float
+      name:
+        description: As written on the lens, e.g. HC PL APO 63x/1.40 OIL CS2.
+        title: Name
+        range: string
+      manufacturer:
+        title: Manufacturer
+        range: string
+      model:
+        title: Model
+        range: string
+      catalog_number:
+        description: The vendor's part number.
+        title: Catalog number
+        range: string
+      url:
+        description: Vendor page, datasheet or manual of this part.
+        title: Link
+        range: uri
+      correction:
+        description: Optical correction class (LiMi list).
+        title: Correction
+        range: CorrectionEnum
+      contrast_modulation:
+        description: Phase ring or other contrast element built in (LiMi list).
+        title: Contrast modulation
+        range: ContrastModulationEnum
+      dic:
+        description: Suitable for DIC.
+        title: DIC
+        range: boolean
+  Detector:
+    attributes:
+      manufacturer:
+        range: string
+      model:
+        range: string
+      catalog_number:
+        description: The vendor's part number.
+        title: Catalog number
+        range: string
+      url:
+        description: Vendor page, datasheet or manual of this part.
+        title: Link
+        range: uri
+      type:
+        description: Kind of detector (OME values); a hybrid detector is Other, see
+          details.
+        title: Type
+        range: DetectorTypeEnum
+      details:
+        description: What kind, spectral range and use, e.g. GaAsP hybrid detector,
+          most sensitive 550-750 nm.
+        title: Details
+        range: string
+  AcquisitionChannel:
+    attributes:
+      channel_index:
+        range: string
+      light_source:
+        range: string
+      excitation_wavelength_nm:
+        range: string
+      emission_filter:
+        range: string
+      exposure:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_acquisition[].image_acquisition_parameters (text)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 100 ms; 2 %
+        title: Exposure time / laser power / gain
+        range: Exposure
+        recommended: true
+        inlined: true
+  Exposure:
+    attributes:
+      exposure_time_ms:
+        range: string
+      laser_power_percent:
+        range: string
+      gain:
+        range: string
+  PhysicalSize:
+    attributes:
+      x_um:
+        range: string
+      y_um:
+        range: string
+      z_um:
+        range: string
+  TimeLapse:
+    attributes:
+      interval_s:
+        range: string
+      duration_s:
+        range: string
+  Environment:
+    attributes:
+      temperature_c:
+        range: string
+      co2_percent:
+        range: string
+  Software:
+    attributes:
+      name:
+        range: string
+      version:
+        range: string
+  Operator:
+    attributes:
+      name:
+        range: string
+      booking_user_id:
+        range: string
+      orcid:
+        range: string
+      training:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Trained on this system since 2026-03
+        description: 'Facility quality record: was the user trained on this system?'
+        title: Operator training status
+        range: Training
+        recommended: true
+        inlined: true
+  Training:
+    attributes:
+      trained_on_system:
+        range: string
+      trained_since:
+        range: string
+  InstrumentQc:
+    attributes:
+      last_service_date:
+        range: string
+      last_qc_date:
+        range: string
+      qc_result:
+        range: string
+  ImageData:
+    description: The image files.
+    attributes:
+      id:
+        description: A short name that other parts use to refer to this one, for example
+          b1 or a2. Unique in the record.
+        title: Id
+        range: string
+        required: true
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      derived_from:
+        description: 'The ids of the parts this one comes from: image acquisition.
+          A part can come from a part in another study component.'
+        title: Derived from
+        range: string
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      description:
+        annotations:
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Raw images of the control condition
+        description: 'A short text for the reader: what this part is. Free text.'
+        title: Description
+        range: string
+        recommended: true
+      files:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: BioImage Archive file list
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: raw/cell01.czi …
+        description: Into the crate.
+        title: File list
+        range: ImageFile
+        required: true
+        multivalued: true
+        inlined: true
+        minimum_cardinality: 1
+      summary:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 24 files, 152 GB
+        title: Number of images / data volume
+        range: DataSummary
+        required: true
+        inlined: true
+      conversions:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: CZI → OME-Zarr 0.5, sharded
+        description: Provenance.
+        title: Conversions applied
+        range: Conversion
+        recommended: true
+        multivalued: true
+        inlined: true
+  ImageFile:
+    attributes:
+      path:
+        range: string
+      name:
+        range: string
+      format:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: BioImage Archive file list
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: CZI; OME-Zarr 0.5
+        title: File format
+        range: string
+        required: true
+      dimensions:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (read from files)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 2048×2048×40×2×120, 16 bit
+        title: Dimensions and size
+        range: Dimensions
+        required: true
+        inlined: true
+      sha256:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (BagIt manifest)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: sha256 per file
+        description: Verified again on the server.
+        title: Checksums
+        range: string
+        required: true
+  Dimensions:
+    attributes:
+      size_x:
+        range: string
+      size_y:
+        range: string
+      size_z:
+        range: string
+      size_c:
+        range: string
+      size_t:
+        range: string
+      bit_depth:
+        range: string
+  DataSummary:
+    attributes:
+      file_count:
+        range: string
+      total_size_bytes:
+        range: string
+  Conversion:
+    attributes:
+      source_format:
+        range: string
+      target_format:
+        range: string
+      tool:
+        range: string
+      tool_version:
+        range: string
+  ImageCorrelation:
+    description: Alignment of correlative acquisitions.
+    attributes:
+      id:
+        description: A short name that other parts use to refer to this one, for example
+          b1 or a2. Unique in the record.
+        title: Id
+        range: string
+        required: true
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      derived_from:
+        description: 'The ids of the parts this one comes from: image data. A part
+          can come from a part in another study component.'
+        title: Derived from
+        range: string
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      description:
+        annotations:
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Light microscopy aligned to the electron tomogram
+        description: 'A short text for the reader: what this part is. Free text.'
+        title: Description
+        range: string
+        recommended: true
+      spatial_and_temporal_alignment:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_correlation.spatial_and_temporal_alignment
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+          example:
+            tag: example
+            value: 'CLEM: aligned on fiducial beads'
+        description: '* Required only for correlative studies.'
+        title: Spatial and temporal alignment
+        range: string
+        required: true
+      fiducials_used:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_correlation.fiducials_used
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+          example:
+            tag: example
+            value: 200 nm TetraSpeck beads
+        description: '* Correlative studies only.'
+        title: Fiducials used
+        range: string
+        required: true
+      transformation_matrix:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_correlation.transformation_matrix
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+          example:
+            tag: example
+            value: affine 3×3
+        description: '* Correlative studies only.'
+        title: Transformation matrix
+        range: string
+        required: true
+  ImageAnalysis:
+    description: How images were analysed.
+    attributes:
+      id:
+        description: A short name that other parts use to refer to this one, for example
+          b1 or a2. Unique in the record.
+        title: Id
+        range: string
+        required: true
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      derived_from:
+        description: 'The ids of the parts this one comes from: image data or an earlier
+          analysis step. A part can come from a part in another study component.'
+        title: Derived from
+        range: string
+        required: true
+        multivalued: true
+        minimum_cardinality: 1
+      description:
+        annotations:
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Segmentation of mitochondria, count per cell
+        description: 'A short text for the reader: what this part is. Free text.'
+        title: Description
+        range: string
+        recommended: true
+      analysis_overview:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: image_analysis.analysis_overview
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+          example:
+            tag: example
+            value: Nuclei segmented with Cellpose, tracked with TrackMate
+        description: '* Required if analysis is deposited. Built from the fields below.
+          Own crate, pointing to the raw data.'
+        title: Analysis overview
+        range: string
+        required: true
+      results:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: appended to analysis_overview
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: segmentation masks; tracks; measurements
+        title: Analysis type / results
+        range: AnalysisResult
+        multivalued: true
+        inlined: true
+      method:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: appended to analysis_overview
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Cellpose 3.0, cyto3, diameter 30
+        title: Analysis method
+        range: AnalysisMethod
+        inlined: true
+      input_data:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: —
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: this dataset's raw/ files
+        title: Input data used
+        range: InputData
+        multivalued: true
+        inlined: true
+  AnalysisResult:
+    attributes:
+      type:
+        range: string
+      path:
+        range: string
+  AnalysisMethod:
+    attributes:
+      software:
+        range: string
+      version:
+        range: string
+      parameters:
+        range: string
+      operation_term_accession:
+        description: 'Ontology term for the value: operation_term_accession (EDAM-Bioimaging,
+          optional)'
+        range: uriorcurie
+  InputData:
+    attributes:
+      crate_id:
+        range: string
+      path:
+        range: string
+  Annotations:
+    description: Annotations for AI use (REMBI Annotations + MIFA).
+    attributes:
+      annotation_overview:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: annotations.annotation_overview
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+          example:
+            tag: example
+            value: Manual instance masks of nuclei in 40 images
+        description: '* Required if annotations are deposited.'
+        title: Annotation overview
+        range: string
+        required: true
+      annotation_type:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: annotations.annotation_type
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: instance segmentation; class labels
+        title: Annotation type
+        range: string
+      annotation_method:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: annotations.annotation_method
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+          example:
+            tag: example
+            value: manual by 2 experts; model-assisted
+        title: Annotation method
+        range: string
+        required: true
+      authors:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: annotations.authors[]
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: A. Smith (expert annotator)
+        description: Expert, crowd or model.
+        title: Annotators
+        range: Annotator
+        multivalued: true
+        inlined: true
+      annotation_criteria:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: annotations.annotation_criteria
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: Only in-focus nuclei; touching nuclei split
+        title: Annotation criteria
+        range: string
+      annotation_coverage:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: annotations.annotation_coverage
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: 40 of 240 images, all nuclei per image
+        title: Annotation coverage
+        range: string
+      annotation_confidence_level:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: annotations.annotation_confidence_level
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+          example:
+            tag: example
+            value: Inter-annotator IoU 0.91
+        title: Annotation confidence
+        range: string
+      format:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (file-level metadata)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: OME-Zarr labels; COCO JSON
+        title: Annotation format
+        range: string
+      model:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (MIFA, ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: Cellpose cyto3 fine-tuned on 40 images
+        description: Only if a model produced or assisted the annotations.
+        title: Model and training data
+        range: AnnotationModel
+        inlined: true
+      data_split:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (MIFA, ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 70/15/15 by cell line
+        title: Train / validation / test split
+        range: DataSplit
+        inlined: true
+      validation_metrics:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (MIFA, ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: mean IoU 0.87 on test set
+        title: Validation metrics
+        range: ValidationMetric
+        inlined: true
+      limitations:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (MIFA, ADAM extension)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: single cell line, one microscope
+        title: Known biases / limitations
+        range: string
+  Annotator:
+    attributes:
+      author_first_name:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          rembi_target:
+            tag: rembi_target
+            value: annotations.authors[].author_first_name
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+        title: First name
+        range: string
+        required: true
+      author_last_name:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: at deposit
+          rembi_target:
+            tag: rembi_target
+            value: annotations.authors[].author_last_name
+          rembi_required:
+            tag: rembi_required
+            value: yes*
+        title: Last name
+        range: string
+        required: true
+      email:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: annotations.authors[].email
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        title: Email
+        range: string
+      orcid_id:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: annotations.authors[].orcid_id
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      role:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: annotations.authors[].role
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+      organisation:
+        annotations:
+          rembi_target:
+            tag: rembi_target
+            value: annotations.authors[].organisation (organisation_name)
+          rembi_required:
+            tag: rembi_required
+            value: 'no'
+        range: string
+  AnnotationModel:
+    attributes:
+      name:
+        range: string
+      version:
+        range: string
+      training_data:
+        range: string
+  DataSplit:
+    attributes:
+      train:
+        range: string
+      validation:
+        range: string
+      test:
+        range: string
+      split_rule:
+        range: string
+  ValidationMetric:
+    attributes:
+      metric:
+        range: string
+      value:
+        range: string
+      dataset:
+        range: string
+  Crate:
+    description: Package information (RO-Crate).
+    attributes:
+      id:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (ro-crate-metadata.json)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: uuid; 2026-11-03
+        description: ro-crate-metadata.json references rembi.json.
+        title: Crate identifier and date
+        range: CrateId
+        required: true
+        inlined: true
+      uploader:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (ro-crate-metadata.json)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: A. Smith (booking system user)
+        title: Uploader
+        range: Uploader
+        required: true
+        inlined: true
+      storage_path:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: block
+          remembered:
+            tag: remembered
+            value: 'false'
+          rembi_target:
+            tag: rembi_target
+            value: — (ro-crate-metadata.json)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: /data/7203/126187/…
+        title: Storage location
+        range: string
+        required: true
+      dmp_reference:
+        annotations:
+          upload_level:
+            tag: upload_level
+            value: warn
+          remembered:
+            tag: remembered
+            value: 'true'
+          rembi_target:
+            tag: rembi_target
+            value: — (ro-crate-metadata.json)
+          rembi_required:
+            tag: rembi_required
+            value: —
+          example:
+            tag: example
+            value: 'DMP OPIDoR #…'
+        title: Data management plan reference
+        range: DmpReference
+        recommended: true
+        inlined: true
+  CrateId:
+    attributes:
+      uuid:
+        range: string
+      date:
+        range: string
+  Uploader:
+    attributes:
+      name:
+        range: string
+      booking_user_id:
+        range: string
+  DmpReference:
+    attributes:
+      identifier:
+        range: string
+      url:
+        range: string
+  FacilityProfile:
+    description: 'What a facility fills in once for every record made on its systems:
+      name, institution, contact, acknowledgement. A record carries a copy.'
+    attributes:
+      id:
+        description: Short id, lower case with hyphens.
+        title: Facility identifier
+        range: string
+        required: true
+      name:
+        title: Facility name
+        range: string
+        required: true
+      affiliation:
+        title: Institution
+        range: Affiliation
+        required: true
+        inlined: true
+      website:
+        title: Facility website
+        range: uri
+      contact_email:
+        title: Contact email
+        range: string
+      acknowledgement:
+        description: Text to thank the facility in publications. Copied into Study.acknowledgements.
+        title: Facility acknowledgement
+        range: string
+        recommended: true
+  SystemProfile:
+    description: 'What is known about one imaging system before any dataset is made
+      on it: the instrument, its optics and detectors, software, environment control,
+      and how to acknowledge it. Generated by the facility. A record carries a copy
+      of the version valid on the acquisition date.'
+    attributes:
+      id:
+        description: Short id, lower case with hyphens, e.g. leica-thunder.
+        title: System identifier
+        range: string
+        required: true
+      name:
+        description: Name as users know it.
+        title: System name
+        range: string
+        required: true
+      description:
+        description: What the system is and what it is for, in two or three sentences
+        title: Description
+        range: string
+      facility:
+        description: Id of the FacilityProfile.
+        title: Facility
+        range: string
+        required: true
+      valid_from:
+        description: The day this version of the profile came into effect. Set by
+          the facility when something in the profile changes. A record copies the
+          version valid on the acquisition date.
+        title: Valid from
+        range: date
+      instrument:
+        title: Instrument
+        range: Instrument
+        required: true
+        inlined: true
+      imaging_methods:
+        description: Methods available on this system.
+        title: Imaging methods
+        range: ImagingMethodEnum
+        recommended: true
+        multivalued: true
+      objectives:
+        title: Available objectives
+        range: Objective
+        recommended: true
+        multivalued: true
+        inlined: true
+      detectors:
+        title: Detectors / cameras
+        range: Detector
+        recommended: true
+        multivalued: true
+        inlined: true
+      light_sources:
+        description: Lasers, LEDs and lamps of the system.
+        title: Light sources
+        range: LightSource
+        multivalued: true
+        inlined: true
+      filter_sets:
+        description: One entry per filter cube.
+        title: Filter sets
+        range: FilterSet
+        multivalued: true
+        inlined: true
+      other_equipment:
+        description: 'Everything else of the system: stand, scanner, stage, incubation,
+          autofocus, optics, accessories, software modules.'
+        title: Other equipment
+        range: Component
+        multivalued: true
+        inlined: true
+      environmental_control_devices:
+        description: 'Incubators and chambers that keep temperature, humidity, CO2
+          or O2 controlled during imaging (LiMi: EnvironmentalControlDevice).'
+        title: Environmental control devices
+        range: EnvironmentalControlDevice
+        multivalued: true
+        inlined: true
+      software:
+        title: Acquisition software
+        range: Software
+        inlined: true
+      acknowledgement:
+        description: Text to cite when this system was used, including funders that
+          require it. Copied into Study.acknowledgements.
+        title: System acknowledgement
+        range: string
+        recommended: true
+      funding:
+        description: Grants that paid for the instrument.
+        title: Funding of the instrument
+        range: Funding
+        multivalued: true
+        inlined: true
+      installation_year:
+        title: Installation year
+        range: integer
+      out_of_service:
+        description: True while the system is out of service (broken, will not be
+          repaired). Its page and spec sheet say so.
+        title: Out of service
+        range: boolean
+      web_page:
+        title: Web page
+        range: uri
+      user_guide:
+        title: User guide
+        range: uri
+      instrument_qc:
+        description: Updated by the facility after each service or metrology run.
+        title: Last service and QC
+        range: InstrumentQc
+        inlined: true
+  FilterSet:
+    attributes:
+      name:
+        description: Typical fluorophores, e.g. GFP/Alexa 488.
+        title: Name
+        range: string
+      manufacturer:
+        title: Manufacturer
+        range: string
+      model:
+        title: Model
+        range: string
+      filter_cube:
+        title: Filter cube
+        range: string
+      url:
+        description: Vendor page, datasheet or manual of this part.
+        title: Link
+        range: uri
+      light_source:
+        description: LED or laser line.
+        title: Light source
+        range: string
+      excitation:
+        title: Excitation filter
+        range: Filter
+        inlined: true
+      dichroic:
+        title: Dichroic
+        range: Filter
+        inlined: true
+      emission:
+        title: Emission filter
+        range: Filter
+        inlined: true
+  Filter:
+    attributes:
+      kind:
+        description: Filter kind (OME values).
+        title: Kind
+        range: FilterKindEnum
+      from_nm:
+        description: Lower edge; for a long-pass the cut-on, for a dichroic its edge.
+        title: From (nm)
+        range: float
+      to_nm:
+        description: Upper edge; for a short-pass the cut-off.
+        title: To (nm)
+        range: float
+      raw:
+        description: As the vendor writes it, e.g. 525/50 or BP 460/50.
+        title: As written
+        range: string
+  LightSource:
+    attributes:
+      name:
+        description: e.g. Laser 488 nm, LED cyan, HXP 120.
+        title: Name
+        range: string
+      manufacturer:
+        title: Manufacturer
+        range: string
+      model:
+        title: Model
+        range: string
+      catalog_number:
+        description: The vendor's part number.
+        title: Catalog number
+        range: string
+      url:
+        description: Vendor page, datasheet or manual of this part.
+        title: Link
+        range: uri
+      type:
+        description: Kind of light source (OME elements).
+        title: Type
+        range: LightSourceTypeEnum
+      wavelength_nm:
+        description: For a tunable source the shortest wavelength.
+        title: Wavelength (nm)
+        range: float
+      wavelength_max_nm:
+        description: 'Tunable sources only: the longest wavelength.'
+        title: Wavelength max (nm)
+        range: float
+      power_mw:
+        title: Power (mW)
+        range: float
+  Component:
+    attributes:
+      type:
+        description: Kind of equipment.
+        title: Type
+        range: ComponentTypeEnum
+      name:
+        description: As the facility names it, e.g. Perfect Focus System, Scanning
+          stage inv. universal.
+        title: Name
+        range: string
+      manufacturer:
+        title: Manufacturer
+        range: string
+      model:
+        title: Model
+        range: string
+      catalog_number:
+        description: The vendor's part number.
+        title: Catalog number
+        range: string
+      url:
+        description: Vendor page, datasheet or manual of this part.
+        title: Link
+        range: uri
+      serial_number:
+        title: Serial number
+        range: string
+      details:
+        title: Details
+        range: string
+      quantity:
+        description: Only when more than one.
+        title: Quantity
+        range: integer
+  EnvironmentalControlDevice:
+    description: 'A device that controls the imaging environment of a system: temperature,
+      humidity, CO2, O2. One per incubator or chamber (LiMi: EnvironmentalControlDevice).'
+    attributes:
+      name:
+        description: As the facility names it, e.g. Tokai Hit STX top stage incubator.
+        title: Name
+        range: string
+      manufacturer:
+        title: Manufacturer
+        range: string
+      model:
+        title: Model
+        range: string
+      catalog_number:
+        description: The vendor's part number.
+        title: Catalog number
+        range: string
+      url:
+        description: Vendor page, datasheet or manual of this part.
+        title: Link
+        range: uri
+      temperature_control:
+        description: How the temperature is controlled (LiMi list).
+        title: Temperature control
+        range: TemperatureControlEnum
+      humidity_control:
+        description: How the humidity is controlled (LiMi list).
+        title: Humidity control
+        range: HumidityControlEnum
+      co2_control:
+        description: How the CO2 is controlled (LiMi list).
+        title: CO2 control
+        range: Co2ControlEnum
+      o2_control:
+        description: Whether the device controls the O2 level.
+        title: O2 control
+        range: boolean
+      perfusion:
+        description: Whether the device supports perfusion of the sample.
+        title: Perfusion
+        range: boolean
+      min_temperature_c:
+        description: The lowest temperature the device can hold stably.
+        title: Lowest temperature (°C)
+        range: float
+      max_temperature_c:
+        description: The highest temperature the device can hold stably.
+        title: Highest temperature (°C)
+        range: float
+      details:
+        description: Anything else worth knowing, e.g. the stand it fits or what the
+          control covers.
+        title: Details
+        range: string

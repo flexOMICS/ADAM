@@ -1,0 +1,23 @@
+/* Text to copy (acknowledgement, methods draft) wraps instead of scrolling sideways */
+.md-typeset .language-text code { white-space: pre-wrap; }
+
+/* Printed (or saved as PDF from the browser): the page alone, as a spec sheet */
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top, .md-button, .md-source { display: none !important; }
+  .md-main__inner { margin: 0; }
+  .md-content { max-width: none; }
+  .md-typeset table:not([class]) { font-size: 0.7rem; }
+  .md-typeset h2, .md-typeset table { break-inside: avoid; }
+}
+
+/* The buttons (spec sheet, system profile): filled blue, the blue of the spec sheet */
+.md-typeset .md-button {
+  background-color: #1f3a6e;
+  border-color: #1f3a6e;
+  color: #fff;
+}
+.md-typeset .md-button:hover, .md-typeset .md-button:focus {
+  background-color: #2f5aa8;
+  border-color: #2f5aa8;
+  color: #fff;
+}

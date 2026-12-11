@@ -1,0 +1,2926 @@
+{
+    "$defs": {
+        "AcquisitionChannel": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "channel_index": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "emission_filter": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "excitation_wavelength_nm": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "exposure": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Exposure"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "light_source": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "AcquisitionChannel",
+            "type": "object"
+        },
+        "AdamRecord": {
+            "additionalProperties": false,
+            "description": "One ADAM metadata record: a study with its parts, and a copy of the facility and system profiles used.",
+            "properties": {
+                "annotations": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Annotations"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "crate": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Crate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "facility": {
+                    "$ref": "#/$defs/FacilityProfile",
+                    "description": "A copy of the profile of the facility that made the record, as it was at the acquisition."
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RecordStatusEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "draft: the record is still being written (the required fields are not enforced); complete: the schema is enforced. A record without a status counts as complete."
+                },
+                "study": {
+                    "$ref": "#/$defs/Study"
+                },
+                "study_components": {
+                    "items": {
+                        "$ref": "#/$defs/StudyComponent"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "systems": {
+                    "description": "A copy of the profile of each microscope used, as it was at the acquisition (the version valid on the acquisition date). An image acquisition names its entry with system_profile.",
+                    "items": {
+                        "$ref": "#/$defs/SystemProfile"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                }
+            },
+            "required": [
+                "study",
+                "study_components",
+                "facility",
+                "systems"
+            ],
+            "title": "AdamRecord",
+            "type": "object"
+        },
+        "Affiliation": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "address": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": "string"
+                },
+                "ror_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "url": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "Affiliation",
+            "type": "object"
+        },
+        "AnalysisMethod": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "operation_term_accession": {
+                    "description": "Ontology term for the value: operation_term_accession (EDAM-Bioimaging, optional)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "parameters": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "software": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "AnalysisMethod",
+            "type": "object"
+        },
+        "AnalysisResult": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "path": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "AnalysisResult",
+            "type": "object"
+        },
+        "AnnotationModel": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "training_data": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "AnnotationModel",
+            "type": "object"
+        },
+        "Annotations": {
+            "additionalProperties": false,
+            "description": "Annotations for AI use (REMBI Annotations + MIFA).",
+            "properties": {
+                "annotation_confidence_level": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "annotation_coverage": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "annotation_criteria": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "annotation_method": {
+                    "type": "string"
+                },
+                "annotation_overview": {
+                    "description": "* Required if annotations are deposited.",
+                    "type": "string"
+                },
+                "annotation_type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "authors": {
+                    "description": "Expert, crowd or model.",
+                    "items": {
+                        "$ref": "#/$defs/Annotator"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "data_split": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DataSplit"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "format": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "limitations": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AnnotationModel"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Only if a model produced or assisted the annotations."
+                },
+                "validation_metrics": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ValidationMetric"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "annotation_overview",
+                "annotation_method"
+            ],
+            "title": "Annotations",
+            "type": "object"
+        },
+        "Annotator": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "author_first_name": {
+                    "type": "string"
+                },
+                "author_last_name": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "orcid_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "organisation": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "role": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "author_first_name",
+                "author_last_name"
+            ],
+            "title": "Annotator",
+            "type": "object"
+        },
+        "Antibody": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "clone": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dilution": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "host": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "rrid": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "target": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Antibody",
+            "type": "object"
+        },
+        "Author": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "affiliation": {
+                    "$ref": "#/$defs/Affiliation"
+                },
+                "email": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "orcid": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "role": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "first_name",
+                "last_name",
+                "affiliation"
+            ],
+            "title": "Author",
+            "type": "object"
+        },
+        "Biosafety": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "biosafety_level": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "permit_reference": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Biosafety",
+            "type": "object"
+        },
+        "Biosample": {
+            "additionalProperties": false,
+            "description": "The biological material itself, before any preparation for imaging: for example HeLa cells in a flask, or a piece of mouse liver. One biosample can give several specimens.",
+            "properties": {
+                "biological_entity": {
+                    "description": "Core of any reuse.",
+                    "type": "string"
+                },
+                "biological_entity_term_accession": {
+                    "description": "Ontology term for the value: biological_entity_term_accession (CL / UBERON)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "biosafety": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Biosafety"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Not REMBI, but often required by the institute."
+                },
+                "cell_line_term_accession": {
+                    "description": "Ontology term for the value: cell_line_term_accession (Cellosaurus)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "experimental_variables": {
+                    "description": "What was varied.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "extrinsic_variables": {
+                    "description": "Treatment, drug, dose, duration. Changes between uploads: ask to confirm, don't reuse blindly.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                },
+                "intrinsic_variables": {
+                    "description": "Genotype, cell line, strain, sex, age, developmental stage. Cellosaurus ID for cell lines if known.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "organism": {
+                    "$ref": "#/$defs/Organism",
+                    "description": "Dropdown of common organisms; taxon ID added by the tool."
+                },
+                "treatment_term_accession": {
+                    "description": "Ontology term for the value: treatment_term_accession (ChEBI)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "biological_entity",
+                "organism"
+            ],
+            "title": "Biosample",
+            "type": "object"
+        },
+        "Co2ControlEnum": {
+            "description": "How the CO2 is controlled, as in the LiMi model.",
+            "enum": [
+                "None",
+                "Gas mixer",
+                "Pre-mixed",
+                "Other"
+            ],
+            "title": "Co2ControlEnum",
+            "type": "string"
+        },
+        "Component": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "catalog_number": {
+                    "description": "The vendor's part number.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "details": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "manufacturer": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "As the facility names it, e.g. Perfect Focus System, Scanning stage inv. universal.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "quantity": {
+                    "description": "Only when more than one.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "serial_number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ComponentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Kind of equipment."
+                },
+                "url": {
+                    "description": "Vendor page, datasheet or manual of this part.",
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Component",
+            "type": "object"
+        },
+        "ComponentTypeEnum": {
+            "description": "Kinds of equipment beyond objectives, detectors, light sources and filters (the Type of EQ-Inventory).",
+            "enum": [
+                "stand_system",
+                "scanner",
+                "stage_insert",
+                "incubation",
+                "autofocus",
+                "optics",
+                "accessory",
+                "software",
+                "filter_wheel",
+                "camera_adapter",
+                "computer_storage",
+                "other"
+            ],
+            "title": "ComponentTypeEnum",
+            "type": "string"
+        },
+        "ContrastModulationEnum": {
+            "description": "Contrast modulation of an objective, as in the LiMi model.",
+            "enum": [
+                "None",
+                "Ph1",
+                "Ph2",
+                "Ph3",
+                "Hoffman",
+                "VAREL",
+                "Other"
+            ],
+            "title": "ContrastModulationEnum",
+            "type": "string"
+        },
+        "Conversion": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "source_format": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "target_format": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tool": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tool_version": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Conversion",
+            "type": "object"
+        },
+        "CorrectionEnum": {
+            "description": "Objective correction classes, as in the LiMi model (Objective, Correction).",
+            "enum": [
+                "Achro",
+                "Achromat",
+                "Achroplan",
+                "Acroplan",
+                "Apo",
+                "Apochromat",
+                "C-Achroplan",
+                "EF",
+                "Fl",
+                "Fluar",
+                "Fluor",
+                "Fluotar",
+                "Lambda",
+                "N",
+                "Neofluar",
+                "NPL",
+                "Pl",
+                "Plan",
+                "Plano",
+                "PlanApo",
+                "PlanApochromat",
+                "PlanFluor",
+                "PlanNeofluar",
+                "SuperFluor",
+                "UPLAN",
+                "UPlanApo",
+                "UPlanFl",
+                "UV",
+                "VioletCorrected",
+                "Other"
+            ],
+            "title": "CorrectionEnum",
+            "type": "string"
+        },
+        "Crate": {
+            "additionalProperties": false,
+            "description": "Package information (RO-Crate).",
+            "properties": {
+                "dmp_reference": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DmpReference"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "id": {
+                    "$ref": "#/$defs/CrateId",
+                    "description": "ro-crate-metadata.json references rembi.json."
+                },
+                "storage_path": {
+                    "type": "string"
+                },
+                "uploader": {
+                    "$ref": "#/$defs/Uploader"
+                }
+            },
+            "required": [
+                "id",
+                "uploader",
+                "storage_path"
+            ],
+            "title": "Crate",
+            "type": "object"
+        },
+        "CrateId": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "uuid": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "CrateId",
+            "type": "object"
+        },
+        "DataSplit": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "split_rule": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "test": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "train": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "validation": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "DataSplit",
+            "type": "object"
+        },
+        "DataSummary": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "file_count": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "total_size_bytes": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "DataSummary",
+            "type": "object"
+        },
+        "Detector": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "catalog_number": {
+                    "description": "The vendor's part number.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "details": {
+                    "description": "What kind, spectral range and use, e.g. GaAsP hybrid detector, most sensitive 550-750 nm.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "manufacturer": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DetectorTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Kind of detector (OME values); a hybrid detector is Other, see details."
+                },
+                "url": {
+                    "description": "Vendor page, datasheet or manual of this part.",
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Detector",
+            "type": "object"
+        },
+        "DetectorTypeEnum": {
+            "description": "Detector types, as in OME 2016-06 (Detector, Type).",
+            "enum": [
+                "CCD",
+                "IntensifiedCCD",
+                "AnalogVideo",
+                "PMT",
+                "Photodiode",
+                "Spectroscopy",
+                "LifetimeImaging",
+                "CorrelationSpectroscopy",
+                "FTIR",
+                "EMCCD",
+                "APD",
+                "CMOS",
+                "EBCCD",
+                "Other"
+            ],
+            "title": "DetectorTypeEnum",
+            "type": "string"
+        },
+        "Dimensions": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "bit_depth": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "size_c": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "size_t": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "size_x": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "size_y": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "size_z": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Dimensions",
+            "type": "object"
+        },
+        "DmpReference": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "identifier": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "url": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "DmpReference",
+            "type": "object"
+        },
+        "Environment": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "co2_percent": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "temperature_c": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Environment",
+            "type": "object"
+        },
+        "EnvironmentalControlDevice": {
+            "additionalProperties": false,
+            "description": "A device that controls the imaging environment of a system: temperature, humidity, CO2, O2. One per incubator or chamber (LiMi: EnvironmentalControlDevice).",
+            "properties": {
+                "catalog_number": {
+                    "description": "The vendor's part number.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "co2_control": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Co2ControlEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How the CO2 is controlled (LiMi list)."
+                },
+                "details": {
+                    "description": "Anything else worth knowing, e.g. the stand it fits or what the control covers.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "humidity_control": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/HumidityControlEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How the humidity is controlled (LiMi list)."
+                },
+                "manufacturer": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "max_temperature_c": {
+                    "description": "The highest temperature the device can hold stably.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "min_temperature_c": {
+                    "description": "The lowest temperature the device can hold stably.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "As the facility names it, e.g. Tokai Hit STX top stage incubator.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "o2_control": {
+                    "description": "Whether the device controls the O2 level.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "perfusion": {
+                    "description": "Whether the device supports perfusion of the sample.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "temperature_control": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/TemperatureControlEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How the temperature is controlled (LiMi list)."
+                },
+                "url": {
+                    "description": "Vendor page, datasheet or manual of this part.",
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "EnvironmentalControlDevice",
+            "type": "object"
+        },
+        "Exposure": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "exposure_time_ms": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "gain": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "laser_power_percent": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Exposure",
+            "type": "object"
+        },
+        "FacilityProfile": {
+            "additionalProperties": false,
+            "description": "What a facility fills in once for every record made on its systems: name, institution, contact, acknowledgement. A record carries a copy.",
+            "properties": {
+                "acknowledgement": {
+                    "description": "Text to thank the facility in publications. Copied into Study.acknowledgements.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "affiliation": {
+                    "$ref": "#/$defs/Affiliation"
+                },
+                "contact_email": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Short id, lower case with hyphens.",
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "website": {
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "affiliation"
+            ],
+            "title": "FacilityProfile",
+            "type": "object"
+        },
+        "Filter": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "from_nm": {
+                    "description": "Lower edge; for a long-pass the cut-on, for a dichroic its edge.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "kind": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/FilterKindEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Filter kind (OME values)."
+                },
+                "raw": {
+                    "description": "As the vendor writes it, e.g. 525/50 or BP 460/50.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "to_nm": {
+                    "description": "Upper edge; for a short-pass the cut-off.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Filter",
+            "type": "object"
+        },
+        "FilterKindEnum": {
+            "description": "Filter kinds, as in OME 2016-06 (Filter, Type).",
+            "enum": [
+                "BandPass",
+                "LongPass",
+                "ShortPass",
+                "MultiPass",
+                "Dichroic",
+                "Tuneable",
+                "NeutralDensity",
+                "Other"
+            ],
+            "title": "FilterKindEnum",
+            "type": "string"
+        },
+        "FilterSet": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "dichroic": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Filter"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "emission": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Filter"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "excitation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Filter"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "filter_cube": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "light_source": {
+                    "description": "LED or laser line.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "manufacturer": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "Typical fluorophores, e.g. GFP/Alexa 488.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "url": {
+                    "description": "Vendor page, datasheet or manual of this part.",
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "FilterSet",
+            "type": "object"
+        },
+        "Funding": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "funding_statement": {
+                    "type": "string"
+                },
+                "grant_references": {
+                    "description": "Grants that paid for the study: an identifier and its funder each.",
+                    "items": {
+                        "$ref": "#/$defs/GrantReference"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "funding_statement"
+            ],
+            "title": "Funding",
+            "type": "object"
+        },
+        "GrantReference": {
+            "additionalProperties": false,
+            "description": "One grant: its identifier and the funder (REMBI: GrantReference).",
+            "properties": {
+                "funder": {
+                    "description": "Name of the organisation that gave the grant.",
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "The number or code the funder gave the grant.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "identifier",
+                "funder"
+            ],
+            "title": "GrantReference",
+            "type": "object"
+        },
+        "HumidityControlEnum": {
+            "description": "How the humidity is controlled, as in the LiMi model.",
+            "enum": [
+                "None",
+                "Active",
+                "Passive",
+                "Mineral oil",
+                "Water-bath",
+                "Other"
+            ],
+            "title": "HumidityControlEnum",
+            "type": "string"
+        },
+        "ImageAcquisition": {
+            "additionalProperties": false,
+            "description": "How the images were acquired.",
+            "properties": {
+                "acquisition_datetime": {
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "channels": {
+                    "items": {
+                        "$ref": "#/$defs/AcquisitionChannel"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "derived_from": {
+                    "description": "The ids of the parts this one comes from: specimen. A part can come from a part in another study component.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "description": {
+                    "description": "A short text for the reader: what this part is. Free text.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "detector": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Detector"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "environment": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Environment"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                },
+                "imaging_method": {
+                    "$ref": "#/$defs/ImagingMethodEnum",
+                    "description": "Was listed under Study component; REMBI puts it in Image acquisition. Vocabulary: see ongoing discussion."
+                },
+                "imaging_method_term_accession": {
+                    "description": "Ontology term (FBbi) of imaging_method. Filled from the method chosen; REMBI requires it. The ontology name (FBbi) is written on export.",
+                    "type": "string"
+                },
+                "instrument": {
+                    "$ref": "#/$defs/Instrument",
+                    "description": "Never typed by the user."
+                },
+                "instrument_qc": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/InstrumentQc"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Last valid measurement before acquisition; adds trust."
+                },
+                "objective": {
+                    "$ref": "#/$defs/Objective",
+                    "description": "Required by ADAM, not by REMBI: REMBI has no objective field, the objective goes into the free text image_acquisition_parameters. Bio-Formats usually reads it from the image file."
+                },
+                "operator": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Operator"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The booking system matches instrument + time."
+                },
+                "physical_size": {
+                    "$ref": "#/$defs/PhysicalSize",
+                    "description": "Without it images can't be measured; block if missing."
+                },
+                "software": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Software"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "system_profile": {
+                    "description": "Id of the entry in the record's systems list that describes the microscope. The instrument, objective and detector fields were filled from it. ADAM extension.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "time_lapse": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/TimeLapse"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "derived_from",
+                "imaging_method",
+                "imaging_method_term_accession",
+                "instrument",
+                "objective",
+                "physical_size"
+            ],
+            "title": "ImageAcquisition",
+            "type": "object"
+        },
+        "ImageAnalysis": {
+            "additionalProperties": false,
+            "description": "How images were analysed.",
+            "properties": {
+                "analysis_overview": {
+                    "description": "* Required if analysis is deposited. Built from the fields below. Own crate, pointing to the raw data.",
+                    "type": "string"
+                },
+                "derived_from": {
+                    "description": "The ids of the parts this one comes from: image data or an earlier analysis step. A part can come from a part in another study component.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "description": {
+                    "description": "A short text for the reader: what this part is. Free text.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                },
+                "input_data": {
+                    "items": {
+                        "$ref": "#/$defs/InputData"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "method": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AnalysisMethod"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "results": {
+                    "items": {
+                        "$ref": "#/$defs/AnalysisResult"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "derived_from",
+                "analysis_overview"
+            ],
+            "title": "ImageAnalysis",
+            "type": "object"
+        },
+        "ImageCorrelation": {
+            "additionalProperties": false,
+            "description": "Alignment of correlative acquisitions.",
+            "properties": {
+                "derived_from": {
+                    "description": "The ids of the parts this one comes from: image data. A part can come from a part in another study component.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "description": {
+                    "description": "A short text for the reader: what this part is. Free text.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fiducials_used": {
+                    "description": "* Correlative studies only.",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                },
+                "spatial_and_temporal_alignment": {
+                    "description": "* Required only for correlative studies.",
+                    "type": "string"
+                },
+                "transformation_matrix": {
+                    "description": "* Correlative studies only.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "derived_from",
+                "spatial_and_temporal_alignment",
+                "fiducials_used",
+                "transformation_matrix"
+            ],
+            "title": "ImageCorrelation",
+            "type": "object"
+        },
+        "ImageData": {
+            "additionalProperties": false,
+            "description": "The image files.",
+            "properties": {
+                "conversions": {
+                    "description": "Provenance.",
+                    "items": {
+                        "$ref": "#/$defs/Conversion"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "derived_from": {
+                    "description": "The ids of the parts this one comes from: image acquisition. A part can come from a part in another study component.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "description": {
+                    "description": "A short text for the reader: what this part is. Free text.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "files": {
+                    "description": "Into the crate.",
+                    "items": {
+                        "$ref": "#/$defs/ImageFile"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                },
+                "summary": {
+                    "$ref": "#/$defs/DataSummary"
+                }
+            },
+            "required": [
+                "id",
+                "derived_from",
+                "files",
+                "summary"
+            ],
+            "title": "ImageData",
+            "type": "object"
+        },
+        "ImageFile": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "dimensions": {
+                    "$ref": "#/$defs/Dimensions"
+                },
+                "format": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "path": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sha256": {
+                    "description": "Verified again on the server.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "format",
+                "dimensions",
+                "sha256"
+            ],
+            "title": "ImageFile",
+            "type": "object"
+        },
+        "ImagingMethodEnum": {
+            "description": "FBbi imaging methods (list from MIHCSME).",
+            "enum": [
+                "microscopy",
+                "microscopy_with_lenses",
+                "light_microscopy",
+                "bright_field_microscopy",
+                "dark_field_microscopy",
+                "evanescent_wave_scattering",
+                "differential_interference_contrast_microscopy",
+                "fluorescence_microscopy",
+                "fluorescence_polarization_microscopy",
+                "evanescent_wave_microscopy",
+                "structured_illumination_microscopy",
+                "sted_microscopy",
+                "storm",
+                "palm",
+                "phase_contrast_microscopy",
+                "polarization_microscopy",
+                "orientation_independent_polarization_microscopy",
+                "time_lapse_microscopy",
+                "cars",
+                "oct",
+                "confocal_microscopy",
+                "single_spot_confocal_microscopy",
+                "spinning_disk_confocal_microscopy",
+                "slit_scan_confocal_microscopy",
+                "array_scan_confocal_microscopy",
+                "multi_photon_microscopy",
+                "two_photon_laser_scanning_microscopy",
+                "spim",
+                "flip",
+                "frap",
+                "fret",
+                "flim",
+                "scanning_probe_microscopy",
+                "atomic_force_microscopy",
+                "scanning_tunneling_microscopy",
+                "nearfield_scanning_optical_microscopy_ansom",
+                "ansom",
+                "x_ray_microscopy"
+            ],
+            "title": "ImagingMethodEnum",
+            "type": "string"
+        },
+        "ImmersionEnum": {
+            "description": "Objective immersion media, as in OME 2016-06 (Objective, Immersion).",
+            "enum": [
+                "Oil",
+                "Water",
+                "WaterDipping",
+                "Air",
+                "Multi",
+                "Glycerol",
+                "Other"
+            ],
+            "title": "ImmersionEnum",
+            "type": "string"
+        },
+        "InputData": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "crate_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "path": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "InputData",
+            "type": "object"
+        },
+        "Instrument": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "identifiers": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/InstrumentIdentifiers"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "manufacturer": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "technique": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Instrument",
+            "type": "object"
+        },
+        "InstrumentIdentifiers": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "booking_system_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "internal_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "serial_number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "InstrumentIdentifiers",
+            "type": "object"
+        },
+        "InstrumentQc": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "last_qc_date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "last_service_date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "qc_result": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "InstrumentQc",
+            "type": "object"
+        },
+        "LightSource": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "catalog_number": {
+                    "description": "The vendor's part number.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "manufacturer": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "e.g. Laser 488 nm, LED cyan, HXP 120.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "power_mw": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/LightSourceTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Kind of light source (OME elements)."
+                },
+                "url": {
+                    "description": "Vendor page, datasheet or manual of this part.",
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "wavelength_max_nm": {
+                    "description": "Tunable sources only: the longest wavelength.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "wavelength_nm": {
+                    "description": "For a tunable source the shortest wavelength.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "title": "LightSource",
+            "type": "object"
+        },
+        "LightSourceTypeEnum": {
+            "description": "Light source kinds, as the OME light source elements.",
+            "enum": [
+                "Laser",
+                "LED",
+                "Arc",
+                "Filament",
+                "Other"
+            ],
+            "title": "LightSourceTypeEnum",
+            "type": "string"
+        },
+        "Link": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "link_description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "link_type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "link_url": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "link_url"
+            ],
+            "title": "Link",
+            "type": "object"
+        },
+        "LiveOrFixedEnum": {
+            "description": "Whether the sample was imaged alive or after fixation.",
+            "enum": [
+                "live",
+                "fixed"
+            ],
+            "title": "LiveOrFixedEnum",
+            "type": "string"
+        },
+        "Objective": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "catalog_number": {
+                    "description": "The vendor's part number.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "contrast_modulation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ContrastModulationEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Phase ring or other contrast element built in (LiMi list)."
+                },
+                "correction": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CorrectionEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Optical correction class (LiMi list)."
+                },
+                "dic": {
+                    "description": "Suitable for DIC.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "immersion": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ImmersionEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Immersion medium the lens is designed for (OME values)."
+                },
+                "magnification": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "manufacturer": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "As written on the lens, e.g. HC PL APO 63x/1.40 OIL CS2.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "numerical_aperture": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "url": {
+                    "description": "Vendor page, datasheet or manual of this part.",
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "working_distance_mm": {
+                    "description": "Free working distance in mm, e.g. 0.14. The unit is in the key.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Objective",
+            "type": "object"
+        },
+        "Operator": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "booking_user_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "orcid": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "training": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Training"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Facility quality record: was the user trained on this system?"
+                }
+            },
+            "title": "Operator",
+            "type": "object"
+        },
+        "Organism": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "common_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ncbi_taxon": {
+                    "type": "string"
+                },
+                "scientific_name": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "scientific_name",
+                "ncbi_taxon"
+            ],
+            "title": "Organism",
+            "type": "object"
+        },
+        "PhysicalSize": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "x_um": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "y_um": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "z_um": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "PhysicalSize",
+            "type": "object"
+        },
+        "Publication": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "authors": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "doi": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "pubmed_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "type": "string"
+                },
+                "year": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "title"
+            ],
+            "title": "Publication",
+            "type": "object"
+        },
+        "RecordStatusEnum": {
+            "description": "Whether a record is still being written or finished.",
+            "enum": [
+                "draft",
+                "complete"
+            ],
+            "title": "RecordStatusEnum",
+            "type": "string"
+        },
+        "Software": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Software",
+            "type": "object"
+        },
+        "Specimen": {
+            "additionalProperties": false,
+            "description": "What is put under the microscope after preparation: for example fixed, stained cells on a coverslip, or tissue sections on a slide. A specimen comes from a biosample.",
+            "properties": {
+                "antibodies": {
+                    "description": "RRID makes it reusable.",
+                    "items": {
+                        "$ref": "#/$defs/Antibody"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "channels": {
+                    "description": "Match channels by name/wavelength from the image. REMBI 1.5 has no channel object.",
+                    "items": {
+                        "$ref": "#/$defs/SpecimenChannel"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contrast_mechanism": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "derived_from": {
+                    "description": "The ids of the parts this one comes from: biosample. A part can come from a part in another study component.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "description": {
+                    "description": "A short text for the reader: what this part is. Free text.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "growth_protocol": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to this one, for example b1 or a2. Unique in the record.",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                },
+                "live_or_fixed": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/LiveOrFixedEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "mounting": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sample_preparation": {
+                    "description": "Required by REMBI. Link to a protocol in your lab notebook instead of copying text. The specimen fields below are appended to it on export.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id",
+                "derived_from",
+                "sample_preparation"
+            ],
+            "title": "Specimen",
+            "type": "object"
+        },
+        "SpecimenChannel": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "channel_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "entity": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "visualisation_method": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "visualisation_method_term_accession": {
+                    "description": "Ontology term for the value: visualisation_method_term_accession (FBbi); entity_term_accession (UniProt)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "SpecimenChannel",
+            "type": "object"
+        },
+        "Study": {
+            "additionalProperties": false,
+            "description": "Context of the imaging experiment(s) (REMBI Study).",
+            "properties": {
+                "acknowledgements": {
+                    "description": "Prefill the facility's acknowledgement automatically.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "authors": {
+                    "description": "REMBI requires first_name, last_name, affiliation. Roles: e.g. CRediT terms.",
+                    "items": {
+                        "$ref": "#/$defs/Author"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "description": {
+                    "description": "Required by REMBI: becomes mandatory at deposit.",
+                    "type": "string"
+                },
+                "funding": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Funding"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Often already in the DMP."
+                },
+                "keyword_term_accession": {
+                    "description": "Ontology term for the value: keyword_term_accession (EFO, optional)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "keywords": {
+                    "description": "Free terms; ontology terms optional (see ongoing discussion).",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "license": {
+                    "description": "Same field as the study licence.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "links": {
+                    "items": {
+                        "$ref": "#/$defs/Link"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "principal_investigator": {
+                    "$ref": "#/$defs/Author",
+                    "description": "ORCID: ask once, remember."
+                },
+                "private_until_date": {
+                    "format": "date",
+                    "type": "string"
+                },
+                "project_id": {
+                    "description": "The project the data belong to: the project number in your booking system (user work), or the facility's register ID (facility projects). Leave empty if there is none.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "publications": {
+                    "description": "Usually known only later.",
+                    "items": {
+                        "$ref": "#/$defs/Publication"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "rembi_version": {
+                    "description": "Set automatically.",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "One study = one research question; reused for every upload of the study.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "title",
+                "description",
+                "keywords",
+                "principal_investigator",
+                "authors",
+                "private_until_date",
+                "rembi_version"
+            ],
+            "title": "Study",
+            "type": "object"
+        },
+        "StudyComponent": {
+            "additionalProperties": false,
+            "description": "A coherent piece of work in a study: its biosamples, specimens, image acquisitions, image data and analysis, with the chain between them written down (derived_from).",
+            "properties": {
+                "biosamples": {
+                    "description": "The biosamples this component makes. A component can instead refer to a biosample of another component (derived_from). REMBI requires a biosample: the record needs at least one, checked by site-extra/check_refs.py.",
+                    "items": {
+                        "$ref": "#/$defs/Biosample"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "experiment_id": {
+                    "description": "The experiment's name as the project plan defines it, the same for its lab notebook entry and its data folder: the ISO date (YYYY-MM-DD), an underscore, and a short description with words joined by hyphens. Letters, digits and hyphens only: no spaces, accents or special characters.",
+                    "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])_[A-Za-z0-9]+(-[A-Za-z0-9]+)*$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "experimental_design": {
+                    "description": "No own REMBI field. ADAM extension.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A short name for this study component, for example c1. Unique in the record, like the id of every other part.",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                    "type": "string"
+                },
+                "image_acquisitions": {
+                    "items": {
+                        "$ref": "#/$defs/ImageAcquisition"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "image_analysis": {
+                    "items": {
+                        "$ref": "#/$defs/ImageAnalysis"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "image_correlation": {
+                    "items": {
+                        "$ref": "#/$defs/ImageCorrelation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "image_data": {
+                    "items": {
+                        "$ref": "#/$defs/ImageData"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "name": {
+                    "description": "One component per experiment or condition series.",
+                    "type": "string"
+                },
+                "specimens": {
+                    "items": {
+                        "$ref": "#/$defs/Specimen"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "description",
+                "specimens",
+                "image_acquisitions",
+                "image_data"
+            ],
+            "title": "StudyComponent",
+            "type": "object"
+        },
+        "SystemProfile": {
+            "additionalProperties": false,
+            "description": "What is known about one imaging system before any dataset is made on it: the instrument, its optics and detectors, software, environment control, and how to acknowledge it. Generated by the facility. A record carries a copy of the version valid on the acquisition date.",
+            "properties": {
+                "acknowledgement": {
+                    "description": "Text to cite when this system was used, including funders that require it. Copied into Study.acknowledgements.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "What the system is and what it is for, in two or three sentences",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "detectors": {
+                    "items": {
+                        "$ref": "#/$defs/Detector"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "environmental_control_devices": {
+                    "description": "Incubators and chambers that keep temperature, humidity, CO2 or O2 controlled during imaging (LiMi: EnvironmentalControlDevice).",
+                    "items": {
+                        "$ref": "#/$defs/EnvironmentalControlDevice"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "facility": {
+                    "description": "Id of the FacilityProfile.",
+                    "type": "string"
+                },
+                "filter_sets": {
+                    "description": "One entry per filter cube.",
+                    "items": {
+                        "$ref": "#/$defs/FilterSet"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "funding": {
+                    "description": "Grants that paid for the instrument.",
+                    "items": {
+                        "$ref": "#/$defs/Funding"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Short id, lower case with hyphens, e.g. leica-thunder.",
+                    "type": "string"
+                },
+                "imaging_methods": {
+                    "description": "Methods available on this system.",
+                    "items": {
+                        "$ref": "#/$defs/ImagingMethodEnum"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "installation_year": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "instrument": {
+                    "$ref": "#/$defs/Instrument"
+                },
+                "instrument_qc": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/InstrumentQc"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Updated by the facility after each service or metrology run."
+                },
+                "light_sources": {
+                    "description": "Lasers, LEDs and lamps of the system.",
+                    "items": {
+                        "$ref": "#/$defs/LightSource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "Name as users know it.",
+                    "type": "string"
+                },
+                "objectives": {
+                    "items": {
+                        "$ref": "#/$defs/Objective"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "other_equipment": {
+                    "description": "Everything else of the system: stand, scanner, stage, incubation, autofocus, optics, accessories, software modules.",
+                    "items": {
+                        "$ref": "#/$defs/Component"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "out_of_service": {
+                    "description": "True while the system is out of service (broken, will not be repaired). Its page and spec sheet say so.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "software": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Software"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "user_guide": {
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "valid_from": {
+                    "description": "The day this version of the profile came into effect. Set by the facility when something in the profile changes. A record copies the version valid on the acquisition date.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "web_page": {
+                    "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "facility",
+                "instrument"
+            ],
+            "title": "SystemProfile",
+            "type": "object"
+        },
+        "TemperatureControlEnum": {
+            "description": "How the temperature is controlled, as in the LiMi model (EnvironmentalControlDevice).",
+            "enum": [
+                "None",
+                "Cage-incubator enclosure",
+                "Objective heater",
+                "Stage-top chamber",
+                "Other"
+            ],
+            "title": "TemperatureControlEnum",
+            "type": "string"
+        },
+        "TimeLapse": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "duration_s": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "interval_s": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "TimeLapse",
+            "type": "object"
+        },
+        "Training": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "trained_on_system": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "trained_since": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Training",
+            "type": "object"
+        },
+        "Uploader": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "booking_user_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "Uploader",
+            "type": "object"
+        },
+        "ValidationMetric": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "dataset": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "metric": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "value": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "ValidationMetric",
+            "type": "object"
+        }
+    },
+    "$id": "https://flexomics.github.io/ADAM/",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "One ADAM metadata record: a study with its parts, and a copy of the facility and system profiles used.",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "annotations": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/Annotations"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "crate": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/Crate"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "facility": {
+            "$ref": "#/$defs/FacilityProfile",
+            "description": "A copy of the profile of the facility that made the record, as it was at the acquisition."
+        },
+        "status": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/RecordStatusEnum"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "draft: the record is still being written (the required fields are not enforced); complete: the schema is enforced. A record without a status counts as complete."
+        },
+        "study": {
+            "$ref": "#/$defs/Study"
+        },
+        "study_components": {
+            "items": {
+                "$ref": "#/$defs/StudyComponent"
+            },
+            "minItems": 1,
+            "type": "array"
+        },
+        "systems": {
+            "description": "A copy of the profile of each microscope used, as it was at the acquisition (the version valid on the acquisition date). An image acquisition names its entry with system_profile.",
+            "items": {
+                "$ref": "#/$defs/SystemProfile"
+            },
+            "minItems": 1,
+            "type": "array"
+        }
+    },
+    "required": [
+        "study",
+        "study_components",
+        "facility",
+        "systems"
+    ],
+    "title": "adam",
+    "type": "object",
+    "version": "0.9.0"
+}
+

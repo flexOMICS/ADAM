@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 222" width="1210" height="222" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D3D6E"/></marker><marker id="md" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A5965"/></marker></defs>
+<rect width="1210" height="222" fill="#FFFFFF"/>
+<text x="135.0" y="24" font-size="17" font-weight="700" fill="#4A5965" text-anchor="middle">BIOSAMPLE</text>
+<text x="370.0" y="24" font-size="17" font-weight="700" fill="#4A5965" text-anchor="middle">SPECIMEN</text>
+<text x="605.0" y="24" font-size="17" font-weight="700" fill="#4A5965" text-anchor="middle">IMAGE ACQUISITION</text>
+<text x="840.0" y="24" font-size="17" font-weight="700" fill="#4A5965" text-anchor="middle">IMAGE DATA</text>
+<text x="1075.0" y="24" font-size="17" font-weight="700" fill="#4A5965" text-anchor="middle">ANALYSIS</text>
+<rect x="18" y="42" width="1174" height="118" rx="18" fill="#EEF2F9" stroke="#1D3D6E" stroke-width="2.5"/>
+<text x="34" y="68" font-size="19" font-weight="700" fill="#1D3D6E">Study component</text>
+<rect x="40" y="82" width="190" height="56" rx="10" fill="#FFFFFF" stroke="#1D3D6E" stroke-width="2.5"/>
+<text x="135.0" y="116" font-size="21" font-weight="700" fill="#111111" text-anchor="middle">b1</text>
+<rect x="275" y="82" width="190" height="56" rx="10" fill="#FFFFFF" stroke="#1D3D6E" stroke-width="2.5"/>
+<text x="370.0" y="116" font-size="21" font-weight="700" fill="#111111" text-anchor="middle">s1</text>
+<rect x="510" y="82" width="190" height="56" rx="10" fill="#FFFFFF" stroke="#1D3D6E" stroke-width="2.5"/>
+<text x="605.0" y="116" font-size="21" font-weight="700" fill="#111111" text-anchor="middle">a1</text>
+<rect x="745" y="82" width="190" height="56" rx="10" fill="#FBE9DC" stroke="#C8641E" stroke-width="2.5"/>
+<text x="840.0" y="116" font-size="21" font-weight="700" fill="#111111" text-anchor="middle">d1</text>
+<rect x="980" y="82" width="190" height="56" rx="10" fill="#FBE9DC" stroke="#C8641E" stroke-width="2.5"/>
+<text x="1075.0" y="116" font-size="21" font-weight="700" fill="#111111" text-anchor="middle">n1</text>
+<line x1="230" y1="110.0" x2="273" y2="110.0" stroke="#1D3D6E" stroke-width="2.5" marker-end="url(#m)"/>
+<line x1="465" y1="110.0" x2="508" y2="110.0" stroke="#1D3D6E" stroke-width="2.5" marker-end="url(#m)"/>
+<line x1="700" y1="110.0" x2="743" y2="110.0" stroke="#1D3D6E" stroke-width="2.5" marker-end="url(#m)"/>
+<line x1="935" y1="110.0" x2="978" y2="110.0" stroke="#1D3D6E" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="18" y="182" width="26" height="18" rx="5" fill="#FFFFFF" stroke="#1D3D6E" stroke-width="2.5"/><text x="54" y="197" font-size="16" fill="#4A5965">metadata of the sample and the acquisition</text><rect x="400" y="182" width="26" height="18" rx="5" fill="#FBE9DC" stroke="#C8641E" stroke-width="2.5"/><text x="436" y="197" font-size="16" fill="#4A5965">data and results</text><line x1="600" y1="191" x2="640" y2="191" stroke="#1D3D6E" stroke-width="2.5" marker-end="url(#m)"/><text x="652" y="197" font-size="16" fill="#4A5965">comes from (derived_from)</text>
+</svg>

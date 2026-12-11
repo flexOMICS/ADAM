@@ -1,0 +1,25 @@
+# Made-up profile for the example records: not a real facility or microscope. The configuration is only an illustration.
+id: example-lightsheet
+name: Example light sheet
+description: Light-sheet microscope for cleared samples.
+facility: example-facility
+valid_from: '2026-01-01'
+instrument:
+  manufacturer: Example Optics
+  model: LS-1
+  name: Example Optics LS-1
+  technique: 'light-sheet for cleared samples: 6 light sheets, zoom 1.26x-12.6x, aqueous and organic solvents'
+imaging_methods:
+- fluorescence_microscopy
+- spim
+detectors:
+- manufacturer: Andor
+  model: Neo sCMOS
+  type: CMOS
+light_sources:
+- name: White laser
+  type: Laser
+other_equipment:
+- type: optics
+  name: Optical zoom 1.26x-12.6x
+acknowledgement: Imaging was performed on the example light sheet microscope of the Example Imaging Facility.

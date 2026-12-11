@@ -1,0 +1,156 @@
+enum	permissible_value	meaning	title	description	category
+> enum	permissible_value	meaning	title	description	annotations
+>					inner_key: category
+LiveOrFixedEnum				Whether the sample was imaged alive or after fixation.	
+LiveOrFixedEnum	live				
+LiveOrFixedEnum	fixed				
+RecordStatusEnum				Whether a record is still being written or finished.	
+RecordStatusEnum	draft				
+RecordStatusEnum	complete				
+ImagingMethodEnum				FBbi imaging methods (list from MIHCSME).	
+ImagingMethodEnum	microscopy	FBbi:00000241	microscopy		General (parent term)
+ImagingMethodEnum	microscopy_with_lenses	FBbi:00000343	microscopy with lenses		General (parent term)
+ImagingMethodEnum	light_microscopy	FBbi:00000345	light microscopy		General (parent term)
+ImagingMethodEnum	bright_field_microscopy	FBbi:00000243	bright-field microscopy		Light – other
+ImagingMethodEnum	dark_field_microscopy	FBbi:00000244	dark-field microscopy		Light – other
+ImagingMethodEnum	evanescent_wave_scattering	FBbi:00000616	evanescent wave scattering		Light – other
+ImagingMethodEnum	differential_interference_contrast_microscopy	FBbi:00000245	differential interference contrast microscopy		Light – other
+ImagingMethodEnum	fluorescence_microscopy	FBbi:00000246	fluorescence microscopy		Light – other
+ImagingMethodEnum	fluorescence_polarization_microscopy	FBbi:00000603	fluorescence polarization microscopy		Light – other
+ImagingMethodEnum	evanescent_wave_microscopy	FBbi:00000617	evanescent wave microscopy		Light – other
+ImagingMethodEnum	structured_illumination_microscopy	FBbi:00000332	structured illumination microscopy (SIM)		Light – super-resolution
+ImagingMethodEnum	sted_microscopy	FBbi:00000334	stimulated emission depletion (STED)		Light – super-resolution
+ImagingMethodEnum	storm	FBbi:00000336	STORM (stochastic optical reconstruction microscopy)		Light – super-resolution
+ImagingMethodEnum	palm	FBbi:00000335	PALM (photoactivation localization microscopy)		Light – super-resolution
+ImagingMethodEnum	phase_contrast_microscopy	FBbi:00000247	phase contrast microscopy		Light – other
+ImagingMethodEnum	polarization_microscopy	FBbi:00000248	polarization microscopy		Light – other
+ImagingMethodEnum	orientation_independent_polarization_microscopy	FBbi:00000351	orientation-independent polarization microscopy		Light – other
+ImagingMethodEnum	time_lapse_microscopy	FBbi:00000249	time lapse microscopy		Light – other
+ImagingMethodEnum	cars	FBbi:00000370	CARS		Light – other
+ImagingMethodEnum	oct	FBbi:00000371	OCT		Light – other
+ImagingMethodEnum	confocal_microscopy	FBbi:00000251	confocal microscopy		Light – confocal
+ImagingMethodEnum	single_spot_confocal_microscopy	FBbi:00000252	single-spot confocal microscopy		Light – confocal
+ImagingMethodEnum	spinning_disk_confocal_microscopy	FBbi:00000253	spinning disk confocal microscopy		Light – confocal
+ImagingMethodEnum	slit_scan_confocal_microscopy	FBbi:00000392	slit-scan confocal microscopy		Light – confocal
+ImagingMethodEnum	array_scan_confocal_microscopy	FBbi:00000393	array-scan confocal microscopy		Light – confocal
+ImagingMethodEnum	multi_photon_microscopy	FBbi:00000255	multi-photon microscopy		Light – multiphoton
+ImagingMethodEnum	two_photon_laser_scanning_microscopy	FBbi:00000254	two-photon laser scanning microscopy		Light – multiphoton
+ImagingMethodEnum	spim	FBbi:00000369	SPIM		Light – light sheet
+ImagingMethodEnum	flip	FBbi:00000365	FLIP		Light – fluorescence technique
+ImagingMethodEnum	frap	FBbi:00000366	FRAP		Light – fluorescence technique
+ImagingMethodEnum	fret	FBbi:00000367	FRET		Light – fluorescence technique
+ImagingMethodEnum	flim	FBbi:00000368	FLIM		Light – fluorescence technique
+ImagingMethodEnum	scanning_probe_microscopy	FBbi:00000344	scanning probe microscopy		Scanning probe
+ImagingMethodEnum	atomic_force_microscopy	FBbi:00000259	atomic force microscopy		Scanning probe
+ImagingMethodEnum	scanning_tunneling_microscopy	FBbi:00000347	scanning tunneling microscopy		Scanning probe
+ImagingMethodEnum	nearfield_scanning_optical_microscopy_ansom	FBbi:00000348	nearfield scanning optical microscopy (ANSOM)		Scanning probe
+ImagingMethodEnum	ansom	FBbi:00000349	ANSOM		Scanning probe
+ImagingMethodEnum	x_ray_microscopy	FBbi:00000260	X-ray microscopy		X-ray
+ImmersionEnum				Objective immersion media, as in OME 2016-06 (Objective, Immersion).	
+ImmersionEnum	Oil		Oil		
+ImmersionEnum	Water		Water		
+ImmersionEnum	WaterDipping		Water dipping		
+ImmersionEnum	Air		Air		
+ImmersionEnum	Multi		Multi-immersion		
+ImmersionEnum	Glycerol		Glycerol		
+ImmersionEnum	Other		Other		
+DetectorTypeEnum				Detector types, as in OME 2016-06 (Detector, Type).	
+DetectorTypeEnum	CCD		CCD		
+DetectorTypeEnum	IntensifiedCCD		Intensified CCD		
+DetectorTypeEnum	AnalogVideo		Analog video		
+DetectorTypeEnum	PMT		PMT		
+DetectorTypeEnum	Photodiode		Photodiode		
+DetectorTypeEnum	Spectroscopy		Spectroscopy		
+DetectorTypeEnum	LifetimeImaging		Lifetime imaging		
+DetectorTypeEnum	CorrelationSpectroscopy		Correlation spectroscopy		
+DetectorTypeEnum	FTIR		FTIR		
+DetectorTypeEnum	EMCCD		EMCCD		
+DetectorTypeEnum	APD		APD		
+DetectorTypeEnum	CMOS		CMOS		
+DetectorTypeEnum	EBCCD		EBCCD		
+DetectorTypeEnum	Other		Other		
+LightSourceTypeEnum				Light source kinds, as the OME light source elements.	
+LightSourceTypeEnum	Laser		Laser		
+LightSourceTypeEnum	LED		LED		
+LightSourceTypeEnum	Arc		Arc lamp		
+LightSourceTypeEnum	Filament		Filament lamp		
+LightSourceTypeEnum	Other		Other		
+FilterKindEnum				Filter kinds, as in OME 2016-06 (Filter, Type).	
+FilterKindEnum	BandPass		Band-pass		
+FilterKindEnum	LongPass		Long-pass		
+FilterKindEnum	ShortPass		Short-pass		
+FilterKindEnum	MultiPass		Multi-pass		
+FilterKindEnum	Dichroic		Dichroic		
+FilterKindEnum	Tuneable		Tuneable		
+FilterKindEnum	NeutralDensity		Neutral density		
+FilterKindEnum	Other		Other		
+ComponentTypeEnum				Kinds of equipment beyond objectives, detectors, light sources and filters (the Type of EQ-Inventory).	
+ComponentTypeEnum	stand_system		Stand / system		
+ComponentTypeEnum	scanner		Scanner		
+ComponentTypeEnum	stage_insert		Stage / insert		
+ComponentTypeEnum	incubation		Incubation		
+ComponentTypeEnum	autofocus		Autofocus		
+ComponentTypeEnum	optics		Optics		
+ComponentTypeEnum	accessory		Accessory		
+ComponentTypeEnum	software		Software		
+ComponentTypeEnum	filter_wheel		Image splitter / filter wheel		
+ComponentTypeEnum	camera_adapter		Camera adapter		
+ComponentTypeEnum	computer_storage		Computer / storage		
+ComponentTypeEnum	other		Other		
+CorrectionEnum				Objective correction classes, as in the LiMi model (Objective, Correction).	
+CorrectionEnum	Achro		Achro		
+CorrectionEnum	Achromat		Achromat		
+CorrectionEnum	Achroplan		Achroplan		
+CorrectionEnum	Acroplan		Acroplan		
+CorrectionEnum	Apo		Apo		
+CorrectionEnum	Apochromat		Apochromat		
+CorrectionEnum	C-Achroplan		C-Achroplan		
+CorrectionEnum	EF		EF		
+CorrectionEnum	Fl		Fl		
+CorrectionEnum	Fluar		Fluar		
+CorrectionEnum	Fluor		Fluor		
+CorrectionEnum	Fluotar		Fluotar		
+CorrectionEnum	Lambda		Lambda		
+CorrectionEnum	N		N		
+CorrectionEnum	Neofluar		Neofluar		
+CorrectionEnum	NPL		NPL		
+CorrectionEnum	Pl		Pl		
+CorrectionEnum	Plan		Plan		
+CorrectionEnum	Plano		Plano		
+CorrectionEnum	PlanApo		PlanApo		
+CorrectionEnum	PlanApochromat		PlanApochromat		
+CorrectionEnum	PlanFluor		PlanFluor		
+CorrectionEnum	PlanNeofluar		PlanNeofluar		
+CorrectionEnum	SuperFluor		SuperFluor		
+CorrectionEnum	UPLAN		UPLAN		
+CorrectionEnum	UPlanApo		UPlanApo		
+CorrectionEnum	UPlanFl		UPlanFl		
+CorrectionEnum	UV		UV		
+CorrectionEnum	VioletCorrected		VioletCorrected		
+CorrectionEnum	Other		Other		
+ContrastModulationEnum				Contrast modulation of an objective, as in the LiMi model.	
+ContrastModulationEnum	None		None		
+ContrastModulationEnum	Ph1		Ph1		
+ContrastModulationEnum	Ph2		Ph2		
+ContrastModulationEnum	Ph3		Ph3		
+ContrastModulationEnum	Hoffman		Hoffman		
+ContrastModulationEnum	VAREL		VAREL		
+ContrastModulationEnum	Other		Other		
+TemperatureControlEnum				How the temperature is controlled, as in the LiMi model (EnvironmentalControlDevice).	
+TemperatureControlEnum	None		None		
+TemperatureControlEnum	Cage-incubator enclosure		Cage-incubator enclosure		
+TemperatureControlEnum	Objective heater		Objective heater	LiMi spells it 'Objective heather'.	
+TemperatureControlEnum	Stage-top chamber		Stage-top chamber		
+TemperatureControlEnum	Other		Other		
+HumidityControlEnum				How the humidity is controlled, as in the LiMi model.	
+HumidityControlEnum	None		None		
+HumidityControlEnum	Active		Active		
+HumidityControlEnum	Passive		Passive		
+HumidityControlEnum	Mineral oil		Mineral oil		
+HumidityControlEnum	Water-bath		Water-bath		
+HumidityControlEnum	Other		Other		
+Co2ControlEnum				How the CO2 is controlled, as in the LiMi model.	
+Co2ControlEnum	None		None		
+Co2ControlEnum	Gas mixer		Gas mixer		
+Co2ControlEnum	Pre-mixed		Pre-mixed		
+Co2ControlEnum	Other		Other		

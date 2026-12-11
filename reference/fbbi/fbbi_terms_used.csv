@@ -1,0 +1,39 @@
+fbbi_id,label,obsolete,adam_value,adam_title,iri,definition
+FBbi:00000241,microscopy,False,microscopy,microscopy,http://purl.obolibrary.org/obo/FBbi_00000241,Methods for forming images of objects too small to be observed with the unaided eye
+FBbi:00000343,microscopy with lenses,False,microscopy_with_lenses,microscopy with lenses,http://purl.obolibrary.org/obo/FBbi_00000343,
+FBbi:00000345,light microscopy,False,light_microscopy,light microscopy,http://purl.obolibrary.org/obo/FBbi_00000345,
+FBbi:00000243,bright-field microscopy,False,bright_field_microscopy,bright-field microscopy,http://purl.obolibrary.org/obo/FBbi_00000243,
+FBbi:00000244,dark-field microscopy,False,dark_field_microscopy,dark-field microscopy,http://purl.obolibrary.org/obo/FBbi_00000244,Imaging with rejection of the unscattered illumination (removal of the zero order component of the diffracted wave)
+FBbi:00000616,evanescent wave scattering,False,evanescent_wave_scattering,evanescent wave scattering,http://purl.obolibrary.org/obo/FBbi_00000616,
+FBbi:00000245,differential interference contrast microscopy,False,differential_interference_contrast_microscopy,differential interference contrast microscopy,http://purl.obolibrary.org/obo/FBbi_00000245,
+FBbi:00000246,fluorescence microscopy,False,fluorescence_microscopy,fluorescence microscopy,http://purl.obolibrary.org/obo/FBbi_00000246,
+FBbi:00000603,fluorescence polarization microscopy,False,fluorescence_polarization_microscopy,fluorescence polarization microscopy,http://purl.obolibrary.org/obo/FBbi_00000603,A mode of microscopy that detects the rotational motion of fluorophores.
+FBbi:00000617,evanescent wave microscopy,False,evanescent_wave_microscopy,evanescent wave microscopy,http://purl.obolibrary.org/obo/FBbi_00000617,
+FBbi:00000332,structured illumination microscopy (SIM),False,structured_illumination_microscopy,structured illumination microscopy (SIM),http://purl.obolibrary.org/obo/FBbi_00000332,
+FBbi:00000334,stimulated emission depletion (STED),False,sted_microscopy,stimulated emission depletion (STED),http://purl.obolibrary.org/obo/FBbi_00000334,
+FBbi:00000336,STORM (stochastic optical reconstruction microscopy),False,storm,STORM (stochastic optical reconstruction microscopy),http://purl.obolibrary.org/obo/FBbi_00000336,
+FBbi:00000335,PALM (photoactivation localization microscopy),False,palm,PALM (photoactivation localization microscopy),http://purl.obolibrary.org/obo/FBbi_00000335,
+FBbi:00000247,phase contrast microscopy,False,phase_contrast_microscopy,phase contrast microscopy,http://purl.obolibrary.org/obo/FBbi_00000247,
+FBbi:00000248,polarization microscopy,False,polarization_microscopy,polarization microscopy,http://purl.obolibrary.org/obo/FBbi_00000248,A form of light microscopy that uses polarized light. Such form can be used to image samples that exibit optical anisotropy.
+FBbi:00000351,orientation-independent polarization microscopy,False,orientation_independent_polarization_microscopy,orientation-independent polarization microscopy,http://purl.obolibrary.org/obo/FBbi_00000351,
+FBbi:00000249,time lapse microscopy,False,time_lapse_microscopy,time lapse microscopy,http://purl.obolibrary.org/obo/FBbi_00000249,
+FBbi:00000370,coherent Raman anti-Stokes microscopy,False,cars,CARS,http://purl.obolibrary.org/obo/FBbi_00000370,"A form of microscopy that can detect molecularly specific contrasts based on the vibrational spectra of the sample molecules, by producing and detecting Raman-scattered photons."
+FBbi:00000371,OCT,False,oct,OCT,http://purl.obolibrary.org/obo/FBbi_00000371,Optical coherence tomography; an interferometric method of imaging using back-scattered photons (elastic scattering)
+FBbi:00000251,confocal microscopy,False,confocal_microscopy,confocal microscopy,http://purl.obolibrary.org/obo/FBbi_00000251,
+FBbi:00000252,single-spot confocal microscopy,False,single_spot_confocal_microscopy,single-spot confocal microscopy,http://purl.obolibrary.org/obo/FBbi_00000252,
+FBbi:00000253,spinning disk confocal microscopy,False,spinning_disk_confocal_microscopy,spinning disk confocal microscopy,http://purl.obolibrary.org/obo/FBbi_00000253,
+FBbi:00000392,slit-scan confocal microscopy,False,slit_scan_confocal_microscopy,slit-scan confocal microscopy,http://purl.obolibrary.org/obo/FBbi_00000392,Illumination and detection via a thin slit
+FBbi:00000393,array-scan confocal microscopy,False,array_scan_confocal_microscopy,array-scan confocal microscopy,http://purl.obolibrary.org/obo/FBbi_00000393,Fixed array of sources focused to an array of spots that is swept over the specimen in raster fashion
+FBbi:00000255,multi-photon microscopy,False,multi_photon_microscopy,multi-photon microscopy,http://purl.obolibrary.org/obo/FBbi_00000255,
+FBbi:00000254,two-photon laser scanning microscopy,False,two_photon_laser_scanning_microscopy,two-photon laser scanning microscopy,http://purl.obolibrary.org/obo/FBbi_00000254,
+FBbi:00000369,selective plane illumination fluorescence microscopy,False,spim,SPIM,http://purl.obolibrary.org/obo/FBbi_00000369,A fluorescence microscopy method where the sample is illuminated from the side in a well-defined volume around the focal plane of the detection optics.
+FBbi:00000365,FLIP,False,flip,FLIP,http://purl.obolibrary.org/obo/FBbi_00000365,Fluorescence loss in photobleaching; a method of determining whether two populations of fluorophore are in diffusive communication with one another by observing the decrease in brightness of one population when the other population is subjected to continuous photobleaching.
+FBbi:00000366,FRAP,False,frap,FRAP,http://purl.obolibrary.org/obo/FBbi_00000366,"Fluorescence loss in photobleaching; a method of determining the rate and extent of exchange between a localized population of fluorophore and a non-localized diffusible pool, by observing the rate of recovery of brightness of the localized population after photobleaching."
+FBbi:00000367,FRET,False,fret,FRET,http://purl.obolibrary.org/obo/FBbi_00000367,"Fluorescence (or Forster) resonance energy transfer; a method of estimating the distance between two fluorophores by measuring the extent of non-radiative energy transfer between the two. Experimentally, this involves selective excitation of one while observing emission from the other."
+FBbi:00000368,fluorescence lifetime imaging microscopy,False,flim,FLIM,http://purl.obolibrary.org/obo/FBbi_00000368,A fluorescence microscopy method in which the image contrast is derived from the fluorescence lifetime at each point in a two-dimensional image and not the local concentration and/or intensity of the fluorophore.
+FBbi:00000344,scanning probe microscopy,False,scanning_probe_microscopy,scanning probe microscopy,http://purl.obolibrary.org/obo/FBbi_00000344,Imaging by means of a physical probe that passes over the sample
+FBbi:00000259,atomic force microscopy,False,atomic_force_microscopy,atomic force microscopy,http://purl.obolibrary.org/obo/FBbi_00000259,The scanning probe is maintained at a fixed distance above the surface e of the specimen by van der Waals forces
+FBbi:00000347,scanning tunneling microscopy,False,scanning_tunneling_microscopy,scanning tunneling microscopy,http://purl.obolibrary.org/obo/FBbi_00000347,
+FBbi:00000348,nearfield scanning optical microscopy (ANSOM),False,nearfield_scanning_optical_microscopy_ansom,nearfield scanning optical microscopy (ANSOM),http://purl.obolibrary.org/obo/FBbi_00000348,
+FBbi:00000349,ANSOM,False,ansom,ANSOM,http://purl.obolibrary.org/obo/FBbi_00000349,Aperture-less NSOM.
+FBbi:00000260,X-ray microscopy,False,x_ray_microscopy,X-ray microscopy,http://purl.obolibrary.org/obo/FBbi_00000260,

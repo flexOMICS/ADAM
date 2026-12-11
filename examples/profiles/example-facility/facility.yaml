@@ -1,0 +1,9 @@
+# Made-up profile for the example records: not a real facility or microscope. The configuration is only an illustration.
+id: example-facility
+name: Example Imaging Facility
+affiliation:
+  name: Example University
+  address: 1 Example Street, 00000 Example City, Country
+  url: https://example.org
+website: https://example.org/imaging
+contact_email: imaging@example.org
