@@ -166,3 +166,7 @@ AnnotationTypeEnum	segmentation_mask		segmentation mask
 AnnotationTypeEnum	tracks		tracks		
 AnnotationTypeEnum	weak_annotations		weak annotations		
 AnnotationTypeEnum	other		other		
+TileOrderEnum				Order in which the tiles were acquired.	
+TileOrderEnum	raster		raster		
+TileOrderEnum	snake		snake		
+TileOrderEnum	other		other		

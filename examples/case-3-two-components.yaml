@@ -49,6 +49,11 @@ study_components:
         tile_columns: 4                             # the image is stitched from 4 x 3 tiles
         tile_rows: 3
         tile_overlap_percent: "10"
+        tile_order: snake
+        tile_position_reference: stage coordinates, tile centre
+        tile_positions:                             # first tiles shown; a long list goes in a file (tile_positions_file)
+          - {tile_index: 1, x_um: "0", y_um: "0", z_um: "120.0"}
+          - {tile_index: 2, x_um: "553.0", y_um: "0", z_um: "120.4"}
         channels:
           - channel_index: "1"
             light_source: 488 nm laser

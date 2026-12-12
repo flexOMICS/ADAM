@@ -122,6 +122,10 @@ ImageAcquisition	time_lapse	Time-lapse interval / duration				true		TimeLapse	tr
 ImageAcquisition	tile_columns	Tiles in x	Number of tiles along x, when the image is stitched from tiles.					integer						4	
 ImageAcquisition	tile_rows	Tiles in y	Number of tiles along y, when the image is stitched from tiles.					integer						3	
 ImageAcquisition	tile_overlap_percent	Tile overlap (%)	Overlap between neighbouring tiles in percent.					string						10	
+ImageAcquisition	tile_order	Tile order	The order in which the tiles were acquired. Stitching depends on it.					TileOrderEnum						snake	
+ImageAcquisition	tile_positions	Tile positions	Stage position of each tile. For many tiles use tile_positions_file instead. If the image files carry other positions, say in details which source is right.				true	TilePosition	true						
+ImageAcquisition	tile_positions_file	Tile positions file	Link or file name of a file with the tile positions, for acquisitions with many tiles.											positions.csv	
+ImageAcquisition	tile_position_reference	Tile position reference	What the positions refer to: the stage coordinate system and the point of the tile (centre or corner).											stage coordinates, tile centre	
 ImageAcquisition	environment	Environmental conditions				true		Environment	true	warn	true	image_acquisition[].image_acquisition_parameters (text)	—	37 °C, 5 % CO2	
 ImageAcquisition	software	Acquisition software and version				true		Software	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	Example Acquisition Software 5.1	
 ImageAcquisition	acquisition_datetime	Acquisition date and time						datetime		block	false	— (file level)	—	2026-11-03T14:05	
@@ -172,6 +176,11 @@ PhysicalSize
 PhysicalSize	x_um							string							
 PhysicalSize	y_um							string							
 PhysicalSize	z_um							string							
+TilePosition			Where the stage was for one tile, in micrometres.												
+TilePosition	tile_index	Tile	Number of the tile in the order of acquisition, starting at 1.					integer						1	
+TilePosition	x_um							string							
+TilePosition	y_um							string							
+TilePosition	z_um		Leave empty if the instrument does not record a z position per tile. Do not put a registration result here.					string							
 TimeLapse															
 TimeLapse	interval_s							string							
 TimeLapse	duration_s							string							

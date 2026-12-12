@@ -1542,8 +1542,43 @@
                         "null"
                     ]
                 },
+                "tile_order": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/TileOrderEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The order in which the tiles were acquired. Stitching depends on it."
+                },
                 "tile_overlap_percent": {
                     "description": "Overlap between neighbouring tiles in percent.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tile_position_reference": {
+                    "description": "What the positions refer to: the stage coordinate system and the point of the tile (centre or corner).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tile_positions": {
+                    "description": "Stage position of each tile. For many tiles use tile_positions_file instead. If the image files carry other positions, say in details which source is right.",
+                    "items": {
+                        "$ref": "#/$defs/TilePosition"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "tile_positions_file": {
+                    "description": "Link or file name of a file with the tile positions, for acquisitions with many tiles.",
                     "type": [
                         "string",
                         "null"
@@ -2845,6 +2880,50 @@
             "title": "TemperatureControlEnum",
             "type": "string"
         },
+        "TileOrderEnum": {
+            "description": "Order in which the tiles were acquired.",
+            "enum": [
+                "raster",
+                "snake",
+                "other"
+            ],
+            "title": "TileOrderEnum",
+            "type": "string"
+        },
+        "TilePosition": {
+            "additionalProperties": false,
+            "description": "Where the stage was for one tile, in micrometres.",
+            "properties": {
+                "tile_index": {
+                    "description": "Number of the tile in the order of acquisition, starting at 1.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "x_um": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "y_um": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "z_um": {
+                    "description": "Leave empty if the instrument does not record a z position per tile. Do not put a registration result here.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "TilePosition",
+            "type": "object"
+        },
         "TimeLapse": {
             "additionalProperties": false,
             "description": "",
@@ -3000,6 +3079,6 @@
     ],
     "title": "adam",
     "type": "object",
-    "version": "0.10.0"
+    "version": "0.11.0"
 }
 
