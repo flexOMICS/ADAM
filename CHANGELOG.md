@@ -7,9 +7,7 @@ change that can break them is marked **breaking**.
 change raises the major number, a new optional field raises the minor number, and a fix raises the last number. The
 version is in `linkml/schemasheets/adam_header.yaml`; a release is a git tag `vX.Y.Z`.
 
-## 0.10.0 (draft, not released)
-
-Work in progress on the branch `0.10.0`; see the draft pull request. Not for pinning.
+## 0.10.0 (2026-12-12)
 
 **Added (optional fields; existing records stay valid)**
 
@@ -25,6 +23,10 @@ Work in progress on the branch `0.10.0`; see the draft pull request. Not for pin
   model: class labels, bounding boxes, counts, derived annotations, geometrical annotations, graphs, point annotations,
   segmentation mask, tracks, weak annotations, other), and several can apply. It was one free-text string. The example
   records do not use the field.
+
+**Examples**
+
+- `examples/case-3-two-components.yaml` shows the tile grid and a detector per channel.
 
 ## 0.9.1 (2026-12-11)
 
