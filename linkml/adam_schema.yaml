@@ -1976,6 +1976,30 @@ classes:
         range: TimeLapse
         recommended: true
         inlined: true
+      tile_columns:
+        annotations:
+          example:
+            tag: example
+            value: '4'
+        description: Number of tiles along x, when the image is stitched from tiles.
+        title: Tiles in x
+        range: integer
+      tile_rows:
+        annotations:
+          example:
+            tag: example
+            value: '3'
+        description: Number of tiles along y, when the image is stitched from tiles.
+        title: Tiles in y
+        range: integer
+      tile_overlap_percent:
+        annotations:
+          example:
+            tag: example
+            value: '10'
+        description: Overlap between neighbouring tiles in percent.
+        title: Tile overlap (%)
+        range: string
       environment:
         annotations:
           upload_level:
@@ -2235,6 +2259,12 @@ classes:
         title: Exposure time / laser power / gain
         range: Exposure
         recommended: true
+        inlined: true
+      detector:
+        description: Detector used for this channel. Leave out if it is the detector
+          of the acquisition.
+        title: Detector
+        range: Detector
         inlined: true
   Exposure:
     attributes:
@@ -2783,6 +2813,18 @@ classes:
         title: Annotation overview
         range: string
         required: true
+      id:
+        description: 'A short name that other parts use to refer to these annotations
+          (MIFA: annotation id).'
+        title: Id
+        range: string
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      derived_from:
+        description: 'The ids of the images these annotations were made on (MIFA:
+          source image). Image data or an image analysis step.'
+        title: Derived from
+        range: string
+        multivalued: true
       annotation_type:
         annotations:
           upload_level:
@@ -3463,6 +3505,14 @@ classes:
         range: string
       details:
         title: Details
+        range: string
+      version:
+        annotations:
+          example:
+            tag: example
+            value: 1.2.3
+        description: Firmware or software version of the part, if it has one.
+        title: Version
         range: string
       quantity:
         description: Only when more than one.

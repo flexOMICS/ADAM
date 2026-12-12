@@ -10,6 +10,17 @@
                         "null"
                     ]
                 },
+                "detector": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Detector"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Detector used for this channel. Leave out if it is the detector of the acquisition."
+                },
                 "emission_filter": {
                     "type": [
                         "string",
@@ -297,7 +308,25 @@
                         }
                     ]
                 },
+                "derived_from": {
+                    "description": "The ids of the images these annotations were made on (MIFA: source image). Image data or an image analysis step.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "format": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to these annotations (MIFA: annotation id).",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
                     "type": [
                         "string",
                         "null"
@@ -637,6 +666,13 @@
                 "url": {
                     "description": "Vendor page, datasheet or manual of this part.",
                     "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "description": "Firmware or software version of the part, if it has one.",
                     "type": [
                         "string",
                         "null"
@@ -1496,6 +1532,27 @@
                     "description": "Id of the entry in the record's systems list that describes the microscope. The instrument, objective and detector fields were filled from it. ADAM extension.",
                     "type": [
                         "string",
+                        "null"
+                    ]
+                },
+                "tile_columns": {
+                    "description": "Number of tiles along x, when the image is stitched from tiles.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "tile_overlap_percent": {
+                    "description": "Overlap between neighbouring tiles in percent.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tile_rows": {
+                    "description": "Number of tiles along y, when the image is stitched from tiles.",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },

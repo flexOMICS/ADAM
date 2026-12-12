@@ -119,6 +119,9 @@ ImageAcquisition	detector	Detector / camera				true		Detector	true	warn	true	ima
 ImageAcquisition	channels	Light source, excitation / emission per channel				true	true	AcquisitionChannel	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	488 nm / 525/50	
 ImageAcquisition	physical_size	Pixel / voxel size	Without it images can't be measured; block if missing.		true			PhysicalSize	true	block	false	image_acquisition[].image_acquisition_parameters (text)	—	0.103 × 0.103 × 0.3 µm	
 ImageAcquisition	time_lapse	Time-lapse interval / duration				true		TimeLapse	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	30 s, 1 h	
+ImageAcquisition	tile_columns	Tiles in x	Number of tiles along x, when the image is stitched from tiles.					integer						4	
+ImageAcquisition	tile_rows	Tiles in y	Number of tiles along y, when the image is stitched from tiles.					integer						3	
+ImageAcquisition	tile_overlap_percent	Tile overlap (%)	Overlap between neighbouring tiles in percent.					string						10	
 ImageAcquisition	environment	Environmental conditions				true		Environment	true	warn	true	image_acquisition[].image_acquisition_parameters (text)	—	37 °C, 5 % CO2	
 ImageAcquisition	software	Acquisition software and version				true		Software	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	Example Acquisition Software 5.1	
 ImageAcquisition	acquisition_datetime	Acquisition date and time						datetime		block	false	— (file level)	—	2026-11-03T14:05	
@@ -160,6 +163,7 @@ AcquisitionChannel	light_source							string
 AcquisitionChannel	excitation_wavelength_nm							string							
 AcquisitionChannel	emission_filter							string							
 AcquisitionChannel	exposure	Exposure time / laser power / gain				true		Exposure	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	100 ms; 2 %	
+AcquisitionChannel	detector	Detector	Detector used for this channel. Leave out if it is the detector of the acquisition.					Detector	true						
 Exposure															
 Exposure	exposure_time_ms							string							
 Exposure	laser_power_percent							string							
@@ -245,6 +249,8 @@ InputData	crate_id							string
 InputData	path							string							
 Annotations			Annotations for AI use (REMBI Annotations + MIFA).												
 Annotations	annotation_overview	Annotation overview	* Required if annotations are deposited.		true			string		at deposit	false	annotations.annotation_overview	yes*	Manual instance masks of nuclei in 40 images	
+Annotations	id	Id	A short name that other parts use to refer to these annotations (MIFA: annotation id).					string							^[A-Za-z0-9][A-Za-z0-9_.-]*$
+Annotations	derived_from	Derived from	The ids of the images these annotations were made on (MIFA: source image). Image data or an image analysis step.				true	string							
 Annotations	annotation_type	Annotation type	What the annotation is. Several values can apply. Values follow the MIFA model; use other if none fits.				true	AnnotationTypeEnum		at deposit	false	annotations.annotation_type	no	segmentation_mask; class_labels	
 Annotations	annotation_method	Annotation method			true			string		at deposit	false	annotations.annotation_method	yes*	manual by 2 experts; model-assisted	
 Annotations	authors	Annotators	Expert, crowd or model.				true	Annotator	true	at deposit	false	annotations.authors[]	no	A. Smith (expert annotator)	
@@ -353,6 +359,7 @@ Component	catalog_number	Catalog number	The vendor's part number.					string
 Component	url	Link	Vendor page, datasheet or manual of this part.					uri						
 Component	serial_number	Serial number						string							
 Component	details	Details						string							
+Component	version	Version	Firmware or software version of the part, if it has one.					string						1.2.3	
 Component	quantity	Quantity	Only when more than one.					integer							
 EnvironmentalControlDevice			A device that controls the imaging environment of a system: temperature, humidity, CO2, O2. One per incubator or chamber (LiMi: EnvironmentalControlDevice).												
 EnvironmentalControlDevice	name	Name	As the facility names it, e.g. Tokai Hit STX top stage incubator.					string							

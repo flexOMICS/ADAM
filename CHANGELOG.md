@@ -11,6 +11,14 @@ version is in `linkml/schemasheets/adam_header.yaml`; a release is a git tag `vX
 
 Work in progress on the branch `0.10.0`; see the draft pull request. Not for pinning.
 
+**Added (optional fields; existing records stay valid)**
+
+- `AcquisitionChannel.detector`: the detector of one channel, when it differs from the detector of the acquisition.
+- `Component.version`: firmware or software version of a part.
+- `ImageAcquisition.tile_columns`, `tile_rows`, `tile_overlap_percent`: the tile grid of a stitched image.
+- `Annotations.id` and `Annotations.derived_from`: a name for the annotations and the ids of the images they were made on
+  (MIFA: annotation id, source image).
+
 **Changed (breaking for records that use the field)**
 
 - `Annotations.annotation_type` is a list of values from a new value list `AnnotationTypeEnum` (the eleven values of the MIFA
