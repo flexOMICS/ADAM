@@ -180,7 +180,7 @@ TilePosition			Where the stage was for one tile, in micrometres.
 TilePosition	tile_index	Tile	Number of the tile in the order of acquisition, starting at 1.					integer						1	
 TilePosition	x_um							string							
 TilePosition	y_um							string							
-TilePosition	z_um							string							
+TilePosition	z_um		Leave empty if the instrument does not record a z position per tile. Do not put a registration result here.					string							
 TimeLapse															
 TimeLapse	interval_s							string							
 TimeLapse	duration_s							string							

@@ -2340,6 +2340,8 @@ classes:
       y_um:
         range: string
       z_um:
+        description: Leave empty if the instrument does not record a z position per
+          tile. Do not put a registration result here.
         range: string
   TimeLapse:
     attributes:

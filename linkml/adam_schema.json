@@ -2914,6 +2914,7 @@
                     ]
                 },
                 "z_um": {
+                    "description": "Leave empty if the instrument does not record a z position per tile. Do not put a registration result here.",
                     "type": [
                         "string",
                         "null"
