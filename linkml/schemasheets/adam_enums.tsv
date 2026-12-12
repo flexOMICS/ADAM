@@ -170,3 +170,6 @@ TileOrderEnum				Order in which the tiles were acquired.
 TileOrderEnum	raster		raster		
 TileOrderEnum	snake		snake		
 TileOrderEnum	other		other		
+ScanDirectionEnum				Whether lines are acquired in one direction or both (LiMi ScanDirectionality).	
+ScanDirectionEnum	unidirectional		unidirectional		
+ScanDirectionEnum	bidirectional		bidirectional		
