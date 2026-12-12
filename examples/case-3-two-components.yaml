@@ -46,6 +46,13 @@ study_components:
         instrument: {manufacturer: Example Optics, model: C-1, name: Example Optics C-1}
         objective: {magnification: 20x, numerical_aperture: "0.75", immersion: Air}
         physical_size: {x_um: "0.3", y_um: "0.3"}
+        tile_columns: 4                             # the image is stitched from 4 x 3 tiles
+        tile_rows: 3
+        tile_overlap_percent: "10"
+        channels:
+          - channel_index: "1"
+            light_source: 488 nm laser
+            detector: {manufacturer: Example Detectors, model: PMT-1, type: PMT}   # this channel's own detector
         acquisition_datetime: "2026-10-14T09:00:00+02:00"
     image_data:
       - id: d1

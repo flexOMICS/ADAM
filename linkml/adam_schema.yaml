@@ -1,7 +1,7 @@
 id: https://flexomics.github.io/ADAM/
 name: adam
 title: ADAM metadata schema
-version: 0.9.1
+version: 0.10.0
 default_prefix: adam
 default_range: string
 imports:
@@ -519,6 +519,31 @@ enums:
         title: Pre-mixed
       Other:
         title: Other
+  AnnotationTypeEnum:
+    description: Kind of annotation, as in the MIFA model (bia-mifa-models v1.1.5).
+    permissible_values:
+      class_labels:
+        title: class labels
+      bounding_boxes:
+        title: bounding boxes
+      counts:
+        title: counts
+      derived_annotations:
+        title: derived annotations
+      geometrical_annotations:
+        title: geometrical annotations
+      graphs:
+        title: graphs
+      point_annotations:
+        title: point annotations
+      segmentation_mask:
+        title: segmentation mask
+      tracks:
+        title: tracks
+      weak_annotations:
+        title: weak annotations
+      other:
+        title: other
 classes:
   AdamRecord:
     description: 'One ADAM metadata record: a study with its parts, and a copy of
@@ -1951,6 +1976,30 @@ classes:
         range: TimeLapse
         recommended: true
         inlined: true
+      tile_columns:
+        annotations:
+          example:
+            tag: example
+            value: '4'
+        description: Number of tiles along x, when the image is stitched from tiles.
+        title: Tiles in x
+        range: integer
+      tile_rows:
+        annotations:
+          example:
+            tag: example
+            value: '3'
+        description: Number of tiles along y, when the image is stitched from tiles.
+        title: Tiles in y
+        range: integer
+      tile_overlap_percent:
+        annotations:
+          example:
+            tag: example
+            value: '10'
+        description: Overlap between neighbouring tiles in percent.
+        title: Tile overlap (%)
+        range: string
       environment:
         annotations:
           upload_level:
@@ -2210,6 +2259,12 @@ classes:
         title: Exposure time / laser power / gain
         range: Exposure
         recommended: true
+        inlined: true
+      detector:
+        description: Detector used for this channel. Leave out if it is the detector
+          of the acquisition.
+        title: Detector
+        range: Detector
         inlined: true
   Exposure:
     attributes:
@@ -2758,6 +2813,18 @@ classes:
         title: Annotation overview
         range: string
         required: true
+      id:
+        description: 'A short name that other parts use to refer to these annotations
+          (MIFA: annotation id).'
+        title: Id
+        range: string
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$
+      derived_from:
+        description: 'The ids of the images these annotations were made on (MIFA:
+          source image). Image data or an image analysis step.'
+        title: Derived from
+        range: string
+        multivalued: true
       annotation_type:
         annotations:
           upload_level:
@@ -2774,9 +2841,12 @@ classes:
             value: 'no'
           example:
             tag: example
-            value: instance segmentation; class labels
+            value: segmentation_mask; class_labels
+        description: What the annotation is. Several values can apply. Values follow
+          the MIFA model; use other if none fits.
         title: Annotation type
-        range: string
+        range: AnnotationTypeEnum
+        multivalued: true
       annotation_method:
         annotations:
           upload_level:
@@ -3435,6 +3505,14 @@ classes:
         range: string
       details:
         title: Details
+        range: string
+      version:
+        annotations:
+          example:
+            tag: example
+            value: 1.2.3
+        description: Firmware or software version of the part, if it has one.
+        title: Version
         range: string
       quantity:
         description: Only when more than one.

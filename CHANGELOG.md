@@ -7,6 +7,27 @@ change that can break them is marked **breaking**.
 change raises the major number, a new optional field raises the minor number, and a fix raises the last number. The
 version is in `linkml/schemasheets/adam_header.yaml`; a release is a git tag `vX.Y.Z`.
 
+## 0.10.0 (2026-12-12)
+
+**Added (optional fields; existing records stay valid)**
+
+- `AcquisitionChannel.detector`: the detector of one channel, when it differs from the detector of the acquisition.
+- `Component.version`: firmware or software version of a part.
+- `ImageAcquisition.tile_columns`, `tile_rows`, `tile_overlap_percent`: the tile grid of a stitched image.
+- `Annotations.id` and `Annotations.derived_from`: a name for the annotations and the ids of the images they were made on
+  (MIFA: annotation id, source image).
+
+**Changed (breaking for records that use the field)**
+
+- `Annotations.annotation_type` is a list of values from a new value list `AnnotationTypeEnum` (the eleven values of the MIFA
+  model: class labels, bounding boxes, counts, derived annotations, geometrical annotations, graphs, point annotations,
+  segmentation mask, tracks, weak annotations, other), and several can apply. It was one free-text string. The example
+  records do not use the field.
+
+**Examples**
+
+- `examples/case-3-two-components.yaml` shows the tile grid and a detector per channel.
+
 ## 0.9.1 (2026-12-11)
 
 **Changed**

@@ -1,7 +1,7 @@
 id: https://flexomics.github.io/ADAM/
 name: adam
 title: ADAM metadata schema
-version: 0.9.1
+version: 0.10.0
 default_prefix: adam
 default_range: string
 imports: [linkml:types]

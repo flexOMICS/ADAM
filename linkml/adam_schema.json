@@ -10,6 +10,17 @@
                         "null"
                     ]
                 },
+                "detector": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Detector"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Detector used for this channel. Leave out if it is the detector of the acquisition."
+                },
                 "emission_filter": {
                     "type": [
                         "string",
@@ -220,6 +231,24 @@
             "title": "AnnotationModel",
             "type": "object"
         },
+        "AnnotationTypeEnum": {
+            "description": "Kind of annotation, as in the MIFA model (bia-mifa-models v1.1.5).",
+            "enum": [
+                "class_labels",
+                "bounding_boxes",
+                "counts",
+                "derived_annotations",
+                "geometrical_annotations",
+                "graphs",
+                "point_annotations",
+                "segmentation_mask",
+                "tracks",
+                "weak_annotations",
+                "other"
+            ],
+            "title": "AnnotationTypeEnum",
+            "type": "string"
+        },
         "Annotations": {
             "additionalProperties": false,
             "description": "Annotations for AI use (REMBI Annotations + MIFA).",
@@ -250,8 +279,12 @@
                     "type": "string"
                 },
                 "annotation_type": {
+                    "description": "What the annotation is. Several values can apply. Values follow the MIFA model; use other if none fits.",
+                    "items": {
+                        "$ref": "#/$defs/AnnotationTypeEnum"
+                    },
                     "type": [
-                        "string",
+                        "array",
                         "null"
                     ]
                 },
@@ -275,7 +308,25 @@
                         }
                     ]
                 },
+                "derived_from": {
+                    "description": "The ids of the images these annotations were made on (MIFA: source image). Image data or an image analysis step.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "format": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A short name that other parts use to refer to these annotations (MIFA: annotation id).",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
                     "type": [
                         "string",
                         "null"
@@ -615,6 +666,13 @@
                 "url": {
                     "description": "Vendor page, datasheet or manual of this part.",
                     "format": "uri",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "description": "Firmware or software version of the part, if it has one.",
                     "type": [
                         "string",
                         "null"
@@ -1474,6 +1532,27 @@
                     "description": "Id of the entry in the record's systems list that describes the microscope. The instrument, objective and detector fields were filled from it. ADAM extension.",
                     "type": [
                         "string",
+                        "null"
+                    ]
+                },
+                "tile_columns": {
+                    "description": "Number of tiles along x, when the image is stitched from tiles.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "tile_overlap_percent": {
+                    "description": "Overlap between neighbouring tiles in percent.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tile_rows": {
+                    "description": "Number of tiles along y, when the image is stitched from tiles.",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -2921,6 +3000,6 @@
     ],
     "title": "adam",
     "type": "object",
-    "version": "0.9.1"
+    "version": "0.10.0"
 }
 
