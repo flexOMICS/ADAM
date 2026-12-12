@@ -245,7 +245,7 @@ InputData	crate_id							string
 InputData	path							string							
 Annotations			Annotations for AI use (REMBI Annotations + MIFA).												
 Annotations	annotation_overview	Annotation overview	* Required if annotations are deposited.		true			string		at deposit	false	annotations.annotation_overview	yes*	Manual instance masks of nuclei in 40 images	
-Annotations	annotation_type	Annotation type						string		at deposit	false	annotations.annotation_type	no	instance segmentation; class labels	
+Annotations	annotation_type	Annotation type	What the annotation is. Several values can apply. Values follow the MIFA model; use other if none fits.				true	AnnotationTypeEnum		at deposit	false	annotations.annotation_type	no	segmentation_mask; class_labels	
 Annotations	annotation_method	Annotation method			true			string		at deposit	false	annotations.annotation_method	yes*	manual by 2 experts; model-assisted	
 Annotations	authors	Annotators	Expert, crowd or model.				true	Annotator	true	at deposit	false	annotations.authors[]	no	A. Smith (expert annotator)	
 Annotations	annotation_criteria	Annotation criteria						string		at deposit	false	annotations.annotation_criteria	no	Only in-focus nuclei; touching nuclei split	

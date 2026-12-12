@@ -1,7 +1,7 @@
 id: https://flexomics.github.io/ADAM/
 name: adam
 title: ADAM metadata schema
-version: 0.9.1
+version: 0.10.0-draft
 default_prefix: adam
 default_range: string
 imports:
@@ -519,6 +519,31 @@ enums:
         title: Pre-mixed
       Other:
         title: Other
+  AnnotationTypeEnum:
+    description: Kind of annotation, as in the MIFA model (bia-mifa-models v1.1.5).
+    permissible_values:
+      class_labels:
+        title: class labels
+      bounding_boxes:
+        title: bounding boxes
+      counts:
+        title: counts
+      derived_annotations:
+        title: derived annotations
+      geometrical_annotations:
+        title: geometrical annotations
+      graphs:
+        title: graphs
+      point_annotations:
+        title: point annotations
+      segmentation_mask:
+        title: segmentation mask
+      tracks:
+        title: tracks
+      weak_annotations:
+        title: weak annotations
+      other:
+        title: other
 classes:
   AdamRecord:
     description: 'One ADAM metadata record: a study with its parts, and a copy of
@@ -2774,9 +2799,12 @@ classes:
             value: 'no'
           example:
             tag: example
-            value: instance segmentation; class labels
+            value: segmentation_mask; class_labels
+        description: What the annotation is. Several values can apply. Values follow
+          the MIFA model; use other if none fits.
         title: Annotation type
-        range: string
+        range: AnnotationTypeEnum
+        multivalued: true
       annotation_method:
         annotations:
           upload_level:

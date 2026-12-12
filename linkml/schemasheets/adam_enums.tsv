@@ -154,3 +154,15 @@ Co2ControlEnum	None		None
 Co2ControlEnum	Gas mixer		Gas mixer		
 Co2ControlEnum	Pre-mixed		Pre-mixed		
 Co2ControlEnum	Other		Other		
+AnnotationTypeEnum				Kind of annotation, as in the MIFA model (bia-mifa-models v1.1.5).	
+AnnotationTypeEnum	class_labels		class labels		
+AnnotationTypeEnum	bounding_boxes		bounding boxes		
+AnnotationTypeEnum	counts		counts		
+AnnotationTypeEnum	derived_annotations		derived annotations		
+AnnotationTypeEnum	geometrical_annotations		geometrical annotations		
+AnnotationTypeEnum	graphs		graphs		
+AnnotationTypeEnum	point_annotations		point annotations		
+AnnotationTypeEnum	segmentation_mask		segmentation mask		
+AnnotationTypeEnum	tracks		tracks		
+AnnotationTypeEnum	weak_annotations		weak annotations		
+AnnotationTypeEnum	other		other		

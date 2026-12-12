@@ -220,6 +220,24 @@
             "title": "AnnotationModel",
             "type": "object"
         },
+        "AnnotationTypeEnum": {
+            "description": "Kind of annotation, as in the MIFA model (bia-mifa-models v1.1.5).",
+            "enum": [
+                "class_labels",
+                "bounding_boxes",
+                "counts",
+                "derived_annotations",
+                "geometrical_annotations",
+                "graphs",
+                "point_annotations",
+                "segmentation_mask",
+                "tracks",
+                "weak_annotations",
+                "other"
+            ],
+            "title": "AnnotationTypeEnum",
+            "type": "string"
+        },
         "Annotations": {
             "additionalProperties": false,
             "description": "Annotations for AI use (REMBI Annotations + MIFA).",
@@ -250,8 +268,12 @@
                     "type": "string"
                 },
                 "annotation_type": {
+                    "description": "What the annotation is. Several values can apply. Values follow the MIFA model; use other if none fits.",
+                    "items": {
+                        "$ref": "#/$defs/AnnotationTypeEnum"
+                    },
                     "type": [
-                        "string",
+                        "array",
                         "null"
                     ]
                 },
@@ -2921,6 +2943,6 @@
     ],
     "title": "adam",
     "type": "object",
-    "version": "0.9.1"
+    "version": "0.10.0-draft"
 }
 
