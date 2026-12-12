@@ -1,7 +1,7 @@
 id: https://flexomics.github.io/ADAM/
 name: adam
 title: ADAM metadata schema
-version: 0.12.0
+version: 0.13.0-draft
 default_prefix: adam
 default_range: string
 imports:
@@ -2321,6 +2321,13 @@ classes:
         title: Detector
         range: Detector
         inlined: true
+      scan_settings:
+        description: Only the values that differ from the scan settings of the acquisition
+          (for example line averaging 1 for one channel). Values given here win for
+          this channel.
+        title: Scan settings of this channel
+        range: ScanSettings
+        inlined: true
   Exposure:
     attributes:
       exposure_time_ms:
@@ -2362,6 +2369,14 @@ classes:
         description: Spacing between pinholes of a multi-point scanner (spinning disk),
           if known.
         title: Pinhole spacing (µm)
+      disk_speed_rpm:
+        annotations:
+          example:
+            tag: example
+            value: '4000'
+        description: Rotation speed of the disk of a spinning-disk scanner during
+          the acquisition, if the software logs it.
+        title: Disk speed (rpm)
       zoom:
         annotations:
           example:

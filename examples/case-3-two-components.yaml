@@ -59,6 +59,7 @@ study_components:
           - channel_index: "1"
             light_source: 488 nm laser
             detector: {manufacturer: Example Detectors, model: PMT-1, type: PMT}   # this channel's own detector
+            scan_settings: {line_averaging: 1}                  # differs from the acquisition (2) for this channel
         acquisition_datetime: "2026-10-14T09:00:00+02:00"
     image_data:
       - id: d1
