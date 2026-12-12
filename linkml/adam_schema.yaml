@@ -1,7 +1,7 @@
 id: https://flexomics.github.io/ADAM/
 name: adam
 title: ADAM metadata schema
-version: 0.10.0
+version: 0.11.0-draft
 default_prefix: adam
 default_range: string
 imports:
@@ -542,6 +542,15 @@ enums:
         title: tracks
       weak_annotations:
         title: weak annotations
+      other:
+        title: other
+  TileOrderEnum:
+    description: Order in which the tiles were acquired.
+    permissible_values:
+      raster:
+        title: raster
+      snake:
+        title: snake
       other:
         title: other
 classes:
@@ -2000,6 +2009,39 @@ classes:
         description: Overlap between neighbouring tiles in percent.
         title: Tile overlap (%)
         range: string
+      tile_order:
+        annotations:
+          example:
+            tag: example
+            value: snake
+        description: The order in which the tiles were acquired. Stitching depends
+          on it.
+        title: Tile order
+        range: TileOrderEnum
+      tile_positions:
+        description: Stage position of each tile. For many tiles use tile_positions_file
+          instead. If the image files carry other positions, say in details which
+          source is right.
+        title: Tile positions
+        range: TilePosition
+        multivalued: true
+        inlined: true
+      tile_positions_file:
+        annotations:
+          example:
+            tag: example
+            value: positions.csv
+        description: Link or file name of a file with the tile positions, for acquisitions
+          with many tiles.
+        title: Tile positions file
+      tile_position_reference:
+        annotations:
+          example:
+            tag: example
+            value: stage coordinates, tile centre
+        description: 'What the positions refer to: the stage coordinate system and
+          the point of the tile (centre or corner).'
+        title: Tile position reference
       environment:
         annotations:
           upload_level:
@@ -2276,6 +2318,23 @@ classes:
         range: string
   PhysicalSize:
     attributes:
+      x_um:
+        range: string
+      y_um:
+        range: string
+      z_um:
+        range: string
+  TilePosition:
+    description: Where the stage was for one tile, in micrometres.
+    attributes:
+      tile_index:
+        annotations:
+          example:
+            tag: example
+            value: '1'
+        description: Number of the tile in the order of acquisition, starting at 1.
+        title: Tile
+        range: integer
       x_um:
         range: string
       y_um:
