@@ -48,6 +48,17 @@
                         "string",
                         "null"
                     ]
+                },
+                "scan_settings": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ScanSettings"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Only the values that differ from the scan settings of the acquisition (for example line averaging 1 for one channel). Values given here win for this channel."
                 }
             },
             "title": "AcquisitionChannel",
@@ -2368,6 +2379,13 @@
             "additionalProperties": false,
             "description": "Settings of the scanner for one acquisition. All optional. If a value differs between channels, give the main one and say in the acquisition description.",
             "properties": {
+                "disk_speed_rpm": {
+                    "description": "Rotation speed of the disk of a spinning-disk scanner during the acquisition, if the software logs it.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "frame_averaging": {
                     "description": "Number of frames averaged or accumulated.",
                     "type": [
@@ -3188,6 +3206,6 @@
     ],
     "title": "adam",
     "type": "object",
-    "version": "0.12.0"
+    "version": "0.13.0-draft"
 }
 

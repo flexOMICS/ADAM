@@ -169,6 +169,7 @@ AcquisitionChannel	excitation_wavelength_nm							string
 AcquisitionChannel	emission_filter							string							
 AcquisitionChannel	exposure	Exposure time / laser power / gain				true		Exposure	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	100 ms; 2 %	
 AcquisitionChannel	detector	Detector	Detector used for this channel. Leave out if it is the detector of the acquisition.					Detector	true						
+AcquisitionChannel	scan_settings	Scan settings of this channel	Only the values that differ from the scan settings of the acquisition (for example line averaging 1 for one channel). Values given here win for this channel.					ScanSettings	true						
 Exposure															
 Exposure	exposure_time_ms							string							
 Exposure	laser_power_percent							string							
@@ -181,6 +182,7 @@ ScanSettings			Settings of the scanner for one acquisition. All optional. If a v
 ScanSettings	pinhole_size_um	Pinhole size (µm)	Pinhole diameter at the sample or as the system reports it; say which in the acquisition description. For a spinning disk, the pinhole size of the disk.											50	
 ScanSettings	pinhole_airy_units	Pinhole size (Airy units)	Pinhole diameter in Airy units, if the software gives it that way.											1.0	
 ScanSettings	pinhole_spacing_um	Pinhole spacing (µm)	Spacing between pinholes of a multi-point scanner (spinning disk), if known.												
+ScanSettings	disk_speed_rpm	Disk speed (rpm)	Rotation speed of the disk of a spinning-disk scanner during the acquisition, if the software logs it.											4000	
 ScanSettings	zoom	Zoom	Scan zoom factor of the acquisition (LiMi: EffectiveZoom).											1.3	
 ScanSettings	scan_direction	Scan direction	Whether lines are acquired in one direction or both.					ScanDirectionEnum						bidirectional	
 ScanSettings	scan_speed_hz	Scan speed (lines per second)	Line frequency of the scan.											400	

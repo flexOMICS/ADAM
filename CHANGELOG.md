@@ -7,6 +7,17 @@ change that can break them is marked **breaking**.
 change raises the major number, a new optional field raises the minor number, and a fix raises the last number. The
 version is in `linkml/schemasheets/adam_header.yaml`; a release is a git tag `vX.Y.Z`.
 
+## 0.13.0 (draft, not released)
+
+Work in progress on the branch `0.13.0`; see the draft pull request. Not for pinning.
+
+**Added (optional; existing records stay valid)**
+
+- `AcquisitionChannel.scan_settings`: the same block `ScanSettings`, for the values that differ in one channel (for example line
+  averaging 1 in one channel and 2 in the others, as in a Leica sequential acquisition). Values given there win for the channel.
+- `ScanSettings.disk_speed_rpm`: rotation speed of the disk of a spinning-disk scanner, where the software logs it.
+- `examples/case-3-two-components.yaml` shows a channel with its own line averaging.
+
 ## 0.12.0 (2026-12-12)
 
 **Added (optional; existing records stay valid)**
