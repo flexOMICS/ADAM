@@ -7,6 +7,10 @@
   which of them this commit corresponds to was not checked.
 - Licence of the repository: LGPL v3 (`LICENSE`) and a Creative Commons text (`CC_license.txt`). The workbook itself is
   not copied here; `limi_attributes.csv` is derived from it (one row per attribute: tier, M&M flag, type, allowed values).
+- Licence check (2026-12-12): `CC_license.txt` is the Creative Commons Attribution 3.0 Unported notice. It does not say which
+  files it covers; the GitHub README does not either. **Unverified:** that it covers the workbook. If it does, the CSV is
+  a derived work and CC BY 3.0 asks for attribution: this file gives it (QUAREP-LiMi, LiMi-model repository, commit above).
+  To settle it, ask the QUAREP-LiMi working group.
 - Reproduce: download the workbook at that commit, then `python extract.py <workbook.xlsx> limi_attributes.csv`.
 - Tier = LiMi's tier of the attribute (1 descriptive, 2 and 3 more detailed). M&M = field needed in a Methods & Materials text.
   The LiMi file has no Must/Should flags.
