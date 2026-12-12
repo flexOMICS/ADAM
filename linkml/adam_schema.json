@@ -1518,6 +1518,17 @@
                     "$ref": "#/$defs/PhysicalSize",
                     "description": "Without it images can't be measured; block if missing."
                 },
+                "scan_settings": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ScanSettings"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "For confocal and other scanning systems; leave out for widefield. The settings of the scan for this acquisition (LiMi: ConfocalScannerSettings)."
+                },
                 "software": {
                     "anyOf": [
                         {
@@ -2344,6 +2355,104 @@
             "title": "RecordStatusEnum",
             "type": "string"
         },
+        "ScanDirectionEnum": {
+            "description": "Whether lines are acquired in one direction or both (LiMi ScanDirectionality).",
+            "enum": [
+                "unidirectional",
+                "bidirectional"
+            ],
+            "title": "ScanDirectionEnum",
+            "type": "string"
+        },
+        "ScanSettings": {
+            "additionalProperties": false,
+            "description": "Settings of the scanner for one acquisition. All optional. If a value differs between channels, give the main one and say in the acquisition description.",
+            "properties": {
+                "frame_averaging": {
+                    "description": "Number of frames averaged or accumulated.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "frame_time_s": {
+                    "description": "Time to acquire one frame including the return of the scanner (LiMi: ScanTime).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "line_averaging": {
+                    "description": "Number of lines averaged.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "pinhole_airy_units": {
+                    "description": "Pinhole diameter in Airy units, if the software gives it that way.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "pinhole_size_um": {
+                    "description": "Pinhole diameter at the sample or as the system reports it; say which in the acquisition description. For a spinning disk, the pinhole size of the disk.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "pinhole_spacing_um": {
+                    "description": "Spacing between pinholes of a multi-point scanner (spinning disk), if known.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "pixel_dwell_time_us": {
+                    "description": "Time the beam stays on one pixel.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "scan_direction": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ScanDirectionEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Whether lines are acquired in one direction or both."
+                },
+                "scan_rotation_deg": {
+                    "description": "Rotation of the scan field (LiMi: Rotation).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "scan_speed_hz": {
+                    "description": "Line frequency of the scan.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "zoom": {
+                    "description": "Scan zoom factor of the acquisition (LiMi: EffectiveZoom).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "title": "ScanSettings",
+            "type": "object"
+        },
         "Software": {
             "additionalProperties": false,
             "description": "",
@@ -3079,6 +3188,6 @@
     ],
     "title": "adam",
     "type": "object",
-    "version": "0.11.0"
+    "version": "0.12.0-draft"
 }
 

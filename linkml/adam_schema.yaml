@@ -1,7 +1,7 @@
 id: https://flexomics.github.io/ADAM/
 name: adam
 title: ADAM metadata schema
-version: 0.11.0
+version: 0.12.0-draft
 default_prefix: adam
 default_range: string
 imports:
@@ -553,6 +553,13 @@ enums:
         title: snake
       other:
         title: other
+  ScanDirectionEnum:
+    description: Whether lines are acquired in one direction or both (LiMi ScanDirectionality).
+    permissible_values:
+      unidirectional:
+        title: unidirectional
+      bidirectional:
+        title: bidirectional
 classes:
   AdamRecord:
     description: 'One ADAM metadata record: a study with its parts, and a copy of
@@ -2042,6 +2049,12 @@ classes:
         description: 'What the positions refer to: the stage coordinate system and
           the point of the tile (centre or corner).'
         title: Tile position reference
+      scan_settings:
+        description: 'For confocal and other scanning systems; leave out for widefield.
+          The settings of the scan for this acquisition (LiMi: ConfocalScannerSettings).'
+        title: Scan settings
+        range: ScanSettings
+        inlined: true
       environment:
         annotations:
           upload_level:
@@ -2324,6 +2337,91 @@ classes:
         range: string
       z_um:
         range: string
+  ScanSettings:
+    description: Settings of the scanner for one acquisition. All optional. If a value
+      differs between channels, give the main one and say in the acquisition description.
+    attributes:
+      pinhole_size_um:
+        annotations:
+          example:
+            tag: example
+            value: '50'
+        description: Pinhole diameter at the sample or as the system reports it; say
+          which in the acquisition description. For a spinning disk, the pinhole size
+          of the disk.
+        title: Pinhole size (µm)
+      pinhole_airy_units:
+        annotations:
+          example:
+            tag: example
+            value: '1.0'
+        description: Pinhole diameter in Airy units, if the software gives it that
+          way.
+        title: Pinhole size (Airy units)
+      pinhole_spacing_um:
+        description: Spacing between pinholes of a multi-point scanner (spinning disk),
+          if known.
+        title: Pinhole spacing (µm)
+      zoom:
+        annotations:
+          example:
+            tag: example
+            value: '1.3'
+        description: 'Scan zoom factor of the acquisition (LiMi: EffectiveZoom).'
+        title: Zoom
+      scan_direction:
+        annotations:
+          example:
+            tag: example
+            value: bidirectional
+        description: Whether lines are acquired in one direction or both.
+        title: Scan direction
+        range: ScanDirectionEnum
+      scan_speed_hz:
+        annotations:
+          example:
+            tag: example
+            value: '400'
+        description: Line frequency of the scan.
+        title: Scan speed (lines per second)
+      pixel_dwell_time_us:
+        annotations:
+          example:
+            tag: example
+            value: '1.2'
+        description: Time the beam stays on one pixel.
+        title: Pixel dwell time (µs)
+      frame_time_s:
+        annotations:
+          example:
+            tag: example
+            value: '0.65'
+        description: 'Time to acquire one frame including the return of the scanner
+          (LiMi: ScanTime).'
+        title: Time per frame (s)
+      line_averaging:
+        annotations:
+          example:
+            tag: example
+            value: '2'
+        description: Number of lines averaged.
+        title: Line averaging
+        range: integer
+      frame_averaging:
+        annotations:
+          example:
+            tag: example
+            value: '1'
+        description: Number of frames averaged or accumulated.
+        title: Frame averaging
+        range: integer
+      scan_rotation_deg:
+        annotations:
+          example:
+            tag: example
+            value: '0'
+        description: 'Rotation of the scan field (LiMi: Rotation).'
+        title: Scan rotation (°)
   TilePosition:
     description: Where the stage was for one tile, in micrometres.
     attributes:

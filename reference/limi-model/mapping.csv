@@ -45,3 +45,9 @@ EnvironmentalControlDevice,o2_control,EnvironmentalControlDevice,O2Control,same,
 EnvironmentalControlDevice,perfusion,EnvironmentalControlDevice,Perfusion,same,
 EnvironmentalControlDevice,min_temperature_c,EnvironmentalControlDevice,MinTemperature,same,LiMi unit: any; ADAM: °C
 EnvironmentalControlDevice,max_temperature_c,EnvironmentalControlDevice,MaxTemberature,same,LiMi spells it MaxTemberature; unit °C
+ScanSettings,pinhole_size_um,Image,PresetPinholeSize,same,LiMi unit: any; ADAM: µm. LiMi: for multi-point scanners with fixed pinhole sizes
+ScanSettings,pinhole_spacing_um,Image,PinholeSpacing,same,LiMi unit: any; ADAM: µm
+ScanSettings,zoom,Image,EffectiveZoom,same,
+ScanSettings,scan_direction,Image,ScanDirectionality,same,values in lower case
+ScanSettings,frame_time_s,Image,ScanTime,same,LiMi ScanTime also covers lines and stacks; ADAM: seconds per frame
+ScanSettings,scan_rotation_deg,Image,Rotation,same,

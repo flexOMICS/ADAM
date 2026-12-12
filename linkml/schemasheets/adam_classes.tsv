@@ -126,6 +126,7 @@ ImageAcquisition	tile_order	Tile order	The order in which the tiles were acquire
 ImageAcquisition	tile_positions	Tile positions	Stage position of each tile. For many tiles use tile_positions_file instead. If the image files carry other positions, say in details which source is right.				true	TilePosition	true						
 ImageAcquisition	tile_positions_file	Tile positions file	Link or file name of a file with the tile positions, for acquisitions with many tiles.											positions.csv	
 ImageAcquisition	tile_position_reference	Tile position reference	What the positions refer to: the stage coordinate system and the point of the tile (centre or corner).											stage coordinates, tile centre	
+ImageAcquisition	scan_settings	Scan settings	For confocal and other scanning systems; leave out for widefield. The settings of the scan for this acquisition (LiMi: ConfocalScannerSettings).					ScanSettings	true						
 ImageAcquisition	environment	Environmental conditions				true		Environment	true	warn	true	image_acquisition[].image_acquisition_parameters (text)	—	37 °C, 5 % CO2	
 ImageAcquisition	software	Acquisition software and version				true		Software	true	warn	false	image_acquisition[].image_acquisition_parameters (text)	—	Example Acquisition Software 5.1	
 ImageAcquisition	acquisition_datetime	Acquisition date and time						datetime		block	false	— (file level)	—	2026-11-03T14:05	
@@ -176,6 +177,18 @@ PhysicalSize
 PhysicalSize	x_um							string							
 PhysicalSize	y_um							string							
 PhysicalSize	z_um							string							
+ScanSettings			Settings of the scanner for one acquisition. All optional. If a value differs between channels, give the main one and say in the acquisition description.												
+ScanSettings	pinhole_size_um	Pinhole size (µm)	Pinhole diameter at the sample or as the system reports it; say which in the acquisition description. For a spinning disk, the pinhole size of the disk.											50	
+ScanSettings	pinhole_airy_units	Pinhole size (Airy units)	Pinhole diameter in Airy units, if the software gives it that way.											1.0	
+ScanSettings	pinhole_spacing_um	Pinhole spacing (µm)	Spacing between pinholes of a multi-point scanner (spinning disk), if known.												
+ScanSettings	zoom	Zoom	Scan zoom factor of the acquisition (LiMi: EffectiveZoom).											1.3	
+ScanSettings	scan_direction	Scan direction	Whether lines are acquired in one direction or both.					ScanDirectionEnum						bidirectional	
+ScanSettings	scan_speed_hz	Scan speed (lines per second)	Line frequency of the scan.											400	
+ScanSettings	pixel_dwell_time_us	Pixel dwell time (µs)	Time the beam stays on one pixel.											1.2	
+ScanSettings	frame_time_s	Time per frame (s)	Time to acquire one frame including the return of the scanner (LiMi: ScanTime).											0.65	
+ScanSettings	line_averaging	Line averaging	Number of lines averaged.					integer						2	
+ScanSettings	frame_averaging	Frame averaging	Number of frames averaged or accumulated.					integer						1	
+ScanSettings	scan_rotation_deg	Scan rotation (°)	Rotation of the scan field (LiMi: Rotation).											0	
 TilePosition			Where the stage was for one tile, in micrometres.												
 TilePosition	tile_index	Tile	Number of the tile in the order of acquisition, starting at 1.					integer						1	
 TilePosition	x_um							string							

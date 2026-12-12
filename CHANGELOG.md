@@ -7,6 +7,18 @@ change that can break them is marked **breaking**.
 change raises the major number, a new optional field raises the minor number, and a fix raises the last number. The
 version is in `linkml/schemasheets/adam_header.yaml`; a release is a git tag `vX.Y.Z`.
 
+## 0.12.0 (draft, not released)
+
+Work in progress on the branch `0.12.0`; see the draft pull request. Not for pinning.
+
+**Added (optional; existing records stay valid)**
+
+- `ImageAcquisition.scan_settings`: a new optional block `ScanSettings` for confocal and other scanning systems (leave it out
+  for widefield): `pinhole_size_um`, `pinhole_airy_units`, `pinhole_spacing_um`, `zoom`, `scan_direction` (new value list
+  `ScanDirectionEnum`), `scan_speed_hz`, `pixel_dwell_time_us`, `frame_time_s`, `line_averaging`, `frame_averaging` and
+  `scan_rotation_deg`. Mapped to the LiMi `ConfocalScannerSettings` where LiMi has the attribute (`reference/limi-model/mapping.csv`).
+- `examples/case-3-two-components.yaml` shows scan settings for its confocal.
+
 ## 0.11.0 (2026-12-12)
 
 **Added (optional fields; existing records stay valid)**

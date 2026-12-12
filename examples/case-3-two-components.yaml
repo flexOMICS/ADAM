@@ -46,6 +46,7 @@ study_components:
         instrument: {manufacturer: Example Optics, model: C-1, name: Example Optics C-1}
         objective: {magnification: 20x, numerical_aperture: "0.75", immersion: Air}
         physical_size: {x_um: "0.3", y_um: "0.3"}
+        scan_settings: {pinhole_airy_units: "1.0", zoom: "1.0", scan_direction: bidirectional, scan_speed_hz: "400", line_averaging: 2, scan_rotation_deg: "0"}
         tile_columns: 4                             # the image is stitched from 4 x 3 tiles
         tile_rows: 3
         tile_overlap_percent: "10"
